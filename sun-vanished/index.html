@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What If the Sun Disappeared? Free 100-Day Simulator</title>
+<script data-goatcounter="https://hypothetica.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="description" content="What would happen if the Sun disappeared? Pick a place and a shelter, remove the Sun, and watch 100 days of cooling. Free simulator, no sign-up.">
 <link rel="canonical" href="https://hypotheticascience.github.io/sun-vanished/">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -157,8 +158,8 @@ body.end #scene{flex:0 0 330px}
       <ul id="tries"></ul>
       <div class="pair"><button type="button" id="other">Change place</button><button type="button" id="copy">Copy result</button></div>
       <p id="copied" role="status" hidden></p>
-      <a class="watch" href="https://www.youtube.com/watch?v=X1_tTIKuXVk" target="_blank" rel="noopener">Watch the full episode</a>
-      <div class="follow"><a class="sub" href="https://www.youtube.com/@AskHypotheticaScience?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      <a class="watch" data-goatcounter-click="sun-episode" data-goatcounter-title="Tapped Watch the full episode" href="https://www.youtube.com/watch?v=X1_tTIKuXVk" target="_blank" rel="noopener">Watch the full episode</a>
+      <div class="follow"><a class="sub" data-goatcounter-click="sun-subscribe" data-goatcounter-title="Tapped Subscribe" href="https://www.youtube.com/@AskHypotheticaScience?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
         <p><a href="https://www.facebook.com/askhypotheticascience" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@askhypotheticascience" target="_blank" rel="noopener">TikTok</a></p></div>
       <h3>Why is Earth's average only <span id="gend"></span>?</h3>
       <p>Because most of Earth is sea. By Day 100 the land surface averages <b id="lend"></b>, but the sea surface is still at <b id="send"></b>, and sea covers 71% of the planet. Water holds far more heat than land, so it cools much more slowly.</p>
@@ -255,7 +256,12 @@ function show(v, focus = true){
 function drawShelters(){
   $("shelters").innerHTML = shelters(loc).map(s => `<button type="button" class="opt" role="radio" id="s-${s.id}" aria-checked="${s.id === shel}" tabindex="${s.id === shel ? 0 : -1}"><span><b>${s.name}</b><small>${s.note}</small></span><i>${fmt(series(loc, s.id)[0])}</i></button>`).join("");
 }
+// anonymous event counts; held back until the counter script has loaded
+const waiting = [];
+const tally = (path, title) => { try { if (window.goatcounter?.count) window.goatcounter.count({path, title, event:true}); else waiting.push([path, title]); } catch {} };
+document.querySelector("script[data-goatcounter]")?.addEventListener("load", () => waiting.splice(0).forEach(e => tally(...e)));
 function start(){
+  tally("sun-start", "Started the simulation");
   t = day = dark = 0; shown = -1; paused = false; last = 0;
   $("pause").textContent = "Pause"; $("where").textContent = `${place().name}, ${shelter().phrase}`;
   show("light"); caption("The Sun is gone, but you can't tell yet.", "Its last light is still on its way to Earth."); tellTemp();
@@ -290,6 +296,7 @@ function step(dt){
   if (t >= PACE.at(-1)[0] + 2.5 * (fast ? 3 : 1)) finish();
 }
 function finish(){
+  tally("sun-result", "Reached the result screen");
   day = 100; dark = 1; tried[`${loc}-${shel}`] = 1; result(); show("end"); chart($("chart"), 100);
 }
 function result(){
@@ -812,7 +819,7 @@ $("go").addEventListener("click", start);
 $("tries").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ shel = b.dataset.s; start(); } });
 $("pause").addEventListener("click", () => { paused = !paused; $("pause").textContent = paused ? "Resume" : "Pause"; });
 $("fast").addEventListener("click", () => { fast = !fast; $("fast").setAttribute("aria-pressed", fast); });
-$("skip").addEventListener("click", finish);
+$("skip").addEventListener("click", () => { tally("sun-skip", "Pressed Skip to end"); finish(); });
 $("copy").addEventListener("click", async () => {
   const s = `I removed the Sun. ${$("sum").textContent} ${$("verdict").textContent}. Try it: ${location.origin}${location.pathname}`;
   $("copied").hidden = false;
