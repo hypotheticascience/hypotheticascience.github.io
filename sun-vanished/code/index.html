@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code and sources: The Sun vanished | Hypothetica</title>
+<meta name="description" content="The simulation code, results and sources behind Hypothetica's episode about the Sun vanishing.">
+<link rel="canonical" href="https://hypotheticascience.github.io/sun-vanished/code/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:760px;padding:28px 20px 64px;background:#07070D;color:#D6D6E2;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+h1,h2{color:#fff;line-height:1.2} h1{font-size:30px} h2{font-size:22px;margin-top:36px}
+a{color:#FFC814} hr{border:0;border-top:1px solid #26263a;margin:40px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+pre{overflow-x:auto;padding:14px;background:#12121C;border-radius:8px;font-size:14px;line-height:1.5;overflow-wrap:normal}
+.t{overflow-x:auto} table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums} th,td{padding:8px 12px 8px 0;text-align:left;border-bottom:1px solid #26263a;white-space:nowrap}
+summary{padding:12px 0;cursor:pointer;color:#fff;font-weight:600;border-bottom:1px solid #26263a}
+</style>
+</head>
+<body>
+<main><h1>The Sun vanished: simulation code</h1>
+<p>This is the code behind Hypothetica's episode about the Sun vanishing, and behind the <a href="https://hypotheticascience.github.io/sun-vanished/">simulator</a>.</p>
+<p><strong>It is a simplified model, not a forecast.</strong> It has not been peer reviewed or compared with a full climate model.</p>
+<h2>Files</h2>
+<ul>
+<li><code>cooling.py</code>: how fast land, air and sea cool over 100 days</li>
+<li><code>cooling_deepsoil.py</code>: the same model with warmer deep soil, used for the simulator's underground option</li>
+<li><code>path.py</code>: where Earth and the other planets go without the Sun's gravity</li>
+<li><code>path_xy.py</code>: planet positions for drawing the orbits</li>
+<li><code>NUMBERS.md</code>: the results in plain tables</li>
+<li><code>data/</code>: the output of our own runs</li>
+</ul>
+<h2>Run it</h2>
+<pre><code>pip install numpy astropy rebound
+python cooling.py cooling.json
+python cooling.py cooling_tau0.5.json 0.5
+python cooling.py cooling_tau2.json 2
+python path.py path.json
+</code></pre>
+<p>The second number for <code>cooling.py</code> changes how fast heat moves between regions. We ran 0.5, 1 and 2 to get the ranges.</p>
+<h2>What it leaves out</h2>
+<p>Clouds, snowfall, storms, day-to-day weather and ocean currents. Each region is a single column of air over ground or water. Values such as the heat exchange between regions are our own estimates, which is why we show ranges.</p>
+<h2>What we used and checked</h2>
+<ul>
+<li>Starting temperatures: <a href="https://www.ncei.noaa.gov/access/monitoring/global/">NOAA</a> 20th-century averages. City starting values are rounded December estimates.</li>
+<li>Earth's speed: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">NASA's Earth fact sheet</a> gives a maximum of 30.29 km/s. Our run gives 30.3 km/s.</li>
+<li>Planet starting positions: astropy's built-in ephemeris. We did not check them against JPL Horizons.</li>
+<li>Time to freeze: <a href="https://experts.caltech.edu/news/caltech-question-month-if-sun-ceased-exist-right-now-how-long-would-mankind-survive-would">David Stevenson at Caltech</a> describes days to a week. In our run the land average freezes on Day 2, but the ocean keeps the whole-surface average above freezing until about Day 56.</li>
+<li>Sea ice: our 1.24 m by Day 100 is inside the 0.3 to 2 m that <a href="https://nsidc.org/learn/cryosphere-glossary/first-year-ice">NSIDC</a> gives for first-year ice.</li>
+<li>Soil heat capacity: <a href="https://open.library.okstate.edu/rainorshine/chapter/13-2-soil-thermal-properties/">Oklahoma State University</a>. Ocean mixed layer: <a href="https://data-ww3.ifremer.fr/BIB/deBoyerMontegut_etalJGR2004.pdf">de Boyer Montégut et al. 2004</a>.</li>
+</ul>
+<p>The code was written with AI assistance.</p><hr><h2>Results: the Sun vanishes, the next 100 days</h2>
+<p>Start: 22 December 2026, 16:00 UTC. The Sun's light and gravity both disappear. Every number here is <strong>modelled</strong> unless it says measured.</p>
+<h2>Temperatures</h2>
+<p>Central run. Brackets show the range when heat moves between regions half as fast or twice as fast.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Average</th>
+<th>Day 1</th>
+<th>Day 7</th>
+<th>Day 30</th>
+<th>Day 100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole surface</td>
+<td>11.8 °C</td>
+<td>8.2 °C</td>
+<td>2.2 °C (0 to 4)</td>
+<td>−1.9 °C (−5 to +1)</td>
+</tr>
+<tr>
+<td>Land surface</td>
+<td>1.4 °C</td>
+<td>−9.8 °C</td>
+<td>−24 °C (−31 to −17)</td>
+<td>−30 °C (−42 to −22)</td>
+</tr>
+<tr>
+<td>Air over land</td>
+<td>6.4 °C</td>
+<td>−3.8 °C</td>
+<td>−16 °C</td>
+<td>−20 °C (−31 to −11)</td>
+</tr>
+<tr>
+<td>Sea surface</td>
+<td>16.1 °C</td>
+<td>15.5 °C</td>
+<td>13.0 °C</td>
+<td>9.7 °C</td>
+</tr>
+</tbody>
+</table></div>
+<p>Starting averages: 13.9 °C overall, 8.5 °C land, 16.1 °C sea (measured, NOAA 20th-century means).</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>City air</th>
+<th>Day 7</th>
+<th>Day 30</th>
+<th>Day 100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reykjavik</td>
+<td>−0.5 °C</td>
+<td>−2.8 °C</td>
+<td>−4.6 °C (−8 to −2)</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>10 °C</td>
+<td>5 °C</td>
+<td>1 °C (−1 to 1)</td>
+</tr>
+<tr>
+<td>Chicago</td>
+<td>−9 °C</td>
+<td>−24 °C</td>
+<td>−29 °C (−44 to −17)</td>
+</tr>
+<tr>
+<td>Antarctic plateau</td>
+<td>−35 °C</td>
+<td>−46 °C</td>
+<td>−56 °C (−74 to −37)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The land average drops below freezing on Day 2. The whole-surface average does so around Day 56, anywhere from Day 31 to after Day 100 across the range.</li>
+<li>Polar sea ice: 8 cm by Day 7, 47 cm by Day 30, 1.24 m by Day 100.</li>
+<li>The open ocean has no ice by Day 100. Cooled water sinks and warmer water rises, so the mixed layer deepens from 60 m to 214 m. The tropical sea is still 17 °C.</li>
+</ul>
+<h2>Earth's path</h2>
+<ul>
+<li>Earth leaves in a nearly straight line at 30.3 km/s and covers 261 million km in 100 days.</li>
+<li>It heads for the Virgo and Leo border, about 3 degrees from the star Zavijava.</li>
+<li>On Day 67 it is farther from where the Sun was than Mars's orbit.</li>
+<li>Mars passes closest, 59 million km away, around Day 99.</li>
+<li>The Moon stays with Earth.</li>
+</ul>
+<h2>Robustness check</h2>
+<p><code>cooling.py</code> starts the soil at one temperature from top to bottom. <code>cooling_deepsoil.py</code> starts it at the local yearly average deeper down. City air changes by less than 0.3 °C.</p><hr><h2>The code</h2><details><summary>cooling.py</summary><p><a href="cooling.py" download>Download cooling.py</a></p><pre><code>&quot;&quot;&quot;Hypothetica Episode 1: what Earth&#x27;s surface does in the 100 days after the Sun vanishes (light AND gravity).
+Our own model, written for this episode. All results are MODELLED. Physics, per column:
+  * atmosphere: one slab, heat capacity c_p*p_s/g; grey emissivity that falls as water vapour freezes out
+    (0.85 at 288 K -&gt; 0.55 below 230 K: CO2 + residual), emits up and down
+  * land: 12-layer soil/snow conduction column (stored heat comes back up), sensible heat to the air
+  * ocean: convective mixed layer that deepens into the initial temperature profile as the surface cools
+    (cold water sinks, warmer water below is mixed up); sea ice grows by conduction once the mixed layer
+    reaches freezing (Stefan); ice surface temperature from its own energy balance
+  * geothermal heat flow 0.09 W/m^2 (Iceland ~0.2) at the bottom of land columns
+  * horizontal air exchange: each column&#x27;s air relaxes toward the air it draws from (timescale tau)
+Inputs: NOAA 20th-century means (land 8.5 C, ocean 16.1 C); city December means; Stefan-Boltzmann.
+Our own choices are the constants below, the column setup in run(), and tau_scale (heat transport).&quot;&quot;&quot;
+import json, math, sys
+import numpy as np
+
+SIG = 5.670374e-8
+CA = 1004 * 1.0e5 / 9.81          # J/m2/K, whole air column at 1000 hPa
+RHO_W, C_W = 1025.0, 3990.0       # sea water
+TF = 271.35                       # sea-water freezing point (K), -1.8 C
+K_ICE, RHO_I, L_F = 2.2, 917.0, 3.34e5
+DT = 900.0                        # s
+DAYS = 100
+
+def eps_atm(Ta):
+    return 0.55 + 0.30 * min(1.0, max(0.0, (Ta - 230.0) / 58.0))
+
+class Land:
+    def __init__(s, T0, kind=&quot;soil&quot;, geo=0.09):
+        s.z = np.array([0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.5, 4.0, 6.0])
+        s.dz = np.diff(np.r_[0, s.z])
+        s.k, s.rc = (0.25, 0.7e6) if kind == &quot;snow&quot; else (1.2, 2.0e6)
+        s.T = np.full(len(s.z), T0); s.geo = geo
+    @property
+    def Ts(s): return s.T[0]
+    def step(s, Ta, eps, h):
+        # explicit conduction is unstable for the thin top layer at DT, so substep (60 s, well inside dz^2/2D)
+        dz = s.dz; sub = 15; dt = DT / sub; up = sens = 0.0
+        for _ in range(sub):
+            Ts = s.T[0]
+            Fsurf = -SIG * Ts**4 + eps * SIG * Ta**4 - h(Ts, Ta) * (Ts - Ta)
+            flux = np.zeros(len(s.T) + 1)
+            flux[0] = Fsurf
+            flux[1:-1] = -s.k * (s.T[1:] - s.T[:-1]) / (0.5 * (dz[1:] + dz[:-1]))
+            flux[-1] = -s.geo
+            s.T += dt * (flux[:-1] - flux[1:]) / (s.rc * dz)
+            up += SIG * Ts**4 / sub; sens += h(Ts, Ta) * (Ts - Ta) / sub
+        return up, sens
+
+class Ocean:
+    def __init__(s, sst, deep=275.15, scale=350.0, D0=60.0, polar=False):
+        s.zs = np.linspace(0, 1500, 3001); s.prof = deep + (sst - deep) * np.exp(-s.zs / scale)
+        if polar:   # fresh halocline: mixing stops at the mixed-layer base, so ice forms instead
+            s.prof = np.where(s.zs &lt;= D0, sst, deep)
+        s.polar = polar; s.D0 = D0
+        s.T = sst; s.D = D0; s.h = 0.0; s.Ti = TF
+        s.cum = np.concatenate([[0], np.cumsum(s.prof[1:] * np.diff(s.zs))])
+    def _deepen(s):
+        if s.polar: return
+        # mixed layer temperature T over depth D must equal the mean of the original profile over D
+        # once that mean exceeds T, the layer has to entrain deeper (convection)
+        while s.D &lt; s.zs[-1] - 1:
+            i = int(s.D / 0.5)
+            if s.prof[i] &gt; s.T + 1e-4:
+                Dn = s.D + 0.5; j = int(Dn / 0.5)
+                s.T = (s.T * s.D + s.prof[j] * 0.5) / Dn; s.D = Dn
+            else:
+                break
+    @property
+    def Ts(s): return s.Ti if s.h &gt; 0.005 else s.T
+    def step(s, Ta, eps, hfun):
+        if s.h &lt;= 0.005:
+            Ts = s.T
+            Fs = -SIG * Ts**4 + eps * SIG * Ta**4 - hfun(Ts, Ta) * (Ts - Ta)
+            s.T += DT * Fs / (RHO_W * C_W * s.D)
+            s._deepen()
+            if s.T &lt; TF:
+                excess = (TF - s.T) * RHO_W * C_W * s.D
+                s.T = TF; s.h += excess / (RHO_I * L_F)
+            return SIG * Ts**4, hfun(Ts, Ta) * (Ts - Ta)
+        # ice: solve surface temperature where conduction through the ice = net surface loss
+        lo, hi = 150.0, TF
+        for _ in range(40):
+            Ti = 0.5 * (lo + hi)
+            cond = K_ICE * (TF - Ti) / s.h
+            net = -SIG * Ti**4 + eps * SIG * Ta**4 - hfun(Ti, Ta) * (Ti - Ta) + cond
+            if net &gt; 0: lo = Ti
+            else: hi = Ti
+        s.Ti = Ti
+        s.h += DT * K_ICE * (TF - Ti) / s.h / (RHO_I * L_F)
+        return SIG * Ti**4, hfun(Ti, Ta) * (Ti - Ta)
+
+import os
+H_OCEAN = float(os.environ.get(&#x27;H_OCEAN&#x27;, &#x27;25&#x27;))   # sensible + latent (sea smoke condenses in the air column)
+def h_ocean(Ts, Ta): return H_OCEAN if Ts &gt; Ta else 4.0
+def h_land(Ts, Ta): return 8.0 if Ts &gt; Ta else 2.5    # stable inversion over cold ground
+
+class Column:
+    def __init__(s, name, surf, Ta0, tau_days, source=None):
+        s.name, s.surf, s.Ta, s.tau, s.src = name, surf, Ta0, tau_days * 86400.0, source
+    def step(s, Ta_src):
+        e = eps_atm(s.Ta)
+        up, sens = s.surf.step(s.Ta, e, h_ocean if isinstance(s.surf, Ocean) else h_land)
+        dTa = (e * up + sens - 2 * e * SIG * s.Ta**4) / CA
+        if Ta_src is not None:
+            dTa += (Ta_src - s.Ta) / s.tau
+        s.Ta += DT * dTa
+
+def C(x): return x - 273.15
+
+def run(tau_scale=1.0):
+    K = 273.15
+    T = lambda d: d * tau_scale
+    cols = {
+      &quot;ocean&quot;:       Column(&quot;global ocean&quot;, Ocean(16.1 + K), 14.5 + K, 1e9),
+      &quot;land&quot;:        Column(&quot;global land&quot;, Land(8.5 + K), 8.5 + K, T(12.0), &quot;ocean&quot;),
+      &quot;polar_sea&quot;:   Column(&quot;polar ocean (ice lid)&quot;, Ocean(-1.5 + K, polar=True, D0=50.0), -8 + K, T(8.0), &quot;ocean&quot;),
+      &quot;n_atlantic&quot;:  Column(&quot;N Atlantic off Iceland&quot;, Ocean(6.5 + K, deep=276.5, scale=800.0), 3 + K, T(4.0), &quot;ocean&quot;),
+      &quot;tropic_sea&quot;:  Column(&quot;tropical sea&quot;, Ocean(29.0 + K, deep=277.0, scale=250.0), 27.5 + K, T(4.0), &quot;ocean&quot;),
+      &quot;reykjavik&quot;:   Column(&quot;Reykjavik&quot;, Land(1.0 + K, geo=0.2), 0.5 + K, T(1.5), &quot;n_atlantic&quot;),
+      &quot;singapore&quot;:   Column(&quot;Singapore&quot;, Land(27.0 + K), 27.0 + K, T(1.5), &quot;tropic_sea&quot;),
+      &quot;chicago&quot;:     Column(&quot;Chicago&quot;, Land(-2.0 + K), -2.5 + K, T(6.0), &quot;land&quot;),
+      &quot;antarctica&quot;:  Column(&quot;Antarctic plateau base&quot;, Land(-30.0 + K, kind=&quot;snow&quot;, geo=0.06), -31.0 + K, T(40.0), &quot;land&quot;),
+    }
+    n = int(DAYS * 86400 / DT); per_day = int(86400 / DT)
+    out = {k: [] for k in cols}
+    for i in range(n + 1):
+        if i % per_day == 0:
+            for k, c in cols.items():
+                o = c.surf
+                out[k].append({&quot;day&quot;: i // per_day, &quot;surface_C&quot;: round(C(o.Ts), 2), &quot;air_C&quot;: round(C(c.Ta), 2),
+                               **({&quot;ice_m&quot;: round(o.h, 3), &quot;mixed_m&quot;: round(o.D, 1)} if isinstance(o, Ocean) else
+                                  {&quot;ground_1m_C&quot;: round(C(o.T[7]), 2), &quot;ground_4m_C&quot;: round(C(o.T[10]), 2)})})
+        if i == n: break
+        snap = {k: c.Ta for k, c in cols.items()}
+        for k, c in cols.items():
+            c.step(snap[c.src] if c.src else None)
+    return out
+
+if __name__ == &quot;__main__&quot;:
+    ts = float(sys.argv[2]) if len(sys.argv) &gt; 2 else 1.0
+    out = run(ts)
+    json.dump(out, open(sys.argv[1] if len(sys.argv) &gt; 1 else &quot;cooling.json&quot;, &quot;w&quot;), indent=0)
+    for d in (0, 1, 7, 30, 60, 100):
+        l, o = out[&quot;land&quot;][d], out[&quot;ocean&quot;][d]
+        g = 0.29 * l[&quot;surface_C&quot;] + 0.71 * o[&quot;surface_C&quot;]
+        print(f&quot;day {d:3d}  global {g:6.1f}  land {l[&#x27;surface_C&#x27;]:6.1f} (air {l[&#x27;air_C&#x27;]:6.1f})  ocean {o[&#x27;surface_C&#x27;]:6.1f} mix {o[&#x27;mixed_m&#x27;]:6.0f} m | &quot;
+              + &quot;  &quot;.join(f&quot;{k[:5]} {out[k][d][&#x27;air_C&#x27;]:6.1f}&quot; for k in (&quot;reykjavik&quot;, &quot;singapore&quot;, &quot;chicago&quot;, &quot;antarctica&quot;))
+              + f&quot; | ice {out[&#x27;polar_sea&#x27;][d][&#x27;ice_m&#x27;]:.2f} m (ice surf {out[&#x27;polar_sea&#x27;][d][&#x27;surface_C&#x27;]:.0f})&quot;)
+</code></pre></details><details><summary>cooling_deepsoil.py</summary><p><a href="cooling_deepsoil.py" download>Download cooling_deepsoil.py</a></p><pre><code># Variant of cooling.py: soil starts warmer at depth (annual mean below ~1.5 m). Used for the simulator&#x27;s underground option and as a robustness check.
+&quot;&quot;&quot;Hypothetica Episode 1: what Earth&#x27;s surface does in the 100 days after the Sun vanishes (light AND gravity).
+Our own model, written for this episode. All results are MODELLED. Physics, per column:
+  * atmosphere: one slab, heat capacity c_p*p_s/g; grey emissivity that falls as water vapour freezes out
+    (0.85 at 288 K -&gt; 0.55 below 230 K: CO2 + residual), emits up and down
+  * land: 12-layer soil/snow conduction column (stored heat comes back up), sensible heat to the air
+  * ocean: convective mixed layer that deepens into the initial temperature profile as the surface cools
+    (cold water sinks, warmer water below is mixed up); sea ice grows by conduction once the mixed layer
+    reaches freezing (Stefan); ice surface temperature from its own energy balance
+  * geothermal heat flow 0.09 W/m^2 (Iceland ~0.2) at the bottom of land columns
+  * horizontal air exchange: each column&#x27;s air relaxes toward the air it draws from (timescale tau)
+Inputs: NOAA 20th-century means (land 8.5 C, ocean 16.1 C); city December means; Stefan-Boltzmann.
+Our own choices are the constants below, the column setup in run(), and tau_scale (heat transport).&quot;&quot;&quot;
+import json, math, sys
+import numpy as np
+
+SIG = 5.670374e-8
+CA = 1004 * 1.0e5 / 9.81          # J/m2/K, whole air column at 1000 hPa
+RHO_W, C_W = 1025.0, 3990.0       # sea water
+TF = 271.35                       # sea-water freezing point (K), -1.8 C
+K_ICE, RHO_I, L_F = 2.2, 917.0, 3.34e5
+DT = 900.0                        # s
+DAYS = 100
+
+def eps_atm(Ta):
+    return 0.55 + 0.30 * min(1.0, max(0.0, (Ta - 230.0) / 58.0))
+
+class Land:
+    def __init__(s, T0, kind=&quot;soil&quot;, geo=0.09, Tdeep=None):
+        s.z = np.array([0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.5, 4.0, 6.0])
+        s.dz = np.diff(np.r_[0, s.z])
+        s.k, s.rc = (0.25, 0.7e6) if kind == &quot;snow&quot; else (1.2, 2.0e6)
+        Td = T0 if Tdeep is None else Tdeep
+        s.T = Td + (T0 - Td) * np.exp(-s.z / 1.5); s.geo = geo
+    @property
+    def Ts(s): return s.T[0]
+    def step(s, Ta, eps, h):
+        # explicit conduction is unstable for the thin top layer at DT, so substep (60 s, well inside dz^2/2D)
+        dz = s.dz; sub = 15; dt = DT / sub; up = sens = 0.0
+        for _ in range(sub):
+            Ts = s.T[0]
+            Fsurf = -SIG * Ts**4 + eps * SIG * Ta**4 - h(Ts, Ta) * (Ts - Ta)
+            flux = np.zeros(len(s.T) + 1)
+            flux[0] = Fsurf
+            flux[1:-1] = -s.k * (s.T[1:] - s.T[:-1]) / (0.5 * (dz[1:] + dz[:-1]))
+            flux[-1] = -s.geo
+            s.T += dt * (flux[:-1] - flux[1:]) / (s.rc * dz)
+            up += SIG * Ts**4 / sub; sens += h(Ts, Ta) * (Ts - Ta) / sub
+        return up, sens
+
+class Ocean:
+    def __init__(s, sst, deep=275.15, scale=350.0, D0=60.0, polar=False):
+        s.zs = np.linspace(0, 1500, 3001); s.prof = deep + (sst - deep) * np.exp(-s.zs / scale)
+        if polar:   # fresh halocline: mixing stops at the mixed-layer base, so ice forms instead
+            s.prof = np.where(s.zs &lt;= D0, sst, deep)
+        s.polar = polar; s.D0 = D0
+        s.T = sst; s.D = D0; s.h = 0.0; s.Ti = TF
+        s.cum = np.concatenate([[0], np.cumsum(s.prof[1:] * np.diff(s.zs))])
+    def _deepen(s):
+        if s.polar: return
+        # mixed layer temperature T over depth D must equal the mean of the original profile over D
+        # once that mean exceeds T, the layer has to entrain deeper (convection)
+        while s.D &lt; s.zs[-1] - 1:
+            i = int(s.D / 0.5)
+            if s.prof[i] &gt; s.T + 1e-4:
+                Dn = s.D + 0.5; j = int(Dn / 0.5)
+                s.T = (s.T * s.D + s.prof[j] * 0.5) / Dn; s.D = Dn
+            else:
+                break
+    @property
+    def Ts(s): return s.Ti if s.h &gt; 0.005 else s.T
+    def step(s, Ta, eps, hfun):
+        if s.h &lt;= 0.005:
+            Ts = s.T
+            Fs = -SIG * Ts**4 + eps * SIG * Ta**4 - hfun(Ts, Ta) * (Ts - Ta)
+            s.T += DT * Fs / (RHO_W * C_W * s.D)
+            s._deepen()
+            if s.T &lt; TF:
+                excess = (TF - s.T) * RHO_W * C_W * s.D
+                s.T = TF; s.h += excess / (RHO_I * L_F)
+            return SIG * Ts**4, hfun(Ts, Ta) * (Ts - Ta)
+        # ice: solve surface temperature where conduction through the ice = net surface loss
+        lo, hi = 150.0, TF
+        for _ in range(40):
+            Ti = 0.5 * (lo + hi)
+            cond = K_ICE * (TF - Ti) / s.h
+            net = -SIG * Ti**4 + eps * SIG * Ta**4 - hfun(Ti, Ta) * (Ti - Ta) + cond
+            if net &gt; 0: lo = Ti
+            else: hi = Ti
+        s.Ti = Ti
+        s.h += DT * K_ICE * (TF - Ti) / s.h / (RHO_I * L_F)
+        return SIG * Ti**4, hfun(Ti, Ta) * (Ti - Ta)
+
+import os
+H_OCEAN = float(os.environ.get(&#x27;H_OCEAN&#x27;, &#x27;25&#x27;))   # sensible + latent (sea smoke condenses in the air column)
+def h_ocean(Ts, Ta): return H_OCEAN if Ts &gt; Ta else 4.0
+def h_land(Ts, Ta): return 8.0 if Ts &gt; Ta else 2.5    # stable inversion over cold ground
+
+class Column:
+    def __init__(s, name, surf, Ta0, tau_days, source=None):
+        s.name, s.surf, s.Ta, s.tau, s.src = name, surf, Ta0, tau_days * 86400.0, source
+    def step(s, Ta_src):
+        e = eps_atm(s.Ta)
+        up, sens = s.surf.step(s.Ta, e, h_ocean if isinstance(s.surf, Ocean) else h_land)
+        dTa = (e * up + sens - 2 * e * SIG * s.Ta**4) / CA
+        if Ta_src is not None:
+            dTa += (Ta_src - s.Ta) / s.tau
+        s.Ta += DT * dTa
+
+def C(x): return x - 273.15
+
+def run(tau_scale=1.0):
+    K = 273.15
+    T = lambda d: d * tau_scale
+    cols = {
+      &quot;ocean&quot;:       Column(&quot;global ocean&quot;, Ocean(16.1 + K), 14.5 + K, 1e9),
+      &quot;land&quot;:        Column(&quot;global land&quot;, Land(8.5 + K), 8.5 + K, T(12.0), &quot;ocean&quot;),
+      &quot;polar_sea&quot;:   Column(&quot;polar ocean (ice lid)&quot;, Ocean(-1.5 + K, polar=True, D0=50.0), -8 + K, T(8.0), &quot;ocean&quot;),
+      &quot;n_atlantic&quot;:  Column(&quot;N Atlantic off Iceland&quot;, Ocean(6.5 + K, deep=276.5, scale=800.0), 3 + K, T(4.0), &quot;ocean&quot;),
+      &quot;tropic_sea&quot;:  Column(&quot;tropical sea&quot;, Ocean(29.0 + K, deep=277.0, scale=250.0), 27.5 + K, T(4.0), &quot;ocean&quot;),
+      &quot;reykjavik&quot;:   Column(&quot;Reykjavik&quot;, Land(1.0 + K, geo=0.2, Tdeep=5.0 + K), 0.5 + K, T(1.5), &quot;n_atlantic&quot;),
+      &quot;singapore&quot;:   Column(&quot;Singapore&quot;, Land(27.0 + K, Tdeep=27.5 + K), 27.0 + K, T(1.5), &quot;tropic_sea&quot;),
+      &quot;chicago&quot;:     Column(&quot;Chicago&quot;, Land(-2.0 + K, Tdeep=10.5 + K), -2.5 + K, T(6.0), &quot;land&quot;),
+      &quot;antarctica&quot;:  Column(&quot;Antarctic plateau base&quot;, Land(-30.0 + K, kind=&quot;snow&quot;, geo=0.06, Tdeep=-50.0 + K), -31.0 + K, T(40.0), &quot;land&quot;),
+    }
+    n = int(DAYS * 86400 / DT); per_day = int(86400 / DT)
+    out = {k: [] for k in cols}
+    for i in range(n + 1):
+        if i % per_day == 0:
+            for k, c in cols.items():
+                o = c.surf
+                out[k].append({&quot;day&quot;: i // per_day, &quot;surface_C&quot;: round(C(o.Ts), 2), &quot;air_C&quot;: round(C(c.Ta), 2),
+                               **({&quot;ice_m&quot;: round(o.h, 3), &quot;mixed_m&quot;: round(o.D, 1)} if isinstance(o, Ocean) else
+                                  {&quot;ground_1m_C&quot;: round(C(o.T[7]), 2), &quot;ground_4m_C&quot;: round(C(o.T[10]), 2)})})
+        if i == n: break
+        snap = {k: c.Ta for k, c in cols.items()}
+        for k, c in cols.items():
+            c.step(snap[c.src] if c.src else None)
+    return out
+
+if __name__ == &quot;__main__&quot;:
+    ts = float(sys.argv[2]) if len(sys.argv) &gt; 2 else 1.0
+    out = run(ts)
+    json.dump(out, open(sys.argv[1] if len(sys.argv) &gt; 1 else &quot;cooling.json&quot;, &quot;w&quot;), indent=0)
+    for d in (0, 1, 7, 30, 60, 100):
+        l, o = out[&quot;land&quot;][d], out[&quot;ocean&quot;][d]
+        g = 0.29 * l[&quot;surface_C&quot;] + 0.71 * o[&quot;surface_C&quot;]
+        print(f&quot;day {d:3d}  global {g:6.1f}  land {l[&#x27;surface_C&#x27;]:6.1f} (air {l[&#x27;air_C&#x27;]:6.1f})  ocean {o[&#x27;surface_C&#x27;]:6.1f} mix {o[&#x27;mixed_m&#x27;]:6.0f} m | &quot;
+              + &quot;  &quot;.join(f&quot;{k[:5]} {out[k][d][&#x27;air_C&#x27;]:6.1f}&quot; for k in (&quot;reykjavik&quot;, &quot;singapore&quot;, &quot;chicago&quot;, &quot;antarctica&quot;))
+              + f&quot; | ice {out[&#x27;polar_sea&#x27;][d][&#x27;ice_m&#x27;]:.2f} m (ice surf {out[&#x27;polar_sea&#x27;][d][&#x27;surface_C&#x27;]:.0f})&quot;)
+</code></pre></details><details><summary>path.py</summary><p><a href="path.py" download>Download path.py</a></p><pre><code>&quot;&quot;&quot;Hypothetica Ep1: where the planets go once the Sun (and its gravity) is gone. REBOUND N-body, Sun removed at t0.
+Start state: astropy builtin ephemeris (VSOP-based), barycentric, 2026-12-22 16:00 UTC. MODELLED.&quot;&quot;&quot;
+import json, sys, numpy as np, rebound
+from astropy.time import Time
+from astropy.coordinates import get_body_barycentric_posvel, solar_system_ephemeris, SkyCoord, ICRS
+import astropy.units as u
+solar_system_ephemeris.set(&#x27;builtin&#x27;)
+t0 = Time(&#x27;2026-12-22T16:00:00&#x27;, scale=&#x27;utc&#x27;)
+GM = {&#x27;mercury&#x27;:2.2032e13,&#x27;venus&#x27;:3.24859e14,&#x27;earth&#x27;:3.986004e14,&#x27;moon&#x27;:4.9049e12,&#x27;mars&#x27;:4.2828e13,
+      &#x27;jupiter&#x27;:1.26686534e17,&#x27;saturn&#x27;:3.7931187e16,&#x27;uranus&#x27;:5.793939e15,&#x27;neptune&#x27;:6.836529e15}
+G = 6.674e-11
+sim = rebound.Simulation(); sim.units = (&#x27;s&#x27;, &#x27;m&#x27;, &#x27;kg&#x27;); sim.integrator = &#x27;ias15&#x27;
+names = list(GM)
+for n in names:
+    p, v = get_body_barycentric_posvel(n if n != &#x27;earth&#x27; else &#x27;earth&#x27;, t0)
+    if n == &#x27;earth&#x27;:
+        pe, ve = p, v
+    sim.add(m=GM[n]/G, x=p.x.to(u.m).value, y=p.y.to(u.m).value, z=p.z.to(u.m).value,
+            vx=v.x.to(u.m/u.s).value, vy=v.y.to(u.m/u.s).value, vz=v.z.to(u.m/u.s).value)
+# no move_to_com: keep the old solar-system barycentre frame (where the Sun was)
+ps = sim.particles; ie, im = names.index(&#x27;earth&#x27;), names.index(&#x27;moon&#x27;)
+out = []; closest = {n: (1e99, 0) for n in names if n not in (&#x27;earth&#x27;, &#x27;moon&#x27;)}
+for d in range(0, 101):
+    sim.integrate(d * 86400.0)
+    E = np.array(ps[ie].xyz); M = np.array(ps[im].xyz)
+    row = {&#x27;day&#x27;: d, &#x27;earth_km&#x27;: (E/1e3).round(0).tolist(), &#x27;moon_dist_km&#x27;: round(float(np.linalg.norm(M - E))/1e3)}
+    for n in closest:
+        r = float(np.linalg.norm(np.array(ps[names.index(n)].xyz) - E)) / 1e3
+        row[n + &#x27;_km&#x27;] = round(r)
+        if r &lt; closest[n][0]: closest[n] = (r, d)
+    out.append(row)
+E0 = np.array(out[0][&#x27;earth_km&#x27;]); E100 = np.array(out[100][&#x27;earth_km&#x27;])
+travel = float(np.linalg.norm(E100 - E0))
+vel = (np.array(out[100][&#x27;earth_km&#x27;]) - np.array(out[99][&#x27;earth_km&#x27;])) / 86400.0
+c = SkyCoord(x=vel[0], y=vel[1], z=vel[2], representation_type=&#x27;cartesian&#x27;, frame=ICRS())
+c = SkyCoord(ra=c.spherical.lon, dec=c.spherical.lat, frame=&#x27;icrs&#x27;)
+res = {&#x27;start&#x27;: str(t0), &#x27;travel_100d_km&#x27;: round(travel), &#x27;speed_kms_day100&#x27;: round(float(np.linalg.norm(vel)), 3),
+       &#x27;heading_ra_deg&#x27;: round(c.ra.deg, 2), &#x27;heading_dec_deg&#x27;: round(c.dec.deg, 2), &#x27;heading_constellation&#x27;: c.get_constellation(),
+       &#x27;closest&#x27;: {n: {&#x27;km&#x27;: round(v[0]), &#x27;day&#x27;: v[1]} for n, v in closest.items()},
+       &#x27;moon_dist_day0_100&#x27;: [out[0][&#x27;moon_dist_km&#x27;], out[100][&#x27;moon_dist_km&#x27;]],
+       &#x27;moon_min_max_km&#x27;: [min(r[&#x27;moon_dist_km&#x27;] for r in out), max(r[&#x27;moon_dist_km&#x27;] for r in out)]}
+json.dump({&#x27;summary&#x27;: res, &#x27;daily&#x27;: out}, open(sys.argv[1] if len(sys.argv) &gt; 1 else &#x27;path.json&#x27;, &#x27;w&#x27;))
+print(json.dumps(res, indent=1))
+</code></pre></details><details><summary>path_xy.py</summary><p><a href="path_xy.py" download>Download path_xy.py</a></p><pre><code>&quot;&quot;&quot;Ep1 drawing data: daily ecliptic x/y (km) of each planet after the Sun is removed (same REBOUND run as path.py),
+plus the orbits they WOULD follow with the Sun (one sample per day for a full year), for the orbit-view animation.
+Frame: old solar-system barycentre, ecliptic of J2000 (equatorial rotated by 23.439 deg). MODELLED.&quot;&quot;&quot;
+import json, sys, numpy as np, rebound
+from astropy.time import Time
+from astropy.coordinates import get_body_barycentric_posvel, solar_system_ephemeris
+import astropy.units as u
+solar_system_ephemeris.set(&#x27;builtin&#x27;)
+t0 = Time(&#x27;2026-12-22T16:00:00&#x27;, scale=&#x27;utc&#x27;)
+GM = {&#x27;sun&#x27;: 1.32712440018e20, &#x27;mercury&#x27;:2.2032e13,&#x27;venus&#x27;:3.24859e14,&#x27;earth&#x27;:3.986004e14,&#x27;moon&#x27;:4.9049e12,&#x27;mars&#x27;:4.2828e13,
+      &#x27;jupiter&#x27;:1.26686534e17,&#x27;saturn&#x27;:3.7931187e16,&#x27;uranus&#x27;:5.793939e15,&#x27;neptune&#x27;:6.836529e15}
+G = 6.674e-11; eps = np.radians(23.439)
+R = np.array([[1, 0, 0], [0, np.cos(eps), np.sin(eps)], [0, -np.sin(eps), np.cos(eps)]])
+def build(with_sun):
+    sim = rebound.Simulation(); sim.units = (&#x27;s&#x27;, &#x27;m&#x27;, &#x27;kg&#x27;); sim.integrator = &#x27;ias15&#x27;
+    names = [n for n in GM if with_sun or n != &#x27;sun&#x27;]
+    for n in names:
+        p, v = get_body_barycentric_posvel(n, t0)
+        sim.add(m=GM[n]/G, x=p.x.to(u.m).value, y=p.y.to(u.m).value, z=p.z.to(u.m).value,
+                vx=v.x.to(u.m/u.s).value, vy=v.y.to(u.m/u.s).value, vz=v.z.to(u.m/u.s).value)
+    return sim, names
+out = {}
+for key, ws, days in ((&#x27;no_sun&#x27;, False, 101), (&#x27;with_sun&#x27;, True, 366)):
+    sim, names = build(ws); rows = []
+    for d in range(days):
+        sim.integrate(d * 86400.0)
+        rows.append({n: (R @ (np.array(sim.particles[i].xyz) / 1e3))[:2].round(0).tolist() for i, n in enumerate(names)})
+    out[key] = rows
+json.dump(out, open(sys.argv[1] if len(sys.argv) &gt; 1 else &#x27;path_xy.json&#x27;, &#x27;w&#x27;))
+print(&#x27;ok&#x27;, out[&#x27;no_sun&#x27;][0][&#x27;earth&#x27;], out[&#x27;no_sun&#x27;][100][&#x27;earth&#x27;])
+</code></pre></details><h2>Our results as data</h2><ul><li><a href="data/cooling.json">cooling.json</a></li><li><a href="data/cooling_deepsoil.json">cooling_deepsoil.json</a></li><li><a href="data/cooling_tau0.5.json">cooling_tau0.5.json</a></li><li><a href="data/cooling_tau2.json">cooling_tau2.json</a></li><li><a href="data/path.json">path.json</a></li></ul></main>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What If the Sun Disappeared? Free 100-Day Simulator</title>
+<meta name="description" content="What would happen if the Sun disappeared? Pick a place and a shelter, remove the Sun, and watch 100 days of cooling. Free simulator, no sign-up.">
+<link rel="canonical" href="https://hypotheticascience.github.io/sun-vanished/">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hypothetica">
+<meta property="og:title" content="What If the Sun Disappeared? Free 100-Day Simulator">
+<meta property="og:description" content="What would happen if the Sun disappeared? Pick a place and a shelter, remove the Sun, and watch 100 days of cooling. Free simulator, no sign-up.">
+<meta property="og:url" content="https://hypotheticascience.github.io/sun-vanished/">
+<meta property="og:image" content="https://hypotheticascience.github.io/sun-vanished/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "What If the Sun Disappeared? Free 100-Day Simulator", "url": "https://hypotheticascience.github.io/sun-vanished/", "description": "What would happen if the Sun disappeared? Pick a place and a shelter, remove the Sun, and watch 100 days of cooling. Free simulator, no sign-up.", "image": "https://hypotheticascience.github.io/sun-vanished/preview.jpg", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://hypotheticascience.github.io/#org", "name": "Hypothetica", "url": "https://hypotheticascience.github.io/"}}</script>
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;font-display:swap;src:url(archivo.woff2) format("woff2")}
+/* Daylight colours until the Sun's last light arrives, then body.night takes over. */
+:root{color-scheme:light;--bg:#fff;--ink:#0e2440;--dim:#4a5d76;--line:#c9d6e4;--pick:#fff3c4;--pickline:#e0a800;--act:#c8321a;--focus:#0b63ce;--you:#b8127f;--earth:#0b6f9e}
+body.night{color-scheme:dark;--bg:#0b0d12;--ink:#f3f5f8;--dim:#a9b1bf;--line:#363c49;--pick:#23272f;--pickline:#f3f5f8;--focus:#7fd4ff;--you:#ff6fcb;--earth:#5fd0ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;transition:background .8s,color .8s}
+h1,h2,p,ul{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}
+[hidden]{display:none!important}
+
+#app{min-height:100%;display:flex;flex-direction:column}
+#scene{position:relative;flex:1 0 230px;overflow:hidden;background:#4fb3ee}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{padding:18px 16px max(16px,env(safe-area-inset-bottom,0px));background:var(--bg);transition:background .8s}
+#panel>section{max-width:560px;margin:0 auto}
+
+.over{position:absolute;left:16px;right:16px;top:14px}
+#title{font-weight:850;font-stretch:88%;font-size:clamp(28px,8vw,46px);line-height:1.02;color:#0e2440;max-width:11em;text-wrap:balance}
+#hud{color:#fff}
+#hud.day{color:#0e2440}
+#big{font-weight:850;font-stretch:88%;font-size:clamp(46px,14vw,84px);line-height:.95;font-variant-numeric:tabular-nums}
+#under{font-weight:650}
+#split{font-size:15px;color:#d5dbe6}
+#hud.day #split{display:none}
+#hud:not(.day) div{text-shadow:0 1px 5px #000}
+@media(max-height:620px){#split{display:none}}
+#over{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:22px;border:0;font-weight:650;font-size:15px;background:rgba(255,255,255,.9);color:#0e2440}
+
+h2{font-weight:800;font-size:22px;line-height:1.15}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:54px;padding:7px 14px;text-align:left;background:transparent;border:2px solid var(--line);border-radius:12px}
+.opt b{display:block;font-weight:700;line-height:1.25}
+.opt small{display:block;font-size:14px;line-height:1.3;color:var(--dim)}
+.opt i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.opt[aria-checked=true]{background:var(--pick);border-color:var(--pickline)}
+@media(hover:hover){.opt:hover{border-color:var(--ink)}}
+.key{font-size:14px;color:var(--dim)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.main{display:block;width:100%;min-height:60px;border:0;border-radius:14px;background:var(--act);color:#fff;font-weight:800;font-size:20px}
+#s2 .main{margin-top:14px;position:sticky;bottom:12px}
+.link{flex:none;white-space:nowrap;min-height:44px;padding:0 4px;background:none;border:0;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+
+/* run */
+#you{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px}
+#temp{font-weight:850;font-stretch:88%;font-size:clamp(50px,15vw,72px);line-height:1;color:var(--you);font-variant-numeric:tabular-nums}
+#feel{font-weight:800;font-size:22px}
+#feel2{color:var(--dim)}
+#bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:14px 0 12px}
+#bar i{display:block;height:100%;width:0;background:var(--ink)}
+#cap{min-height:5.9em;padding-bottom:10px;font-size:17px;line-height:1.38}
+#cap b{display:block}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctl button{min-height:50px;padding:4px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:700;font-size:15px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:disabled{opacity:.45;cursor:default}
+
+/* result */
+#verdict{font-weight:850;font-stretch:88%;font-size:clamp(30px,8.4vw,42px);line-height:1.04;text-wrap:balance}
+#s4>*+*{margin-top:14px}
+#s4 h3{margin:26px 0 0;font-size:18px;font-weight:800}
+#s4 h3+*{margin-top:8px}
+.chart{width:100%;height:210px;display:block}
+#tries{list-style:none;padding:0}
+#tries li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:56px;padding:8px 0;border-top:1px solid var(--line)}
+#tries .track{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+#tries .track i{display:block;height:100%;background:var(--you)}
+#tries span{font-weight:650}
+#tries em{font-style:normal;color:var(--dim)}
+#tries button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:none;font-weight:700}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pair button{min-height:50px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:700}
+.follow{margin-top:12px;text-align:center}
+.follow .sub{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;border:2px solid var(--pickline);color:var(--ink);font-weight:750;text-decoration:none}
+.follow p a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--dim);font-size:15px;font-weight:600;text-underline-offset:3px}
+#log{list-style:none;padding:0}
+#log li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+#log b{font-weight:750}
+details{border-top:1px solid var(--line)}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+details p{padding-bottom:12px;color:var(--dim)}
+#copied{overflow-wrap:anywhere}
+body.end #scene{flex:0 0 330px}
+#side{display:none}
+
+@media(min-width:860px){
+  #app{flex-direction:row;height:100%}
+  #scene,body.end #scene{flex:1 1 auto;height:100%}
+  #panel{flex:0 0 440px;padding:36px 32px;overflow-y:auto;display:flex;flex-direction:column}
+  #panel>section{width:100%;max-width:none;margin:auto 0}
+  .over{left:32px;top:28px}
+  #title{font-size:clamp(34px,4.6vw,60px)}
+  #over{right:20px;top:20px}
+  #side{display:block;margin-top:20px}
+}
+@media(min-width:860px) and (max-width:1050px){#panel{flex-basis:380px;padding-inline:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.watch{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;border-radius:12px;background:var(--act);color:#fff;font-weight:750;font-size:17px;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="scene">
+    <canvas id="sky" role="img" aria-label="Drawing of where you are, with the Sun in the sky"></canvas>
+    <div class="over"><h1 id="title">The Sun vanishes. What happens to you?</h1>
+      <div id="hud" hidden><div id="big"></div><div id="under"></div><div id="split"></div></div></div>
+    <button type="button" id="over" hidden>Start over</button>
+  </div>
+  <div id="panel">
+    <section id="s1">
+      <div class="head"><h2 id="h1" tabindex="-1">Where are you?</h2><span class="key">Outdoors now</span></div>
+      <div class="opts" id="places"></div>
+    </section>
+    <section id="s2" hidden>
+      <div class="head"><h2 id="h2" tabindex="-1"></h2><button type="button" class="link" id="back">Change place</button></div>
+      <div class="opts" id="shelters" role="radiogroup" aria-labelledby="h2"></div>
+      <button type="button" class="main" id="go">Remove the Sun</button>
+    </section>
+    <section id="s3" hidden>
+      <p id="where" tabindex="-1"></p>
+      <div id="you"><span id="temp"></span><span id="feel"></span></div>
+      <p id="feel2"></p>
+      <div id="bar"><i></i></div>
+      <p id="cap" aria-live="polite"></p>
+      <div class="ctl"><button type="button" id="pause">Pause</button><button type="button" id="fast" aria-pressed="false">3× faster</button><button type="button" id="skip">Skip to end</button></div>
+      <svg class="chart" id="side" aria-hidden="true"></svg>
+    </section>
+    <section id="s4" hidden>
+      <h2 id="verdict" tabindex="-1"></h2>
+      <p id="sum"></p>
+      <p class="key">This tracks temperature only. Food, water and power are not in the model.</p>
+      <h3 id="trytitle"></h3>
+      <ul id="tries"></ul>
+      <div class="pair"><button type="button" id="other">Change place</button><button type="button" id="copy">Copy result</button></div>
+      <p id="copied" role="status" hidden></p>
+      <a class="watch" href="https://www.youtube.com/watch?v=X1_tTIKuXVk" target="_blank" rel="noopener">Watch the full episode</a>
+      <div class="follow"><a class="sub" href="https://www.youtube.com/@AskHypotheticaScience?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        <p><a href="https://www.facebook.com/askhypotheticascience" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@askhypotheticascience" target="_blank" rel="noopener">TikTok</a></p></div>
+      <h3>Why is Earth's average only <span id="gend"></span>?</h3>
+      <p>Because most of Earth is sea. By Day 100 the land surface averages <b id="lend"></b>, but the sea surface is still at <b id="send"></b>, and sea covers 71% of the planet. Water holds far more heat than land, so it cools much more slowly.</p>
+      <h3>Your temperature and Earth's average</h3>
+      <svg class="chart" id="chart" role="img" aria-label="Line chart of your temperature and Earth's average over 100 days"></svg>
+      <h3>What happened</h3>
+      <ul id="log"></ul>
+      <details><summary>How this is modelled</summary><p>Made by Hypothetica from our own simplified simulation: a heat-balance model of land, air and ocean run day by day for 100 days, plus an N-body run for Earth's path. It leaves out clouds, snowfall, storms and day-to-day weather. It is modelled, not a forecast: the Sun can't actually vanish. The unheated house assumes a few people and candles inside. The geothermal home is assumed to hold 18 °C. Below deck and in a submarine, you are assumed to be as warm as the top layer of the tropical sea. Earth's starting average of 13.9 °C is measured (NOAA). The scenery is an illustration, and it always shows daytime at the start. City lights going out are drawn, not modelled. Earth's average uses surface temperatures; your temperature is the air, room or ground around you. Frost on the scene follows the outdoor temperature, and frost on you and the edges follows your own. The frozen-soil line is estimated from the air and 4 m ground temperatures. The open sea stays liquid because it does in our run.</p></details>
+    </section>
+  </div>
+</div>
+<script>
+{
+const D = {"global":[13.9,11.8,11.1,10.4,9.8,9.2,8.7,8.2,7.7,7.3,6.9,6.5,6.1,5.8,5.5,5.2,4.9,4.6,4.4,4.1,3.9,3.7,3.5,3.3,3.1,2.9,2.8,2.6,2.5,2.3,2.2,2.1,2.0,1.8,1.7,1.6,1.5,1.4,1.3,1.2,1.1,1.1,1.0,0.9,0.8,0.7,0.7,0.6,0.5,0.4,0.4,0.3,0.2,0.2,0.1,0.1,-0.0,-0.1,-0.1,-0.2,-0.2,-0.3,-0.4,-0.4,-0.5,-0.5,-0.6,-0.6,-0.7,-0.7,-0.8,-0.8,-0.8,-0.9,-0.9,-1.0,-1.0,-1.1,-1.1,-1.2,-1.2,-1.2,-1.3,-1.3,-1.4,-1.4,-1.4,-1.5,-1.5,-1.6,-1.6,-1.6,-1.7,-1.7,-1.7,-1.8,-1.8,-1.8,-1.9,-1.9,-1.9],"cities":{"chicago":{"air":[-2.5,-3.0,-3.8,-4.8,-5.8,-6.9,-8.1,-9.2,-10.3,-11.4,-12.4,-13.4,-14.4,-15.2,-16.1,-16.8,-17.6,-18.2,-18.9,-19.4,-20.0,-20.4,-20.9,-21.3,-21.7,-22.1,-22.4,-22.8,-23.1,-23.3,-23.6,-23.8,-24.0,-24.2,-24.4,-24.6,-24.8,-24.9,-25.1,-25.2,-25.4,-25.5,-25.6,-25.7,-25.8,-25.9,-26.0,-26.1,-26.2,-26.3,-26.4,-26.5,-26.5,-26.6,-26.7,-26.7,-26.8,-26.9,-26.9,-27.0,-27.0,-27.1,-27.1,-27.2,-27.2,-27.3,-27.3,-27.4,-27.4,-27.5,-27.5,-27.6,-27.6,-27.6,-27.7,-27.7,-27.8,-27.8,-27.8,-27.9,-27.9,-27.9,-28.0,-28.0,-28.0,-28.1,-28.1,-28.1,-28.2,-28.2,-28.2,-28.2,-28.3,-28.3,-28.3,-28.4,-28.4,-28.4,-28.4,-28.5,-28.5],"ground4":[9.6,9.6,9.6,9.5,9.5,9.5,9.4,9.4,9.3,9.3,9.2,9.2,9.1,9.1,9.0,8.9,8.9,8.8,8.7,8.6,8.5,8.4,8.3,8.2,8.1,8.0,7.9,7.8,7.6,7.5,7.4,7.2,7.1,7.0,6.8,6.7,6.5,6.4,6.2,6.0,5.9,5.7,5.6,5.4,5.2,5.1,4.9,4.7,4.5,4.4,4.2,4.0,3.9,3.7,3.5,3.4,3.2,3.0,2.8,2.7,2.5,2.3,2.1,2.0,1.8,1.6,1.5,1.3,1.1,1.0,0.8,0.6,0.5,0.3,0.1,-0.0,-0.2,-0.4,-0.5,-0.7,-0.8,-1.0,-1.1,-1.3,-1.5,-1.6,-1.8,-1.9,-2.1,-2.2,-2.4,-2.5,-2.7,-2.8,-3.0,-3.1,-3.3,-3.4,-3.6,-3.7,-3.9]},"reykjavik":{"air":[0.5,0.3,0.4,0.4,0.3,0.1,-0.2,-0.5,-0.7,-1.0,-1.2,-1.4,-1.5,-1.6,-1.8,-1.9,-2.0,-2.0,-2.1,-2.2,-2.3,-2.3,-2.4,-2.5,-2.5,-2.6,-2.6,-2.7,-2.7,-2.8,-2.8,-2.9,-2.9,-3.0,-3.0,-3.0,-3.1,-3.1,-3.2,-3.2,-3.2,-3.3,-3.3,-3.3,-3.4,-3.4,-3.4,-3.5,-3.5,-3.5,-3.6,-3.6,-3.6,-3.6,-3.7,-3.7,-3.7,-3.8,-3.8,-3.8,-3.8,-3.9,-3.9,-3.9,-3.9,-4.0,-4.0,-4.0,-4.0,-4.0,-4.1,-4.1,-4.1,-4.1,-4.2,-4.2,-4.2,-4.2,-4.2,-4.2,-4.3,-4.3,-4.3,-4.3,-4.3,-4.4,-4.4,-4.4,-4.4,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.6,-4.6,-4.6,-4.6,-4.6],"ground4":[4.7,4.7,4.7,4.7,4.7,4.7,4.7,4.6,4.6,4.6,4.6,4.6,4.5,4.5,4.5,4.5,4.4,4.4,4.3,4.3,4.2,4.2,4.2,4.1,4.0,4.0,4.0,3.9,3.8,3.8,3.7,3.6,3.6,3.5,3.5,3.4,3.3,3.3,3.2,3.1,3.1,3.0,2.9,2.9,2.8,2.7,2.7,2.6,2.5,2.5,2.4,2.3,2.2,2.2,2.1,2.0,2.0,1.9,1.8,1.8,1.7,1.6,1.6,1.5,1.4,1.4,1.3,1.2,1.2,1.1,1.1,1.0,0.9,0.9,0.8,0.8,0.7,0.6,0.6,0.5,0.4,0.4,0.3,0.3,0.2,0.1,0.1,0.0,-0.0,-0.1,-0.1,-0.2,-0.3,-0.3,-0.4,-0.4,-0.5,-0.5,-0.6,-0.7,-0.7]},"singapore":{"air":[27.0,23.3,19.6,16.5,14.2,12.5,11.2,10.3,9.6,9.1,8.7,8.3,8.0,7.8,7.6,7.4,7.2,7.1,6.9,6.8,6.6,6.5,6.4,6.2,6.1,6.0,5.8,5.7,5.6,5.5,5.4,5.2,5.1,5.0,4.9,4.8,4.7,4.6,4.5,4.4,4.3,4.2,4.1,4.0,3.9,3.9,3.8,3.7,3.6,3.5,3.5,3.4,3.3,3.2,3.2,3.1,3.0,3.0,2.9,2.9,2.8,2.7,2.7,2.6,2.5,2.5,2.4,2.4,2.3,2.3,2.2,2.2,2.1,2.0,2.0,1.9,1.9,1.9,1.8,1.8,1.7,1.6,1.6,1.6,1.5,1.5,1.4,1.4,1.3,1.3,1.2,1.2,1.2,1.1,1.1,1.0,1.0,0.9,0.9,0.9,0.8],"ground4":[27.5,27.5,27.5,27.5,27.5,27.5,27.4,27.4,27.4,27.4,27.4,27.4,27.4,27.4,27.3,27.3,27.2,27.2,27.1,27.1,27.0,26.9,26.9,26.8,26.7,26.6,26.6,26.5,26.4,26.3,26.2,26.1,26.0,25.9,25.7,25.6,25.5,25.4,25.3,25.2,25.1,24.9,24.8,24.7,24.6,24.4,24.3,24.2,24.1,24.0,23.8,23.7,23.6,23.5,23.3,23.2,23.1,23.0,22.9,22.7,22.6,22.5,22.4,22.2,22.1,22.0,21.9,21.8,21.6,21.5,21.4,21.3,21.2,21.0,20.9,20.8,20.7,20.6,20.5,20.4,20.2,20.1,20.0,19.9,19.8,19.7,19.6,19.5,19.4,19.2,19.1,19.0,18.9,18.8,18.7,18.6,18.5,18.4,18.3,18.2,18.1]},"antarctica":{"air":[-31.0,-31.4,-31.9,-32.4,-33.0,-33.6,-34.2,-34.8,-35.3,-35.9,-36.5,-37.1,-37.7,-38.2,-38.8,-39.3,-39.9,-40.4,-40.9,-41.4,-41.9,-42.3,-42.8,-43.2,-43.6,-44.1,-44.5,-44.9,-45.2,-45.6,-46.0,-46.3,-46.6,-47.0,-47.3,-47.6,-47.9,-48.2,-48.5,-48.7,-49.0,-49.2,-49.5,-49.7,-49.9,-50.1,-50.4,-50.6,-50.8,-51.0,-51.1,-51.3,-51.5,-51.7,-51.8,-52.0,-52.1,-52.3,-52.4,-52.6,-52.7,-52.8,-53.0,-53.1,-53.2,-53.3,-53.4,-53.5,-53.6,-53.7,-53.8,-53.9,-54.0,-54.1,-54.2,-54.3,-54.4,-54.4,-54.5,-54.6,-54.7,-54.7,-54.8,-54.9,-54.9,-55.0,-55.1,-55.1,-55.2,-55.2,-55.3,-55.4,-55.4,-55.5,-55.5,-55.5,-55.6,-55.6,-55.7,-55.7,-55.8],"ground4":[-48.6,-48.6,-48.5,-48.5,-48.5,-48.5,-48.4,-48.4,-48.4,-48.3,-48.3,-48.3,-48.2,-48.2,-48.2,-48.1,-48.1,-48.1,-48.1,-48.0,-48.0,-48.0,-48.0,-47.9,-47.9,-47.9,-47.9,-47.9,-47.9,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.8,-47.9,-47.9,-47.9,-47.9,-47.9,-47.9,-48.0,-48.0,-48.0,-48.0,-48.0,-48.1,-48.1,-48.1,-48.2,-48.2,-48.2,-48.3,-48.3,-48.3,-48.4,-48.4,-48.4,-48.5,-48.5,-48.5,-48.6,-48.6,-48.7,-48.7,-48.8,-48.8,-48.8,-48.9,-48.9,-49.0,-49.0,-49.0,-49.1,-49.1,-49.2,-49.2,-49.3,-49.3,-49.4,-49.4,-49.5,-49.5,-49.6,-49.6,-49.6,-49.7,-49.8,-49.8,-49.8,-49.9]}},"ship":[27.5,22.5,19.2,17.1,15.6,14.5,13.8,13.2,12.8,12.5,12.2,11.9,11.7,11.6,11.4,11.2,11.1,10.9,10.8,10.6,10.5,10.3,10.2,10.1,9.9,9.8,9.7,9.6,9.4,9.3,9.2,9.1,8.9,8.8,8.7,8.6,8.5,8.4,8.3,8.2,8.1,8.0,7.9,7.8,7.7,7.7,7.6,7.5,7.4,7.3,7.3,7.2,7.1,7.0,7.0,6.9,6.8,6.8,6.7,6.6,6.6,6.5,6.5,6.4,6.3,6.3,6.2,6.2,6.1,6.0,6.0,5.9,5.9,5.8,5.8,5.7,5.7,5.6,5.6,5.5,5.5,5.4,5.4,5.3,5.3,5.2,5.2,5.1,5.1,5.0,5.0,4.9,4.9,4.8,4.8,4.8,4.7,4.7,4.6,4.6,4.5],"sea":[29.0,28.9,28.8,28.7,28.5,28.4,28.2,28.0,27.8,27.6,27.4,27.3,27.1,26.9,26.7,26.5,26.3,26.1,26.0,25.8,25.6,25.4,25.2,25.0,24.9,24.7,24.5,24.3,24.1,23.9,23.8,23.6,23.4,23.2,23.1,22.9,22.8,22.6,22.5,22.3,22.2,22.1,21.9,21.8,21.7,21.6,21.5,21.4,21.2,21.1,21.0,20.9,20.8,20.7,20.6,20.5,20.4,20.3,20.2,20.1,20.0,19.9,19.9,19.8,19.7,19.6,19.5,19.4,19.3,19.3,19.2,19.1,19.0,18.9,18.9,18.8,18.7,18.6,18.6,18.5,18.4,18.4,18.3,18.2,18.1,18.1,18.0,17.9,17.9,17.8,17.7,17.7,17.6,17.6,17.5,17.4,17.4,17.3,17.2,17.2,17.1],"au":[0.979,0.979,0.979,0.98,0.981,0.982,0.984,0.986,0.988,0.991,0.994,0.997,1.001,1.004,1.008,1.013,1.017,1.022,1.027,1.033,1.039,1.044,1.051,1.057,1.064,1.071,1.078,1.086,1.093,1.101,1.109,1.118,1.126,1.135,1.144,1.153,1.162,1.172,1.181,1.191,1.201,1.212,1.222,1.233,1.243,1.254,1.265,1.276,1.288,1.299,1.311,1.322,1.334,1.346,1.358,1.37,1.382,1.395,1.407,1.42,1.433,1.445,1.458,1.471,1.485,1.498,1.511,1.524,1.538,1.551,1.565,1.579,1.592,1.606,1.62,1.634,1.648,1.662,1.676,1.691,1.705,1.719,1.734,1.748,1.763,1.777,1.792,1.806,1.821,1.836,1.851,1.866,1.88,1.895,1.91,1.925,1.94,1.956,1.971,1.986,2.001]};
+// surface averages, day 0 to 100; Earth = 29% land + 71% sea
+const LAND = [8.5,1.4,-1.0,-3.1,-5.0,-6.7,-8.3,-9.8,-11.1,-12.3,-13.5,-14.5,-15.4,-16.3,-17.1,-17.9,-18.5,-19.1,-19.7,-20.3,-20.8,-21.2,-21.6,-22.0,-22.4,-22.8,-23.1,-23.4,-23.7,-23.9,-24.2,-24.4,-24.7,-24.9,-25.1,-25.3,-25.5,-25.6,-25.8,-26.0,-26.1,-26.3,-26.4,-26.5,-26.7,-26.8,-26.9,-27.0,-27.1,-27.2,-27.4,-27.4,-27.5,-27.6,-27.7,-27.8,-27.9,-28.0,-28.1,-28.1,-28.2,-28.3,-28.4,-28.4,-28.5,-28.6,-28.6,-28.7,-28.8,-28.8,-28.9,-29.0,-29.0,-29.1,-29.1,-29.2,-29.2,-29.3,-29.4,-29.4,-29.4,-29.5,-29.6,-29.6,-29.6,-29.7,-29.8,-29.8,-29.8,-29.9,-29.9,-30.0,-30.0,-30.1,-30.1,-30.1,-30.2,-30.2,-30.3,-30.3,-30.4];
+const SEA = [16.1,16.1,16.0,15.9,15.8,15.7,15.6,15.5,15.4,15.3,15.2,15.0,14.9,14.8,14.7,14.6,14.4,14.3,14.2,14.1,14.0,13.8,13.7,13.6,13.5,13.4,13.3,13.2,13.2,13.1,13.0,12.9,12.8,12.8,12.7,12.6,12.5,12.5,12.4,12.3,12.3,12.2,12.1,12.1,12.0,12.0,11.9,11.8,11.8,11.7,11.7,11.6,11.6,11.5,11.5,11.4,11.4,11.3,11.3,11.2,11.2,11.1,11.1,11.1,11.0,11.0,10.9,10.9,10.8,10.8,10.7,10.7,10.7,10.6,10.6,10.5,10.5,10.5,10.4,10.4,10.3,10.3,10.3,10.2,10.2,10.2,10.1,10.1,10.1,10.0,10.0,9.9,9.9,9.9,9.8,9.8,9.8,9.8,9.7,9.7,9.7];
+const PLACES = [
+ {id:"chicago", name:"Chicago", note:"Middle of a continent"},
+ {id:"ship", name:"At sea", note:"Ship or submarine near the equator"},
+ {id:"reykjavik", name:"Reykjavik", note:"By the sea, with volcanic heat"},
+ {id:"singapore", name:"Singapore", note:"On the equator, by a warm sea"},
+ {id:"antarctica", name:"Antarctic base", note:"Already deep in the cold"}];
+// phrase reads after the place name: "Chicago, in a house with no heating"
+const shelters = p => p === "ship" ? [
+ {id:"house", name:"Cabin, heating off", note:"Candles and body heat only", phrase:"in a cabin with no heating"},
+ {id:"cellar", name:"Below deck, or a submarine", note:"As warm as the sea around it", phrase:"below deck or in a submarine"},
+ {id:"out", name:"On deck", note:"No protection at all", phrase:"on deck"}] : [
+ {id:"house", name:p === "antarctica" ? "Hut, heating off" : "House, heating off", note:"Candles and body heat only", phrase:p === "antarctica" ? "in a hut with no heating" : "in a house with no heating"},
+ {id:"cellar", name:"Underground, 4 m down", note:"The ground cools slowly", phrase:"4 m underground"},
+ ...(p === "reykjavik" ? [{id:"geo", name:"Geothermal home", note:"Heated by hot water from below", phrase:"in a geothermal home"}] : []),
+ {id:"out", name:"Outside", note:"No protection at all", phrase:"outside"}];
+const EVENTS = [
+ [0, "8 min 20 s", "The last sunlight passes Earth. The sky goes black, even at noon."],
+ [1, "Day 1", "No plant on Earth has made food since the light went out."],
+ [2, "Day 2", "The average land surface drops below freezing."],
+ [7, "Day 7", "Land averages about −10 °C, but Earth's average is still 8 °C. The ocean is holding on."],
+ [30, "Day 30", "Polar seas have a 47 cm ice lid. The open ocean is still liquid."],
+ [56, "Day 56", "Earth's average drops below 0 °C. In our other runs this came anywhere from Day 31 to after Day 100."],
+ [67, "Day 67", "Earth is now farther from where the Sun was than Mars's orbit."],
+ [99, "Day 99", "Mars makes its closest pass, 59 million km away. It is flying off too."],
+ [100, "Day 100", "Earth is 261 million km along a straight line, moving at 30.3 km/s."]];
+// Seconds of playback at which each day is reached. Early days run slowly so every event can be read.
+const PACE = [[0,0],[4,1],[8,2],[13,7],[20,30],[27,56],[32,67],[39,99],[43,100]];
+const FEEL = [
+ [18, "Comfortable", "Normal room temperature."],
+ [10, "Chilly", "You need a jacket indoors."],
+ [4, "Cold", "Coat, hat and gloves weather."],
+ [0, "Very cold", "About as cold as a fridge."],
+ [-18, "Freezing", "Water turns to ice around you."],
+ [-28, "Freezer cold", "Colder than a home freezer."],
+ [-999, "Frostbite cold", "Bare skin can freeze within 10 to 30 minutes."]];
+const $ = i => document.getElementById(i);
+const LIGHT = 7;                       // seconds of playback for the last 8 min 20 s of light
+const still = matchMedia("(prefers-reduced-motion:reduce)");
+let view = "place", loc = "chicago", shel = "house", tried = {};
+let t = 0, day = 0, dark = 0, paused = false, fast = false, shown = -1, last = 0;
+
+const place = () => PLACES.find(p => p.id === loc);
+const shelter = () => shelters(loc).find(s => s.id === shel);
+const fmt = v => { const r = Math.abs(v) < 1 ? Math.round(v*10)/10 : Math.round(v); return (r < 0 ? "−" : "") + Math.abs(r) + " °C"; };
+const at = (a, d) => { const i = Math.min(99, Math.floor(d)); return a[i] + (a[i+1]-a[i])*(d-i); };
+const air = l => l === "ship" ? D.ship : D.cities[l].air;
+const memo = {};
+function series(l, s){
+  const k = l + "-" + s; if (memo[k]) return memo[k];
+  const a = air(l);
+  if (s === "out") return memo[k] = a;
+  if (s === "cellar") return memo[k] = l === "ship" ? D.sea : D.cities[l].ground4;
+  if (s === "geo") return memo[k] = a.map(() => 18);
+  // unheated house: indoor air relaxes toward outside + 3 C (people, candles), 1.5-day time constant
+  let T = Math.max(20, a[0] + 1); const out = [T];
+  for (let d = 0; d < 100; d++){ for (let j = 0; j < 10; j++){ const o = a[d] + (a[d+1]-a[d])*j/10; T += (o + 3 - T) / 1.5 * 0.1; } out.push(Math.round(T*10)/10); }
+  return memo[k] = out;
+}
+// first whole day below 0 C; 0 = already below at the start, 101 = never in the run
+const frozen = (l, s) => { const i = series(l, s).findIndex(v => v < 0); return i < 0 ? 101 : i; };
+const feel = T => FEEL.find(f => T >= f[0]);
+
+// ---------- screens ----------
+function show(v, focus = true){
+  view = v; if (v !== "run" && v !== "end") paused = false;
+  const running = v === "light" || v === "run", end = v === "end";
+  $("s1").hidden = v !== "place"; $("s2").hidden = v !== "shelter"; $("s3").hidden = !running; $("s4").hidden = !end;
+  $("title").hidden = running || end; $("hud").hidden = !(running || end); $("over").hidden = !(running || end);
+  document.body.classList.toggle("night", v === "run" || end);
+  document.body.classList.toggle("end", end);
+  $("hud").classList.toggle("day", v === "light");
+  if (v === "place" || v === "shelter"){ t = day = dark = 0; }
+  if (v === "place") $("places").innerHTML = PLACES.map(p => `<button type="button" class="opt" id="p-${p.id}"><span><b>${p.name}</b><small>${p.note}</small></span><i>${fmt(air(p.id)[0])}</i></button>`).join("");
+  if (v === "shelter"){ $("h2").textContent = {ship:"Shelter at sea", antarctica:"Shelter in Antarctica"}[loc] || `Shelter in ${place().name}`; drawShelters(); }
+  if (focus){ const f = {place:"h1", shelter:"h2", light:"where", end:"verdict"}[v]; if (f) $(f).focus({preventScroll:true}); if (v !== "run"){ scrollTo(0, 0); $("panel").scrollTop = 0; } }
+}
+function drawShelters(){
+  $("shelters").innerHTML = shelters(loc).map(s => `<button type="button" class="opt" role="radio" id="s-${s.id}" aria-checked="${s.id === shel}" tabindex="${s.id === shel ? 0 : -1}"><span><b>${s.name}</b><small>${s.note}</small></span><i>${fmt(series(loc, s.id)[0])}</i></button>`).join("");
+}
+function start(){
+  t = day = dark = 0; shown = -1; paused = false; last = 0;
+  $("pause").textContent = "Pause"; $("where").textContent = `${place().name}, ${shelter().phrase}`;
+  show("light"); caption("The Sun is gone, but you can't tell yet.", "Its last light is still on its way to Earth."); tellTemp();
+}
+function caption(a, b){ $("cap").innerHTML = `<b>${a}</b>${b}`; }
+function tellTemp(){
+  const T = at(series(loc, shel), day), f = feel(T);
+  $("temp").textContent = fmt(T); $("feel").textContent = f[1]; $("feel2").textContent = f[2];
+  $("bar").firstElementChild.style.width = day + "%";
+}
+function earth(d){
+  $("under").textContent = `Earth's average: ${fmt(at(D.global, d))}`;
+  $("split").textContent = `Land ${fmt(at(LAND, d))}, sea ${fmt(at(SEA, d))}`;
+}
+function step(dt){
+  t += dt * (fast ? 3 : 1);
+  if (view === "light"){
+    const left = Math.max(0, Math.ceil(500 * (1 - t / LIGHT)));
+    $("big").textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2, "0")}`;
+    $("under").textContent = "until the last sunlight arrives";
+    if (t >= LIGHT){ t = 0; show("run"); }
+    return;
+  }
+  dark = Math.min(1, t / 0.7);
+  let i = PACE.findIndex(p => p[0] > t); if (i < 0) i = PACE.length - 1;
+  const [t0, d0] = PACE[i-1], [t1, d1] = PACE[i];
+  day = Math.min(100, d0 + (d1-d0) * (t-t0) / (t1-t0));
+  $("big").textContent = "Day " + Math.floor(day);
+  earth(day);
+  tellTemp(); chart($("side"), day);
+  while (shown + 1 < EVENTS.length && EVENTS[shown+1][0] <= day){ shown++; caption(`Latest event: ${EVENTS[shown][1]}`, EVENTS[shown][2]); }
+  if (t >= PACE.at(-1)[0] + 2.5 * (fast ? 3 : 1)) finish();
+}
+function finish(){
+  day = 100; dark = 1; tried[`${loc}-${shel}`] = 1; result(); show("end"); chart($("chart"), 100);
+}
+function result(){
+  const n = frozen(loc, shel), ys = series(loc, shel);
+  $("big").textContent = "Day 100"; earth(100);
+  $("verdict").textContent = n === 0 ? "Below freezing from the start" : n > 100 ? "Above freezing for all 100 days" : `Above freezing until Day ${n}`;
+  $("sum").textContent = `${place().name}, ${shelter().phrase}: from ${fmt(ys[0])} to ${fmt(ys[100])}.`;
+  $("trytitle").textContent = `Days above freezing, ${loc === "ship" ? "at sea" : place().name}`;
+  $("tries").innerHTML = shelters(loc).map(s => { const k = frozen(loc, s.id), d = Math.min(100, k);
+    return tried[`${loc}-${s.id}`] ? `<li><span>${s.name}</span><em>${k > 100 ? "All 100 days" : k ? d + " days" : "None"}</em><div class="track"><i style="width:${d}%"></i></div></li>`
+      : `<li><span>${s.name}</span><button type="button" data-s="${s.id}" aria-label="Try ${s.name}">Try it</button></li>`; }).join("");
+  const mine = n > 0 && n <= 100 ? [[n, "Day " + n, "Where you are drops below freezing."]] : [];
+  $("log").innerHTML = [...EVENTS, ...mine].sort((a, b) => a[0]-b[0]).map(e => `<li><b>${e[1]}</b><span>${e[2]}</span></li>`).join("");
+  $("gend").textContent = fmt(D.global[100]); $("lend").textContent = fmt(LAND[100]); $("send").textContent = fmt(SEA[100]);
+  $("copied").hidden = true;
+}
+
+// ---------- chart, both lines labelled where they end ----------
+function chart(svg, now){
+  const w = svg.clientWidth, h = svg.clientHeight; if (!w || !h) return;
+  const ys = series(loc, shel), all = ys.concat(D.global), pl = 34, pr = 52, pt = 12, pb = 24;
+  const lo = Math.min(-20, Math.floor(Math.min(...all)/20)*20), hi = Math.max(20, Math.ceil(Math.max(...all)/20)*20);
+  const X = d => pl + (w-pl-pr)*d/100, Y = v => pt + (h-pt-pb)*(hi-v)/(hi-lo);
+  const line = a => { let p = ""; for (let i = 0; i <= Math.floor(now); i++) p += `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(a[i]).toFixed(1)}`; return p + `L${X(now).toFixed(1)},${Y(at(a, now)).toFixed(1)}`; };
+  let s = "";
+  for (let v = lo; v <= hi; v += 20) s += `<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? "var(--line)" : "var(--dim)"}"/><text x="${pl-7}" y="${Y(v)+4}" fill="var(--dim)" font-size="13" text-anchor="end">${v < 0 ? "−" + -v : v}${v === hi ? "°" : ""}</text>`;
+  for (const d of [0, 50, 100]) s += `<text x="${X(d)}" y="${h-5}" fill="var(--dim)" font-size="13" text-anchor="${d ? "middle" : "start"}">Day ${d}</text>`;
+  let a = Y(at(ys, now)), b = Y(at(D.global, now)); const ya = a, yb = b;
+  if (Math.abs(a-b) < 16){ const m = (a+b)/2, up = a <= b ? -8 : 8; a = m + up; b = m - up; }
+  for (const [arr, c, y, ty, n] of [[D.global, "var(--earth)", yb, b, "Earth"], [ys, "var(--you)", ya, a, "You"]])
+    s += `<path d="${line(arr)}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(now)}" cy="${y}" r="4" fill="${c}"/><text x="${X(now)+9}" y="${ty+5}" fill="${c}" font-size="14" font-weight="700">${n}</text>`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = s;
+}
+
+// ---------- scene ----------
+const cv = $("sky"), screen = cv.getContext("2d");
+let cx = screen;
+let W = 0, H = 0;
+const stars = Array.from({length:130}, (_, i) => { const r = k => { const v = Math.sin(i*k)*43758.5453; return v - Math.floor(v); }; return [r(12.9898), r(78.233), r(39.425)*.7+.35, r(4.1)*6]; });
+const hex = c => [1,3,5].map(i => parseInt(c.slice(i, i+2), 16));
+const mix = (a, b, k) => { const x = hex(a), y = hex(b); return "#" + x.map((v, i) => Math.round(v+(y[i]-v)*k).toString(16).padStart(2, "0")).join(""); };
+const clamp = v => Math.max(0, Math.min(1, v));
+const rnd = i => { const v = Math.sin(i*12.9898)*43758.5453; return v - Math.floor(v); };
+
+// Freezing. world follows the outdoor temperature, mine follows yours. Both run 0 to 1 and ease toward the simulated value.
+const cold = {T:20, world:0, mine:0, wave:-1, was:false};
+let anim = 0;                          // seconds of scene animation; stops while paused
+function chill(dt){
+  const out = at(air(loc), day), T = at(series(loc, shel), day), ramp = dark * Math.min(1, .15 + day/5);
+  const world = clamp((1-out)/28)*ramp, mine = clamp((1-T)/28)*ramp, e = still.matches ? 1 : 1-Math.exp(-dt*3);
+  if (!dark){ cold.T = Math.max(T, -5); cold.world = cold.mine = 0; cold.wave = -1; cold.was = false; return; }
+  cold.world += (world-cold.world)*e; cold.mine += (mine-cold.mine)*e; cold.T += (T-cold.T)*(still.matches ? 1 : 1-Math.exp(-dt*.9));
+  if (T < 0 && !cold.was){ cold.was = true; cold.wave = 0; }        // the moment you drop below freezing
+  if (cold.wave >= 0){ cold.wave += dt/1.3; if (cold.wave > 1) cold.wave = -1; }
+}
+// ---------- ice on the screen edges: faceted shards. Redrawn only when it has grown.
+const ice = document.createElement("canvas"), ix = ice.getContext("2d");
+let shards = [], iceAt = -1;
+function seedIce(){
+  shards = []; iceAt = -1; const S = Math.min(W, H);
+  const edge = (len, at, nx, ny, deep, q) => {                       // shards standing on one edge
+    const n = Math.round(len/(S*.075)); for (let i = 0; i <= n; i++){
+      const m = (i+rnd(q+i)*.7)/n, c = Math.abs(m-.5)*2, w = S*(.05+.06*rnd(q+i+40)), l = S*deep*(.35+.65*rnd(q+i+80))*(.45+.75*c*c), lean = (rnd(q+i+120)-.5)*w*1.6;
+      const [x, y] = at(m); shards.push([x, y, nx, ny, w, l, lean, rnd(q+i+160)*.45]); } };
+  edge(W, m => [m*W, H], 0, -1, .2, 1000); edge(W, m => [m*W, 0], 0, 1, .07, 1300);
+  edge(H*.6, m => [0, H*.4+m*H*.6], 1, 0, .13, 1600); edge(H*.6, m => [W, H*.4+m*H*.6], -1, 0, .16, 1900);
+}
+function growIce(k){
+  if (Math.abs(k-iceAt) < .006) return; iceAt = k;
+  ix.clearRect(0, 0, W, H); if (k < .01) return;
+  for (const [x, y, nx, ny, w, l, lean, born] of shards){ const f = clamp((k-born)/.5); if (!f) continue;
+    const tx = -ny, ty = nx, q = l*f, px = x+nx*q+tx*lean, py = y+ny*q+ty*lean, sx = x+tx*lean*.2, sy = y+ty*lean*.2;
+    ix.globalAlpha = .34; ix.fillStyle = "#9fd2ee"; ix.beginPath(); ix.moveTo(x-tx*w*.6, y-ty*w*.6); ix.lineTo(px, py); ix.lineTo(sx, sy); ix.fill();
+    ix.globalAlpha = .5; ix.fillStyle = "#e4f5ff"; ix.beginPath(); ix.moveTo(sx, sy); ix.lineTo(px, py); ix.lineTo(x+tx*w*.6, y+ty*w*.6); ix.fill(); }
+  ix.globalAlpha = 1;
+}
+
+// ---------- Theo, the same cartoon man as in the video, changing with temperature T
+/* theo rig: start (generated by put_theo.py, edit man.js instead) */
+const THEO = (() => {
+// "You", Hypothetica's man as a 2D cartoon. Hand-written canvas code only, no AI images.
+// Units: feet at (0,0), top of head about -300. Head is a r=62 ball.
+const INK='#1d1a2b';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
+const ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+const mix=(a,b,k)=>{a=hex(a);b=hex(b);return '#'+a.map((v,i)=>Math.round(lerp(v,b[i],clamp(k))).toString(16).padStart(2,'0')).join('')};
+const rnd=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
+const P2=s=>new Path2D(s);
+let LIGHT={dx:-7,dy:-7};           // where the light sits, for the cel shadow side
+function shape(c,p,fill,o={}){
+  c.save();c.fillStyle=fill;c.fill(p);
+  c.save();c.clip(p);
+  if(o.inside)o.inside(c);
+  const k=o.k??1;
+  if(k){
+    const cut=(dx,dy,col)=>{const q=new Path2D();q.rect(-3000,-3000,6000,6000);q.addPath(p,new DOMMatrix([1,0,0,1,dx,dy]));c.fillStyle=col;c.fill(q,'evenodd')};
+    cut(LIGHT.dx*k,LIGHT.dy*k,o.shade||'rgba(38,22,72,.30)');
+    cut(-LIGHT.dx*.42*k,-LIGHT.dy*.42*k,o.lite||'rgba(255,244,214,.34)');
+  }
+  if(o.over)o.over(c);
+  c.restore();
+  if(o.lw!==0){c.strokeStyle=INK;c.lineWidth=o.lw||5;c.lineJoin=c.lineCap='round';c.stroke(p)}
+  c.restore();
+}
+function ink(c,pts,w=4,col=INK){        // tapered brush line through a quadratic
+  const [a,b,d]=pts,n=14,L=[],R=[];
+  for(let i=0;i<=n;i++){const t=i/n,u=1-t,x=u*u*a[0]+2*u*t*b[0]+t*t*d[0],y=u*u*a[1]+2*u*t*b[1]+t*t*d[1];
+    let tx=2*u*(b[0]-a[0])+2*t*(d[0]-b[0]),ty=2*u*(b[1]-a[1])+2*t*(d[1]-b[1]);const m=Math.hypot(tx,ty)||1;
+    const h=w/2*(.25+.75*Math.sin(Math.PI*clamp(t*.9+.08)));L.push([x-ty/m*h,y+tx/m*h]);R.unshift([x+ty/m*h,y-tx/m*h])}
+  c.fillStyle=col;c.beginPath();L.concat(R).forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fill();
+}
+function line(c,pts,w,col=INK){c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()}
+const ell=(x,y,rx,ry,r=0)=>{const p=new Path2D();p.ellipse(x,y,rx,ry,r,0,7);return p};
+function elbow(a,b,l1,l2,side){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.5)||1;
+  const h=Math.sqrt(Math.max(0,l1*l1-((d*d+l1*l1-l2*l2)/(2*d))**2)),m=(d*d+l1*l1-l2*l2)/(2*d),D=Math.hypot(dx,dy)||1;
+  return [a[0]+dx/D*m-dy/D*h*side,a[1]+dy/D*m+dx/D*h*side]}
+function limb(a,e,b,w0,w1){             // soft tube through the joint
+  const n=18,L=[],R=[],C=[lerp((a[0]+b[0])/2,e[0],1.35),lerp((a[1]+b[1])/2,e[1],1.35)];
+  for(let i=0;i<=n;i++){const t=i/n,u=1-t,x=u*u*a[0]+2*u*t*C[0]+t*t*b[0],y=u*u*a[1]+2*u*t*C[1]+t*t*b[1];
+    let tx=2*u*(C[0]-a[0])+2*t*(b[0]-C[0]),ty=2*u*(C[1]-a[1])+2*t*(b[1]-C[1]);const m=Math.hypot(tx,ty)||1,h=lerp(w0,w1,t)/2;
+    L.push([x-ty/m*h,y+tx/m*h]);R.unshift([x+ty/m*h,y-tx/m*h])}
+  const p=new Path2D(),A0=Math.atan2(L[0][1]-R[R.length-1][1],L[0][0]-R[R.length-1][0]);
+  L.forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));R.forEach(q=>p.lineTo(...q));p.arc(a[0],a[1],w0/2,A0+Math.PI,A0,true);p.closePath();
+  const Sd=new Path2D(),R2=[...R].reverse();L.forEach((q,i)=>i?Sd.lineTo(...q):Sd.moveTo(...q));for(const q of R)Sd.lineTo(...q);p.sides=Sd;p.C=C;
+  p.end=Math.atan2(b[1]-C[1],b[0]-C[0]);return p}
+function sleeve(c,p,col,o={}){shape(c,p,col,{...o,lw:0});c.strokeStyle=INK;c.lineWidth=o.lw||5;c.lineCap=c.lineJoin='round';c.stroke(p.sides)}
+// part of a quadratic arm, from t0 to t1, as [start, control, end]
+function part(a,C,b,t0,t1){const P=t=>{const u=1-t;return[u*u*a[0]+2*u*t*C[0]+t*t*b[0],u*u*a[1]+2*u*t*C[1]+t*t*b[1]]},A=P(t0),B=P(t1),M=P((t0+t1)/2);return[A,[2*M[0]-(A[0]+B[0])/2,2*M[1]-(A[1]+B[1])/2],B]}
+function tube(a,C,b,w0,w1){return limb(a,[(a[0]+b[0])/2+(C[0]-(a[0]+b[0])/2)/1.35,(a[1]+b[1])/2+(C[1]-(a[1]+b[1])/2)/1.35],b,w0,w1)}
+
+const COL={skin:'#f7dcb4',sweat:'#2f93a8',scarf:'#f5b930',jean:'#46669f',boot:'#7d4b2b',blan:'#d6402f',blanIn:'#8f2430',hair:'#5a3524'};
+function skinAt(cold){return cold<.5?mix(COL.skin,'#ead7cf',cold*2):mix('#ead7cf','#a9c8ea',(cold-.5)*2)}
+
+function hand(c,x,y,a,skin,o={}){       // mitten-simple hand: palm, thumb, two finger creases
+  c.save();c.translate(x,y);c.rotate(a);if(o.flip)c.scale(1,-1);const k=o.k||1;c.scale(k,k);
+  if(o.pose==='point'){shape(c,P2('M10,-9 L34,-7 Q40,-2 34,3 L12,4 Z'),skin,{lw:4,k:.4})}
+  shape(c,P2(o.pose==='open'?'M-5,-11 Q4,-16 10,-13 L23,-20 Q29,-18 25,-12 L19,-7 L31,-6 Q34,-1 29,2 L20,2 L27,8 Q27,14 21,13 L10,12 Q2,14 -5,11 Z':'M-5,-11 Q8,-18 18,-11 Q27,-3 21,8 Q13,16 -5,11 Z'),skin,{lw:4.2,k:.5});
+  if(o.pose!=='open'){ink(c,[[21,-3],[15,-4],[10,-2]],2.6);ink(c,[[20,4],[14,3],[10,4]],2.6);
+    shape(c,P2('M0,-9 Q3,-21 11,-19 Q17,-16 11,-7 Z'),skin,{lw:3.8,k:.3})}
+  c.restore()}
+
+// e: {eye, lid, gx, gy, pupil, brow(-1 angry..1 worried), browUp, mouth, squint, blink}
+function head(c,o){
+  const e=o.e,yaw=o.yaw||0,cold=o.cold||0,t=o.t||0,skin=skinAt(cold),fx=yaw*21,pit=(o.pitch||0)*12;
+  c.save();c.translate(o.x,o.y);c.rotate(o.tilt||0);c.scale(1/(o.sq||1),o.sq||1);
+  const lwid=5;
+  if(!o.hood)for(const d of [-1,1]){const ex=d*60-yaw*15;if(d*yaw>.55)continue;
+    shape(c,ell(ex,4+pit*.3,11,14,d*.15),mix(skin,'#e07a62',.18+cold*.22),{lw:lwid,k:.5});ink(c,[[ex+d*4,-3],[ex-d*2,2],[ex+d*2,9]],3)}
+  // one curl, shaped like our question mark
+  const cw=(o.curl||0),up=o.hood?-3:0;
+  c.save();c.translate(yaw*9,-58+up);c.rotate(cw*.22+yaw*.12);
+  const cp=[];for(let i=0;i<=26;i++){const v=i/26;let X,Y;if(v<.3){const q=v/.3;X=lerp(1,8,q);Y=lerp(6,-9,q)}else{const q=(v-.3)/.7,A=.75-q*4.2,R=lerp(11,7.5,q);X=1+Math.cos(A)*R;Y=-17+Math.sin(A)*R}cp.push([X,Y,lerp(5.4,1.2,v)])}
+  for(const[g,col]of[[3.6,INK],[0,mix(COL.hair,'#e8f6ff',o.frost||0)]]){c.fillStyle=col;for(let i=0;i<26;i++)for(let k=0;k<4;k++){const u=k/4,P=cp[i],Q=cp[i+1];c.beginPath();c.arc(lerp(P[0],Q[0],u),lerp(P[1],Q[1],u),lerp(P[2],Q[2],u)+g,0,7);c.fill()}}c.restore();
+  const H=P2('M0,-62 C36,-62 62,-36 62,-2 C62,37 37,61 0,61 C-37,61 -62,37 -62,-2 C-62,-36 -36,-62 0,-62 Z');
+  shape(c,H,skin,{lw:lwid+.6,k:1.7,lite:'rgba(255,250,232,.5)',shade:'rgba(70,34,92,.24)',inside:c=>{
+    c.save();c.filter='blur(5px)';const ck=cold<.55?mix('#f29a84','#ea5a50',cold*1.8):mix('#ea5a50','#6f86d8',(cold-.55)*2.2);c.globalAlpha=.62;
+    c.fillStyle=ck;for(const d of [-1,1])c.fill(ell(fx+d*37,20+pit,13,8.5));c.restore();
+    if(cold>.15)for(const d of [-1,1])for(let i=0;i<3;i++)ink(c,[[fx+d*37-7+i*6,24+pit],[fx+d*37-5+i*6,20+pit],[fx+d*37-3+i*6,16+pit]],2.2,'rgba(150,50,70,'+(.55*clamp(cold*2))+')');
+    const bd=o.beard??.25;if(bd>0){c.save();const J=P2(`M-64,8 Q${fx-46},${24+pit} ${fx*1.1-27},${23+pit} Q${fx*1.1},${17+pit} ${fx*1.1+27},${23+pit} Q${fx+48},${24+pit} 64,6 V70 H-64Z`);c.filter='blur(3px)';c.fillStyle=`rgba(92,58,52,${.12+.40*bd})`;c.fill(J);c.filter='none';c.clip(J);
+      for(let i=0;i<150;i++){const a=rnd(i+12)*124-62,b=22+rnd(i+212)*42,l=2.2+bd*3;line(c,[[a,b+pit],[a+(rnd(i)-.5)*2.4,b+pit+l]],1.3+bd*.4,`rgba(70,40,38,${.22+.6*bd})`)}c.restore()}
+    // hair-thin shine on the bald dome
+    ink(c,[[-38,-26],[-31,-44],[-12,-50]],5,'rgba(255,255,255,.65)');
+  }});
+  // eyes
+  const bl=e.blink?1:(e.lid||0), ew=14.5*(e.eye||1), eh=18.5*(e.eye||1);
+  for(const d of [-1,1]){
+    const sq=1-Math.max(0,d*yaw)*.26, X=fx+d*21*(1-Math.abs(yaw)*.08), Y=-5+pit;
+    if(e.squint){ink(c,[[X-d*-10,Y-9],[X+d*1,Y-2],[X-d*9,Y]],6);ink(c,[[X-d*-10,Y+8],[X+d*1,Y+1],[X-d*9,Y]],6)}
+    else if(bl>.92){ink(c,[[X-12*sq,Y+3],[X,Y+10],[X+12*sq,Y+3]],6)}
+    else if(e.wide){                       // wide-open fright: white eye, tiny pupil
+      const E=ell(X,Y,13.5*sq,17);c.fillStyle='#fffdf6';c.fill(E);c.fillStyle=INK;c.fill(ell(X+(e.gx||0)*4,Y+(e.gy||0)*5,4.6*sq,6));c.strokeStyle=INK;c.lineWidth=4.2;c.stroke(E)}
+    else{
+      const px=X+(e.gx||0)*7,py=Y+(e.gy||0)*7+1,rw=8*sq*(e.eye||1),rh=12*(e.eye||1),E=ell(px,py,rw,rh);
+      c.save();if(bl>0){const cl=new Path2D();cl.rect(px-40,py-rh+rh*2*bl,80,60);c.clip(cl)}
+      c.fillStyle=INK;c.fill(E);c.fillStyle='#fff';c.fill(ell(px-2.4+(e.gx||0)*1.5,py-4.6,2.7,3.5));c.globalAlpha=.55;c.fill(ell(px+2.6,py+4.6,1.4,1.8));c.restore();
+      if(bl>0)ink(c,[[px-13*sq,py-rh+rh*2*bl+1],[px,py-rh+rh*2*bl-3],[px+13*sq,py-rh+rh*2*bl+1]],5)}
+    // brows
+    const b=e.brow||0,bu=(e.browUp||0)*9+(e.wide?5:0),bx=X,by=Y-eh-5-bu;
+    c.save();ink(c,[[bx-d*-13*sq,by+b*6],[bx+d*1,by-4],[bx-d*12*sq,by-b*7]],8.5);
+    if(o.frost>.2)ink(c,[[bx+d*13*sq,by+b*6-2],[bx+d*1,by-6],[bx-d*10*sq,by-b*7-2]],3.6,'#f1fbff');c.restore();
+  }
+  if(e.under)for(const d of[-1,1])ink(c,[[fx+d*21-10,19+pit],[fx+d*21,23+pit],[fx+d*21+10,18+pit]],2.6,'rgba(70,40,90,.55)');
+  // nose
+  const nx=fx*1.42,ny=15+pit,nc=cold<.6?mix('#f0b384','#ee5b46',cold*1.7):mix('#ee5b46','#7d8fe0',(cold-.6)*1.8);
+  c.fillStyle=nc;c.fill(ell(nx,ny,8.6,6.8));c.fillStyle='rgba(255,255,255,.65)';c.fill(ell(nx-2.6,ny-2.6,2.4,1.7));ink(c,[[nx-8,ny+3],[nx+(yaw>=0?3:-3),ny+10],[nx+8,ny+2]],3.4);
+  if((o.frost||0)>.55){const l=(o.frost-.55)*30;c.fillStyle='#dff4ff';c.beginPath();c.moveTo(nx-3.4,ny+6);c.lineTo(nx+3.4,ny+6);c.lineTo(nx+.4,ny+8+l);c.closePath();c.fill();c.strokeStyle='#5b86b5';c.lineWidth=1.4;c.stroke()}
+  // mouth
+  const mx=fx*1.12,my=36+pit,m=e.mouth||'smile';
+  if(m==='smile'){ink(c,[[mx-15,my-3],[mx,my+11],[mx+16,my-5]],5.2);ink(c,[[mx+13,my-8],[mx+18,my-6],[mx+19,my-1]],3)}
+  else if(m==='grin'){shape(c,P2(`M${mx-19},${my-6} Q${mx},${my-1} ${mx+19},${my-7} Q${mx+15},${my+16} ${mx},${my+16} Q${mx-15},${my+15} ${mx-19},${my-6}Z`),'#5b1a2c',{lw:4.4,k:0,inside:c=>{c.fillStyle='#fff';c.fillRect(mx-24,my-9,48,10);c.fillStyle='#e8606a';c.fill(ell(mx,my+17,11,7))}})}
+  else if(m==='flat')ink(c,[[mx-11,my+2],[mx,my],[mx+12,my+3]],5);
+  else if(m==='frown')ink(c,[[mx-14,my+7],[mx,my-6],[mx+14,my+7]],5.4);
+  else if(m==='wobble'){line(c,[-15,-9,-3,3,9,15].map((q,i)=>[mx+q,my+3+(i%2?-3:3)*(1+.3*Math.sin(t*22+i))]),4.4)}
+  else if(m==='o'){const k=e.open||1;shape(c,ell(mx,my+4,9.5*(.8+.2*k),13*k),'#5b1a2c',{lw:4.6,k:0,inside:c=>{c.fillStyle='#e8606a';c.fill(ell(mx,my+4+13*k,8,7*k))}})}
+  else if(m==='puff'){shape(c,ell(mx+4,my+2,6,6.5),'#5b1a2c',{lw:4.6,k:0})}
+  else if(m==='chatter'){const g=Math.abs(Math.sin(t*31))*3.6;
+    shape(c,P2(`M${mx-18},${my-5} Q${mx},${my-10} ${mx+18},${my-5} Q${mx+23},${my+4} ${mx+17},${my+10+g} Q${mx},${my+14+g} ${mx-17},${my+10+g} Q${mx-23},${my+4} ${mx-18},${my-5}Z`),'#4a1626',{lw:4.6,k:0,inside:c=>{
+      c.fillStyle='#fffdf4';c.fillRect(mx-26,my-12,52,13);c.fillRect(mx-26,my+3+g,52,16);c.strokeStyle='rgba(60,40,80,.55)';c.lineWidth=1.8;for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(mx+i*7.5,my-12);c.lineTo(mx+i*7.5,my+1);c.moveTo(mx+i*7.5,my+3+g);c.lineTo(mx+i*7.5,my+20);c.stroke()}}})}
+  c.restore();
+}
+function scarf(c,o){                     // chunky knit wrap + a tail that swings late
+  const x=o.x,y=o.y,sw=o.sway||0;
+  const knit=(c,x0,x1,y0,y1,lean)=>{for(let i=x0;i<x1;i+=9)ink(c,[[i,y0],[i+lean,(y0+y1)/2],[i,y1]],2.6,'rgba(140,72,10,.65)')};
+  if(!o.noTail){const s=o.side||-1;c.save();c.translate(x+s*17,y+7);c.rotate(sw*.35-s*.06);
+    for(let i=-2;i<=2;i++)line(c,[[i*5.5,54],[i*6+sw*4,67]],3.4,INK);
+    shape(c,P2('M-13,-4 L13,-4 L15,56 L-15,56 Z'),COL.scarf,{lw:4.8,k:.7,over:c=>{for(let j=6;j<56;j+=8)ink(c,[[-15,j],[0,j+5],[15,j]],2.4,'rgba(140,72,10,.6)');c.fillStyle='#fff2c8';c.fillRect(-20,38,40,7)}});c.restore()}
+  shape(c,P2(`M${x-37},${y-9} Q${x},${y+7} ${x+37},${y-9} Q${x+46},${y+3} ${x+37},${y+13} Q${x},${y+29} ${x-37},${y+13} Q${x-46},${y+3} ${x-37},${y-9}Z`),COL.scarf,{lw:5,k:.9,over:c=>knit(c,x-40,x+42,y-8,y+22,5)});
+}
+function leg(c,h,f,side,o={}){
+  const k=elbow(h,[f[0],f[1]-18],41,41,side);
+  shape(c,limb(h,k,[f[0],f[1]-14],27,22),COL.jean,{lw:5,k:.8,over:c=>{ink(c,[[k[0]-12,k[1]-3],[k[0]-2,k[1]+2],[k[0]+9,k[1]-2]],2.6,'rgba(20,25,70,.6)');ink(c,[[f[0]-14,f[1]-26],[f[0],f[1]-21],[f[0]+14,f[1]-27]],3,'rgba(20,25,70,.6)')}});
+  c.save();c.translate(f[0],f[1]);c.rotate(o.rot||0);const d=o.dir||1;c.scale(d,1);
+  shape(c,P2('M-16,-27 L15,-27 L17,-17 Q34,-16 36,-3 L36,0 L-17,0 Z'),COL.boot,{lw:5,k:.7,over:c=>{c.fillStyle='rgba(30,14,18,.75)';c.fillRect(-20,-6,60,8);ink(c,[[4,-20],[10,-17],[16,-18]],2.8,'#f1d9a0');ink(c,[[7,-14],[13,-11],[19,-13]],2.8,'#f1d9a0')}});
+  c.restore()}
+function mug(c,x,y,o={}){                // his "?" mug; later it holds the candle
+  c.save();c.translate(x,y);c.rotate(o.rot||0);const k=o.k||1;c.scale(k,k);
+  if(o.candle){shape(c,P2('M-8,-46 L8,-47 L9,-18 L-9,-18Z'),'#fff1cf',{lw:3.6,k:.5});ink(c,[[-7,-38],[-10,-30],[-6,-24]],3,'rgba(190,140,80,.7)');line(c,[[0,-46],[0,-53]],3)}
+  const s=o.side||1;c.strokeStyle=INK;c.lineWidth=14;c.beginPath();c.arc(s*18,-2,10,-1.6,1.6,s<0);c.stroke();c.strokeStyle='#e9eef2';c.lineWidth=6;c.stroke();
+  shape(c,P2('M-19,-22 L19,-22 L17,17 Q0,23 -17,17Z'),'#f2f4f2',{lw:4.4,k:.8});
+  c.fillStyle='#3a2320';c.fill(ell(0,-22,17.5,4.4));c.strokeStyle=INK;c.lineWidth=3.4;c.stroke(ell(0,-22,18.6,5));
+  c.fillStyle='#e59f12';c.font='900 27px Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',0,1);
+  if(o.candle&&o.flame!==0){flame(c,0,-53,o.flame??1,o.t||0,o.bend||0)}
+  c.restore()}
+function flame(c,x,y,k,t,bend=0){
+  const f=1+.10*Math.sin(t*17)+.07*Math.sin(t*29+1),b=bend*16+Math.sin(t*9)*1.3;
+  c.save();c.translate(x,y);c.scale(k*.95,k*f);
+  const F=(w,h,col)=>{c.fillStyle=col;c.fill(P2(`M0,3 C${-w},1 ${-w*.9},${-h*.45} ${b},${-h} C${w*.9+b*.3},${-h*.45} ${w},1 0,3Z`))};
+  F(11,38,'#ff8a1f');F(8,29,'#ffc53d');F(4.6,17,'#fff6d0');c.restore()}
+function quilt(c,cx,cy,w,h,rot=0){       // stitched quilt squares
+  c.save();c.translate(cx,cy);c.rotate(rot);
+  for(let i=-w;i<=w;i+=30)for(let j=-h;j<=h;j+=30){const q=(Math.round(i/30)+Math.round(j/30))&1;if(q){c.fillStyle='rgba(255,205,150,.15)';c.fillRect(i,j,30,30)}}
+  c.setLineDash([7,5]);for(let i=-w;i<=w;i+=30)line(c,[[i,-h],[i+4,h]],2.4,'rgba(92,10,30,.62)');for(let j=-h;j<=h;j+=30)line(c,[[-w,j],[w,j+3]],2.4,'rgba(92,10,30,.62)');c.setLineDash([]);c.restore()}
+function frostEdge(c,pts,k){if(k<=0)return;for(let i=0;i<pts.length;i++){const[x,y]=pts[i],r=(3+rnd(i+4)*6)*k;c.fillStyle=i%2?'#f4fcff':'#cfeafb';c.fill(ell(x,y,r*1.5,r))}}
+
+// one arm = one list of 45 points: shoulder (0), rounded elbow (16-28), hand (44). Every sleeve is a stroke along it, so it can't come apart.
+function bentArm(S,E,H,r){const un=(A,B)=>{const m=Math.hypot(B[0]-A[0],B[1]-A[1])||1;return[(B[0]-A[0])/m,(B[1]-A[1])/m,m]},a=un(E,S),b=un(E,H),q=Math.min(r,a[2]*.7,b[2]*.6),A=[E[0]+a[0]*q,E[1]+a[1]*q],B=[E[0]+b[0]*q,E[1]+b[1]*q],P=[];
+  for(let i=0;i<=16;i++)P.push([lerp(S[0],A[0],i/16),lerp(S[1],A[1],i/16)]);for(let i=1;i<=12;i++){const t=i/12,u=1-t;P.push([u*u*A[0]+2*u*t*E[0]+t*t*B[0],u*u*A[1]+2*u*t*E[1]+t*t*B[1]])}
+  for(let i=1;i<=16;i++)P.push([lerp(B[0],H[0],i/16),lerp(B[1],H[1],i/16)]);return P}
+function armTube(c,P,from,to,w,col,m,round){const n=Math.hypot(LIGHT.dx,LIGHT.dy)||1,ox=LIGHT.dx/n,oy=LIGHT.dy/n;
+  const go=(a,b,w,col,cap,x=0,y=0)=>{c.beginPath();for(let i=a;i<=b;i++)c.lineTo(P[i][0]+x,P[i][1]+y);c.lineCap=cap;c.lineJoin='round';c.lineWidth=w;c.strokeStyle=col;c.stroke()};
+  go(from,to,w+9.5,INK,'butt');go(round?0:from,to-m,w,col,round?'round':'butt');go(from+3,to-m,w*.28,'rgba(38,22,72,.26)','butt',-ox*w*.34,-oy*w*.34)}
+function man(c,p){
+  const cold=p.cold||0,t=p.t||0,skin=skinAt(cold),sh=(p.shake||0),jx=Math.sin(t*47)*sh*2.2,jy=Math.sin(t*61+1)*sh*.9;
+  c.save();c.translate(p.x,p.y);c.scale((p.flip?-1:1)*p.s,p.s);
+  if(!p.noShadow){c.save();c.filter='blur(4px)';c.fillStyle='rgba(18,10,40,.42)';c.fill(ell(p.shx||0,1,p.shw||70,9));c.restore()}
+  const hx=(p.hip||[0,-96])[0],hy=(p.hip||[0,-96])[1],lean=p.lean||0,L=86;
+  const nx=hx+Math.sin(lean)*L+jx,ny=hy-Math.cos(lean)*L*(p.str||1)+jy;
+  const ax=Math.cos(lean),ay=Math.sin(lean),shL=[nx-31*ax-ay*-14,ny-31*ay+25],shR=[nx+31*ax,ny+31*ay+25];
+  const hL=p.hL||[-52,-92],hR=p.hR||[52,-92];
+  if(p.cape){shape(c,P2(`M${nx-30},${ny+2} Q${hx-78},${ny+42} ${hx-74},${hy+58} Q${hx},${hy+74} ${hx+74},${hy+58} Q${hx+78},${ny+42} ${nx+30},${ny+2}Z`),COL.blanIn,{lw:5,over:c=>quilt(c,hx,hy,120,180)})}
+  const arm=(S,Hd,side,pose,far)=>{const E=elbow(S,Hd,40,38,side),P=bentArm(S,E,Hd,15),col=far?mix(COL.sweat,'#1b3f63',.28):COL.sweat,a=Math.atan2(Hd[1]-E[1],Hd[0]-E[0]);
+    armTube(c,P,far?0:4,44,22,col,0,true);
+    c.save();c.translate(Hd[0],Hd[1]);c.rotate(a);shape(c,P2('M-9,-14 L3,-13 L3,13 L-9,14Z'),mix(COL.sweat,'#0f4a63',.35),{lw:4.2,k:.4});c.restore();
+    hand(c,Hd[0]+Math.cos(a)*7,Hd[1]+Math.sin(a)*7,a,skin,{pose,flip:side<0})};
+  const f=p.front||'R';                  // which arm is in front of the body
+  if(f!=='L'&&!p.bothFront)arm(shL,hL,p.eL??1,p.poseL,true);
+  leg(c,[hx-14,hy-4],p.fL||[-22,0],p.kL??1,{dir:p.dL||p.dir||1,rot:p.rL});
+  leg(c,[hx+14,hy-4],p.fR||[22,0],p.kR??-1,{dir:p.dR||p.dir||1,rot:p.rR});
+  // sweater
+  c.save();c.translate(nx,ny);c.rotate(Math.atan2(hx-nx,hy-ny)*-1);const T=Math.hypot(hx-nx,hy-ny);
+  shape(c,P2(`M-27,-1 Q-43,6 -42,${T*.5} Q-43,${T*.8} -37,${T+6} Q0,${T+15} 37,${T+6} Q43,${T*.8} 42,${T*.5} Q43,6 27,-1Z`),COL.sweat,{lw:5.2,k:1.2,over:c=>{
+    c.fillStyle='rgba(8,50,80,.30)';c.fillRect(-60,T-6,120,30);for(let i=-40;i<=40;i+=8)line(c,[[i,T-4],[i,T+14]],2.2,'rgba(8,40,70,.5)');
+    c.fillStyle='#f2ead6';c.globalAlpha=.9;c.fillRect(-60,T*.46,120,7);c.fillRect(-60,T*.60,120,7);c.globalAlpha=1;for(let i=0;i<14;i++)ink(c,[[-36+i*31%74,14+i*13%52],[-33+i*31%74,17+i*13%52],[-30+i*31%74,14+i*13%52]],2.2,'rgba(8,40,70,.35)');
+  }});c.restore();
+  if(p.cape){const g=p.grip||0;for(const d of[-1,1]){const w=lerp(30,8,g);
+    shape(c,P2(`M${nx+d*8},${ny-4} Q${nx+d*56},${ny+4} ${hx+d*66},${hy-6} L${hx+d*76},${hy+56} Q${hx+d*52},${hy+68} ${hx+d*(w+10)},${hy+60} Q${hx+d*w*.7},${hy-20} ${nx+d*(w*.7+6)},${ny+26}Z`),COL.blan,{lw:5.2,k:1.3,over:c=>quilt(c,hx+d*40,hy-20,90,130,d*.12)});
+    if(p.frost)frostEdge(c,[...Array(9)].map((_,i)=>[hx+d*(24+i*6),hy+64-Math.abs(i-5)*1.5]),p.frost)}}
+  scarf(c,{x:nx+1,y:ny+2,sway:p.sway,side:p.tail||-1,noTail:p.noTail});
+  const hd={x:nx+Math.sin(lean)*30+(p.hx||0)+jx*.6,y:ny-51+(p.hy||0),yaw:p.yaw,pitch:p.pitch,tilt:(p.tilt||0)+jx*.008,e:p.e,cold,frost:p.frost||0,t,curl:p.curl,sq:p.sq,beard:p.beard};
+  head(c,hd);
+  if(p.bothFront||f==='L')arm(shL,hL,p.eL??1,p.poseL);
+  if(p.item)p.item(c);
+  if(!(f==='L'&&!p.bothFront))arm(shR,hR,p.eR??-1,p.poseR);else arm(shR,hR,p.eR??-1,p.poseR);
+  if(p.after)p.after(c);
+  c.restore();
+}
+// blanket pulled over the head: face peeks out. Origin = middle of the seat, units as man().
+function bundled(c,p){
+  const t=p.t||0,cold=p.cold||0,sh=p.shake||0,jx=Math.sin(t*47)*sh*2,jy=Math.sin(t*59+1)*sh,hug=p.hug||0,skin=skinAt(cold);
+  c.save();c.translate(p.x,p.y);c.scale(p.s,p.s);
+  const br=Math.sin(t*2.2)*1.2,top=-196+(p.dy||0)+hug*8+br*.6,hx=(p.hx||0)+jx,cy=top+62;
+  if(p.legs){leg(c,[-20,-22],[-36,62],-1,{dir:-1});leg(c,[20,-22],[36,62],1,{dir:1})}
+  // outer blanket
+  const w=88-hug*8;
+  const BODY=P2(`M${hx},${top-22} C${hx+58},${top-24} ${hx+84},${top+24} ${hx+80},${cy+24} C${hx+82},${cy+48} ${w+10},${cy+64} ${w+16},-40 C${w+26},-6 ${w+22},14 ${w+12},22 Q${w*.5},34 0,26 Q${-w*.5},34 ${-w-12},22 C${-w-22},14 ${-w-26},-6 ${-w-16},-40 C${-w-10},${cy+64} ${hx-82},${cy+48} ${hx-80},${cy+24} C${hx-84},${top+24} ${hx-58},${top-24} ${hx},${top-22}Z`);shape(c,BODY,COL.blan,{lw:5.6,k:1.7,over:c=>{quilt(c,0,-90,180,210,.03);
+    ink(c,[[hx-60,cy+44],[hx-70,cy+76],[-w+4,-34]],6,'rgba(80,8,30,.55)');ink(c,[[hx+60,cy+44],[hx+72,cy+80],[w-4,-30]],6,'rgba(80,8,30,.55)');ink(c,[[-w,-6],[-w*.5,8],[-20,2]],5,'rgba(80,8,30,.5)');ink(c,[[w,-8],[w*.55,6],[24,0]],5,'rgba(80,8,30,.5)')}});
+  // hood opening
+  shape(c,P2(`M${hx},${top-4} C${hx+50},${top-6} ${hx+67},${top+30} ${hx+65},${cy+16} C${hx+63},${cy+52} ${hx+36},${cy+76} ${hx},${cy+84} C${hx-36},${cy+76} ${hx-63},${cy+52} ${hx-65},${cy+16} C${hx-67},${top+30} ${hx-50},${top-6} ${hx},${top-4}Z`),'#6e1a2c',{lw:4.6,k:.8});
+  c.save();c.translate(hx,cy+62+jy);c.scale(.92,1);scarf(c,{x:0,y:0,noTail:true});c.restore();
+  c.save();c.translate(hx,cy+jy);c.scale(.94,.94);head(c,{x:0,y:4,yaw:p.yaw,pitch:p.pitch,tilt:(p.tilt||0)+jx*.01,e:p.e,cold,frost:p.frost||0,t,curl:p.curl,hood:true,beard:p.beard});c.restore();
+  // blanket edges crossing under the chin
+  for(const d of[-1,1])shape(c,P2(`M${hx+d*64},${cy+34} C${hx+d*62},${cy+62} ${hx+d*34},${cy+84} ${d*-6},${cy+100} L${d*2},-6 Q${d*40},10 ${d*62},0 Q${d*84},${cy+110} ${hx+d*76},${cy+42}Z`),COL.blan,{lw:4.8,k:1,over:c=>quilt(c,d*40,-60,120,130,d*.2)});
+  if(p.frost)for(const d of[-1,1])frostEdge(c,[...Array(8)].map((_,i)=>{const a=-1.45+i*.20;return[hx+d*Math.cos(a)*76,cy-4+Math.sin(a)*80]}),p.frost*.8);
+  // arms: blanket over shoulder and elbow, the sweater sleeve comes out of it on the same curve, then the hand.
+  // Order: both arms, then the thing he holds, then both hands. Strokes along one curve, so nothing can come apart.
+  const hs=[];
+  if(p.hands){const[a,b]=p.hands;for(const[q,d]of[[b,1],[a,-1]]){const X=q[0]+jx*.7,Y=q[1]+jy,S=[hx*.5+d*62,-64],E=[d*93+hx*.3,8],H=[X,Y];
+    const P=bentArm(S,E,H,20);armTube(c,P,26,44,22,COL.sweat,0);armTube(c,P,3,34,38,COL.blan,2);
+    c.setLineDash([7,5]);for(const v of[8,15,24]){const k=Math.atan2(P[v+1][1]-P[v][1],P[v+1][0]-P[v][0]);line(c,[[P[v][0]+Math.sin(k)*17,P[v][1]-Math.cos(k)*17],[P[v][0]-Math.sin(k)*17,P[v][1]+Math.cos(k)*17]],2.4,'rgba(92,10,30,.62)')}c.setLineDash([]);
+    const e=Math.atan2(H[1]-E[1],H[0]-E[0]);hs.push([X+Math.cos(e)*5,Y+Math.sin(e)*5,e,d])}}
+  if(p.item)p.item(c,{hx,cy,jx,jy});
+  for(const[x,y,e,d]of hs)hand(c,x,y,e,skin,{flip:d>0,k:1.05});
+  if(p.after)p.after(c,{hx,cy,jx,jy});
+  c.restore();
+}
+function puff(c,x,y,k,s=1){             // cartoon breath cloud, k = age 0..1
+  if(k<=0||k>=1)return;const a=Math.min(1,k*6)*(1-k)**1.1;c.save();c.globalAlpha=a*.62;c.fillStyle='#eaf6ff';c.filter=`blur(${1.5+k*5*s}px)`;
+  const r=(7+k*22)*s;for(const[dx,dy,q]of[[0,0,1],[.9,-.35,.75],[-.6,-.5,.65],[1.5,.3,.5]])c.fill(ell(x+k*62*s+dx*r,y-k*22*s+dy*r,r*q,r*q*.85));c.restore()}
+
+return {man, bundled, mug, puff};
+})();
+/* theo rig: end */
+const INK = "#1d1a2b", lerp = (a, b, k) => a+(b-a)*k;
+// He is drawn on his own small canvas about 15 times a second, then copied into the scene.
+const BOX = [-165, -352, 330, 385];    // his drawing area: x, y, width, height, feet at 0,0
+const theoNow = document.createElement("canvas"), theoWas = document.createElement("canvas");
+const theo = {at:-1, key:"", stage:-1, fade:1};
+const stageOf = T => T > 14 ? 0 : T > 6 ? 1 : T > -2 ? 2 : 3;    // sweater, blanket on shoulders, arms wrapped, bundled up
+function drawTheo(c, T, live, t, indoors){
+  const on = (a, b) => clamp((a-T)/(a-b)), frost = on(-3, -27), numb = T < -24, shake = live ? on(9, -18)*.9 : 0, stage = theo.stage;
+  const cold = Math.min(indoors ? .75 : 1, .4*on(14, 0)+.6*on(0, -28)), blink = live && !still.matches && t%3.7 < .13, startled = view === "run" && day > 0 && day < .45;
+  const look = still.matches ? .2 : Math.sin(t*.55)*.5, e = {gx:look, blink};
+  if (startled) Object.assign(e, {wide:true, mouth:"o", browUp:1.1, brow:.4, blink:false});
+  else if (numb) Object.assign(e, {squint:true, brow:.6, mouth:"chatter"});
+  else if (stage === 3) Object.assign(e, {brow:1, mouth:"chatter", under:.6});
+  else if (stage === 2) Object.assign(e, {brow:.9, mouth:"wobble"});
+  else if (stage === 1) Object.assign(e, {brow:.5, mouth:"flat"});
+  else e.mouth = "smile";
+  const p = {x:0, y:0, s:1, t, yaw:look*.5, cold, frost, shake, beard:Math.min(.95, .25+day*.02), e, curl:live && !still.matches ? Math.sin(t*1.3)*.25 : 0, tilt:numb ? .06 : 0};
+  if (stage === 3) THEO.bundled(c, {...p, y:-62, hug:.4+.6*on(-2, -20), legs:true});
+  else if (stage === 2) THEO.man(c, {...p, cape:true, grip:.55, hL:[14, -126], hR:[-12, -110], eL:1, eR:-1, bothFront:true, noTail:true});
+  else if (stage === 1) THEO.man(c, {...p, cape:true, grip:.1, sway:Math.sin(t*1.1)*.1});
+  else THEO.man(c, {...p, sway:Math.sin(t*1.1)*.12, ...(indoors ? {hR:[62, -128], eR:1, hL:[-50, -100], item:q => THEO.mug(q, 76, -138)} : {})});
+}
+function person(x, y, h, T, live, wob, indoors){
+  const c = cx, s = h/300, k = Math.min(2, devicePixelRatio || 1), now = performance.now(), on = (a, b) => clamp((a-T)/(a-b));
+  const w0 = Math.ceil(BOX[2]*s*k), h0 = Math.ceil(BOX[3]*s*k), st = stageOf(T), key = [view, loc, shel, w0, h0, day > 0 && day < .45].join();
+  if (key !== theo.key || st !== theo.stage || now-theo.at > (live ? 66 : 100)){
+    if (st !== theo.stage && theo.stage >= 0 && theo.key.split(",").slice(1, 3).join() === `${loc},${shel}` && live && !still.matches){
+      theoWas.width = theoNow.width; theoWas.height = theoNow.height; if (theoNow.width) theoWas.getContext("2d").drawImage(theoNow, 0, 0); theo.fade = now; } else if (st !== theo.stage) theo.fade = -1e9;
+    theo.stage = st; theo.key = key; theo.at = now;
+    if (theoNow.width !== w0 || theoNow.height !== h0){ theoNow.width = w0; theoNow.height = h0; }
+    const q = theoNow.getContext("2d"); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, w0, h0); q.setTransform(s*k, 0, 0, s*k, -BOX[0]*s*k, -BOX[1]*s*k); drawTheo(q, T, live, wob, indoors);
+  }
+  const at = [x+BOX[0]*s, y+BOX[1]*s, BOX[2]*s, BOX[3]*s], f = clamp((now-theo.fade)/350);
+  if (f < 1 && theoWas.width){ c.globalAlpha = 1-f; c.drawImage(theoWas, ...at); c.globalAlpha = Math.min(1, f*1.6); }
+  c.drawImage(theoNow, ...at); c.globalAlpha = 1;
+  // ice climbing his boots, shiver marks and breath
+  const frost = on(-3, -27), shake = live ? on(9, -18) : 0;
+  c.save(); c.translate(x, y); c.scale(h/100, h/100); c.lineCap = c.lineJoin = "round";
+  if (frost > 0){ c.globalAlpha = .85; for (let i = 0; i < 9; i++){ const q = -21+i*5.2, l = frost*frost*(7+rnd(i+230)*13); c.fillStyle = i%2 ? "#bfe4f7" : "#eaf8ff"; c.beginPath(); c.moveTo(q-4.2, 1); c.lineTo(q+(rnd(i+250)-.5)*4, -l); c.lineTo(q+4.2, 1); c.fill(); } }
+  if (shake > .12){ c.strokeStyle = dark > .5 ? "#bfe6fb" : "#2f6b93"; c.lineWidth = 1.6; c.globalAlpha = clamp(shake*1.3); const p = still.matches ? 0 : Math.sin(wob*16)*1.2;
+    for (const d of [-1, 1]) for (let i = 0; i < (shake > .55 ? 2 : 1); i++){ const a = d*(39+i*5+p), n = 6-i; c.beginPath(); c.moveTo(a, -58-n*1.2); c.quadraticCurveTo(a+d*3, -58-n*.6, a, -58); c.quadraticCurveTo(a-d*3, -58+n*.6, a, -58+n*1.2); c.stroke(); } }
+  if (live && T < 10) for (let i = 0; i < 5; i++){ const q = (wob*.38+i*.11)%1; if (q > .7) continue; c.globalAlpha = Math.min(1, q*7)*(1-q/.7)*(.16+.26*on(10, -10)); c.fillStyle = "#eef8ff"; c.beginPath(); c.arc(11+q*34, -70-q*13+Math.sin(q*7+i)*1.5, 2+q*9, 0, 7); c.fill(); }
+  c.restore(); c.globalAlpha = 1;
+}
+let base = [1, 0, 0, 1, 0, 0];
+const back = document.createElement("canvas"), backCx = back.getContext("2d");
+let backAt = -1, backKey = "";
+
+// ---------- scene ----------
+function paint(){
+  if (!W) return;
+  const dk = dark, u = Math.min(W/390, H/330, 2), wob = still.matches ? 0 : anim, live = view === "run" || view === "end" || view === "light";
+  const ship = loc === "ship", pole = loc === "antarctica", deep = shel === "cellar", inside = shel === "house" || shel === "geo";
+  const g = H*(deep ? .38 : ship ? .8 : .82), T = cold.T, fw = cold.world, fm = cold.mine;
+  const n = c => mix(c, "#07090f", dk*.7);                          // the same colour after the light is gone
+  const rime = mix("#f4fbff", "#5d82a0", dk*.28);                   // frost keeps catching starlight, so it stays bright
+  const iced = (c, k) => mix(n(c), rime, clamp(k));
+  const box = (c, x, y, w, h) => { cx.fillStyle = c; cx.fillRect(x, y, w, h); };
+  const poly = (c, ...p) => { cx.fillStyle = c; cx.beginPath(); p.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.fill(); };
+  const disc = (c, x, y, r) => { cx.fillStyle = c; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); };
+  const line = (c, w, ...p) => { cx.strokeStyle = c; cx.lineWidth = w; cx.lineCap = cx.lineJoin = "round"; cx.beginPath(); p.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.stroke(); };
+  const text = (s, x, y, c, al = "center") => { cx.font = `700 ${Math.max(13, 13*u)}px Archivo, sans-serif`; cx.textAlign = al; cx.lineJoin = "round"; cx.lineWidth = 4; cx.strokeStyle = dk > .5 ? "rgba(5,8,14,.85)" : "rgba(255,255,255,.75)"; cx.strokeText(s, x, y); cx.fillStyle = c; cx.fillText(s, x, y); };
+  const icicles = (x, y, w, k, m, seed) => { const c = Math.max(3, Math.round(w/(7*u))); for (let i = 0; i < c; i++){ const l = clamp((k-.1-rnd(seed+i)*.35)/.55)*(4+rnd(seed+i+40)*m)*u, q = x+w*(i+.5)/c, b = (1.2+rnd(seed+i+20)*1.3)*u; if (l > .8) poly(i%3 ? "#cbe9f8" : "#ffffff", [q-b, y-.5], [q+b, y-.5], [q+b*.15, y+l]); } };
+  // a rounded frost cap lying on a flat edge, drooping a little over the front
+  const cap = (x, y, w, t, seed) => { if (t < .4) return; const m = Math.max(2, Math.round(w/(9*u))), st = w/m; cx.fillStyle = rime; cx.beginPath(); cx.moveTo(x-t*.35, y+t*.3); cx.quadraticCurveTo(x-t*.3, y-t, x+t, y-t); cx.lineTo(x+w-t, y-t); cx.quadraticCurveTo(x+w+t*.3, y-t, x+w+t*.35, y+t*.3); for (let i = m; i > 0; i--){ const q = x+st*i, d = t*(.35+rnd(seed+i)*.9); cx.quadraticCurveTo(q-st*.5, y+d*2, q-st, y+t*.3); } cx.fill(); };
+  const wash = (x, y, w, h, k) => { if (k < .02) return; const v = cx.createLinearGradient(0, y, 0, y-h); v.addColorStop(0, `rgba(214,236,249,${.75*k})`); v.addColorStop(1, "rgba(214,236,249,0)"); cx.fillStyle = v; cx.fillRect(x, y-h, w, h); };
+  // window with frost feathers growing from its corners
+  const pane = (x, y, w, h, k, sky) => { cx.save(); cx.beginPath(); cx.rect(x, y, w, h); cx.clip(); box(sky, x, y, w, h);
+    if (dk > .3 && sky !== "#ffd982") for (let i = 0; i < 6; i++) disc(`rgba(255,255,255,${dk*.9})`, x+w*rnd(i+510), y+h*rnd(i+520), .9*u);
+    if (k > .02){ const L = Math.hypot(w, h)*.62*k; cx.strokeStyle = "#eefaff"; cx.lineCap = "round"; cx.globalAlpha = .9; cx.lineWidth = Math.max(.8, .8*u); cx.beginPath();
+      [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([a, b, dx, dy], ci) => { for (let i = 0; i < 6; i++){ const an = .08+i*.28+rnd(ci*9+i)*.1, l = L*(.55+.45*rnd(ci*7+i+60)); cx.moveTo(a, b); cx.lineTo(a+dx*Math.cos(an)*l, b+dy*Math.sin(an)*l); for (let q = 1; q < 6; q++){ const px = a+dx*Math.cos(an)*l*q/6, py = b+dy*Math.sin(an)*l*q/6, m = l*.2*(1-q/8); for (const sg of [-.75, .75]){ cx.moveTo(px, py); cx.lineTo(px+dx*Math.cos(an+sg)*m, py+dy*Math.sin(an+sg)*m); } } } }); cx.stroke();
+      cx.globalAlpha = 1; for (const [a, b] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){ const v = cx.createRadialGradient(a, b, 0, a, b, L); v.addColorStop(0, "rgba(226,243,253,.8)"); v.addColorStop(1, "rgba(226,243,253,0)"); cx.fillStyle = v; cx.fillRect(x, y, w, h); } }
+    cx.restore(); };
+  const sr = (deep ? 17 : 23)*u, sx = W*.82, sy = Math.max(g*(deep ? .56 : .4), 60+sr*1.8);
+  const rw = Math.min(W*.6, 236*u), rx = Math.max(10*u, W*.04), rhh = deep ? Math.min(138*u, (H-g)*(ship ? .66 : .7)) : 118*u, ry = g+(H-g)*(ship ? .1 : .19);
+  const z = deep ? .5 : 1, uu = u*z;
+  const windows = (x, y, w, h, cols, rows, seed) => { const cw = w/cols, rh = h/rows; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){ const i = seed+r*7+c, on = dk > .5 && rnd(i) > .35 && day < 1+rnd(i+31)*22;
+      box(on ? "#ffcf6b" : dk > .5 ? mix("#1a2430", "#7f9db3", fw*.55) : "#dff2fc", x+cw*(c+.24), y+rh*(r+.2), cw*.52, rh*.52);
+      if (fw > .08) box(rime, x+cw*(c+.16), y+rh*(r+.72), cw*.68, Math.max(.7, 2*uu*fw)); } };
+  // sky, city and ground change slowly: draw them on their own canvas about 8 times a second
+  const key = [view, loc, shel, W, H, dk].join(), fresh = key !== backKey || performance.now()-backAt > 120;
+  if (fresh){ backKey = key; backAt = performance.now(); cx = backCx;
+  const sky = cx.createLinearGradient(0, 0, 0, g); sky.addColorStop(0, mix("#4fb3ee", "#020308", dk)); sky.addColorStop(1, mix("#c4e9fb", "#0f1626", dk));
+  cx.fillStyle = sky; cx.fillRect(0, 0, W, g+2);
+  if (dk > 0) for (const [x, y, r, p] of stars){ cx.globalAlpha = dk*(.6+.25*Math.sin(wob*1.3+p)); disc("#fff", x*W, y*g*.94, r); }
+  cx.globalAlpha = 1;
+  // the Sun, then the gap where it was
+  if (dk < 1){ cx.globalAlpha = 1-dk; disc("rgba(255,240,170,.35)", sx, sy, sr*1.75); disc("rgba(255,236,140,.6)", sx, sy, sr*1.32); disc("#ffd21f", sx, sy, sr); cx.globalAlpha = 1; }
+  if (dk > 0){ cx.globalAlpha = dk; cx.setLineDash([5*u, 6*u]); cx.strokeStyle = "#aeb6c4"; cx.lineWidth = 1.5*u; cx.beginPath(); cx.arc(sx, sy, sr, 0, 7); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1; }
+
+  // ---------- background: each place, windows going dark over the first weeks
+  const tower = (px, w, h, kind, col, i) => { if (deep && px < .5) return; const x = W*px, bw = w*uu, bh = h*uu, y = g-bh; let top = y;
+    if (kind === 1){ box(iced(col, fw*.18), x+bw*.2, y-14*uu, bw*.6, 15*uu); cap(x+bw*.2, y-14*uu, bw*.6, 5*uu*fw, i+20); top = y-14*uu; }
+    if (kind === 2) line(iced("#6d8ea3", fw*.5), 2*uu, [x+bw/2, y], [x+bw/2, y-26*uu]);
+    if (kind === 3){ poly(iced(col, fw*.7), [x, y], [x+bw/2, y-15*uu], [x+bw, y]); }
+    if (kind === 4){ box(iced("#7a5a48", fw*.3), x+bw*.55, y-10*uu, bw*.3, 7*uu); line(n("#4a3a30"), 1.2*uu, [x+bw*.58, y-3*uu], [x+bw*.58, y]); line(n("#4a3a30"), 1.2*uu, [x+bw*.82, y-3*uu], [x+bw*.82, y]); }
+    box(iced(col, fw*.15), x, y, bw, bh); box("rgba(0,0,0,.13)", x+bw*.78, y, bw*.22, bh);
+    windows(x+bw*.06, y+6*uu, bw*.88, bh-10*uu, Math.max(2, Math.round(w/8)), Math.max(2, Math.round(h/13)), i*50);
+    wash(x, g, bw, bh*.55, fw); if (kind !== 3){ cap(x, y, bw, 6*uu*fw, i*9); icicles(x, y+3*uu*fw, bw, fw*.9, 7*z, i*17); } };
+  if (loc === "chicago"){ const B = ["#7fb0c9","#94a9c4","#8fc0cf","#7e9fbd"]; [[.02,30,66,1],[.13,26,88,2],[.24,32,58,4],[.34,28,104,1],[.425,34,76,0],[.52,30,122,2],[.605,32,84,1],[.695,28,60,4],[.77,30,46,0],[.86,30,72,1],[.945,32,56,4]].forEach(([x, w, h, k], i) => tower(x, w, h, k, B[i%4], i)); }
+  if (loc === "singapore"){ [[.3,24,64,0],[.38,28,92,1],[.46,22,70,2]].forEach(([x, w, h, k], i) => tower(x, w, h, k, "#8dbfc6", i+30)); [0,1,2].forEach(i => tower(.57+i*.085, 20, 84, 9, "#9db8cc", i+40)); const x = W*.57, y = g-84*uu; cx.fillStyle = n("#c3d3dd"); cx.beginPath(); cx.moveTo(x-12*uu, y-9*uu); cx.lineTo(x+W*.17+38*uu, y-9*uu); cx.quadraticCurveTo(x+W*.17+30*uu, y+3*uu, x+W*.17+18*uu, y+2*uu); cx.lineTo(x-4*uu, y+2*uu); cx.fill();
+    const px = W*.94, b = g; line(n("#7a5a3c"), 4*uu, [px, b], [px-3*uu, b-26*uu], [px+2*uu, b-50*uu]); for (let i = 0; i < 6; i++){ const a = -2.9+i*.5; cx.strokeStyle = n("#3f8f4c"); cx.lineWidth = 4*uu; cx.beginPath(); cx.moveTo(px+2*uu, b-50*uu); cx.quadraticCurveTo(px+Math.cos(a)*16*uu, b-58*uu+Math.sin(a)*10*uu, px+Math.cos(a)*25*uu, b-46*uu+Math.sin(a)*8*uu); cx.stroke(); } }
+  if (loc === "reykjavik"){ const far = iced("#8fc3dc", fw*.3), pk = (x, h, w) => { poly(far, [W*x-w*uu, g], [W*x, g-h*uu], [W*x+w*uu, g]); poly(iced("#f4fbff", .3*dk), [W*x-w*.3*uu, g-h*.7*uu], [W*x, g-h*uu], [W*x+w*.34*uu, g-h*.66*uu], [W*x+w*.12*uu, g-h*.74*uu], [W*x-w*.08*uu, g-h*.64*uu]); }; if (!deep){ pk(.28, 66, 90); pk(.5, 84, 110); } pk(.74, 58, 100);
+    const kx = W*(deep ? .8 : .66), st = iced("#d5d9d6", fw*.3); [[20,34],[15,50],[10,66],[5,84]].forEach(([a, b]) => box(st, kx-a*uu, g-b*uu, a*2*uu, b*uu)); poly(st, [kx-5*uu, g-84*uu], [kx, g-100*uu], [kx+5*uu, g-84*uu]); box(dk > .5 && day < 9 ? "#ffcf6b" : n("#5d7382"), kx-2*uu, g-60*uu, 4*uu, 22*uu);
+    [["#d9574a",.36],["#e8c04b",.44],["#4d8fc4",.52],["#e9e4d8",.755],["#5aa07a",.835]].forEach(([c, x], i) => { if (deep && x < .5) return; const a = W*x, w = 25*uu, h = 20*uu; box(iced(c, fw*.3), a, g-h, w, h); poly(iced("#5b4a4a", fw*1.6), [a-3*uu, g-h], [a+w/2, g-h-12*uu], [a+w+3*uu, g-h]); windows(a+2*uu, g-h+3*uu, w-4*uu, h*.6, 2, 1, i*20+700); wash(a, g, w, h, fw); }); }
+  if (pole){ poly(iced("#d6edf8", fw*.3), [0,g],[0,g-34*uu],[W*.3,g-54*uu],[W*.52,g-32*uu],[W*.78,g-60*uu],[W,g-40*uu],[W,g]); poly(iced("#eef8fd", fw*.35), [0,g],[W*.2,g-18*uu],[W*.46,g-26*uu],[W*.7,g-14*uu],[W,g-24*uu],[W,g]);
+    if (!deep) for (let i = 0; i < 2; i++){ const x = W*.63+i*52*uu, y = g-30*uu; line(n("#55606c"), 3*uu, [x+6*uu, y], [x+3*uu, g]); line(n("#55606c"), 3*uu, [x+38*uu, y], [x+41*uu, g]); cx.fillStyle = iced(i ? "#e8912f" : "#3f7fb5", fw*.2); cx.beginPath(); cx.roundRect(x, y-24*uu, 46*uu, 25*uu, 5*uu); cx.fill(); windows(x+4*uu, y-20*uu, 38*uu, 16*uu, 3, 1, 800+i*9); cap(x+2*uu, y-24*uu, 42*uu, 5*uu*fw, 60+i); icicles(x, y+1*uu, 46*uu, fw, 9, 820+i*9); } }
+
+  // ---------- ground in cross-section, or sea
+  if (ship){ box(n("#1b7fb0"), 0, g, W, H-g); box(n("#146695"), 0, g+(H-g)*.45, W, H); }
+  else {
+    const top = {chicago:"#7da04e", reykjavik:"#6f9463", singapore:"#4f9d49", antarctica:"#eef7fc"}[loc], m4 = deep ? ry+rhh/2 : H*.985, lip = 9*u;
+    box(n(pole ? "#bcd9e8" : "#8a6242"), 0, g, W, H-g); box(n(pole ? "#a3c7da" : "#734d33"), 0, g+(H-g)*.55, W, H);
+    for (let i = 0; i < (deep ? 26 : 12); i++){ cx.fillStyle = n(pole ? "#d5eaf5" : i%2 ? "#a37a57" : "#5f3e28"); cx.beginPath(); cx.ellipse(W*rnd(i+900), g+lip*2+(H-g-lip*2)*rnd(i+930), (3+4*rnd(i+960))*u, (2+2*rnd(i+970))*u, 0, 0, 7); cx.fill(); }
+    const A = at(air(loc), day), G = at(D.cities[loc].ground4, day);
+    if (!pole && A < 0 && dk > 0){                                   // soil freezes downward; m4 is 4 m deep
+      const m = (G > 0 ? 4*A/(A-G) : 4-G)*Math.min(1, day/4)*dk, fy = Math.min(H+8, g+lip+m/4*(m4-g-lip));
+      const f = [[0, g]]; for (let i = 0; i <= 26; i++) f.push([W*i/26, fy+(rnd(i+300)-.5)*7*u*Math.min(1, m)]); f.push([W, g]);
+      cx.globalAlpha = .82; poly(mix("#7fb0cf", "#24506e", dk*.75), ...f); cx.globalAlpha = 1; line("#a9d9f1", 1.5*u, ...f.slice(1, -1));
+      cx.lineWidth = u; cx.globalAlpha = .55; cx.strokeStyle = "#cfeefc"; cx.beginPath(); for (let i = 0; i < 46; i++){ const x = W*rnd(i+400), y = g+13*u+(H-g)*rnd(i+500), l = (5+9*rnd(i+600))*u; if (y+3*u < fy){ cx.moveTo(x, y); cx.lineTo(x+l, y+(rnd(i+700)-.5)*6*u); cx.moveTo(x+l*.5, y); cx.lineTo(x+l*.7, y+4*u); } } cx.stroke(); cx.globalAlpha = 1;
+      if (fy > g+34*u) text("Frozen soil", deep ? W-10 : W*.66, Math.min(fy, H-12*u)-9*u, "#d6effc", deep ? "right" : "center");
+    }
+    box(iced(top, fw*1.4), 0, g, W, lip);
+    if (!pole){ cx.strokeStyle = iced(mix(top, "#2f5a2a", .3), fw*1.3); cx.lineWidth = 1.6*u; cx.lineCap = "round"; cx.beginPath(); for (let i = 0; i < 46; i++){ const x = W*rnd(i+1100); cx.moveTo(x, g+1); cx.lineTo(x+(rnd(i+1150)-.5)*4*u, g-(2+4*rnd(i+1200))*u); } cx.stroke(); }
+    if (fw > .02){ cx.fillStyle = rime; cx.beginPath(); cx.moveTo(0, g+4*u*fw); for (let i = 0; i <= 10; i++) cx.quadraticCurveTo(W*(i-.5)/10, g-(3+7*rnd(i+800))*u*fw, W*i/10, g-2*u*fw); cx.lineTo(W, g+5*u*fw); for (let i = 10; i > 0; i--) cx.quadraticCurveTo(W*(i-.5)/10, g+(5+6*rnd(i+820))*u*fw, W*(i-1)/10, g+4*u*fw); cx.fill(); }
+    if (loc === "reykjavik" || loc === "singapore") poly(n("#2b8fc0"), [W*.87, g-1], [W, g-1], [W, g+lip+4*u], [W*.91, g+lip+4*u]);
+  }
+  cx = screen; }
+  cx.drawImage(back, 0, 0, W, H);
+  const label = dk > .5 ? "#ff9bdb" : "#8a0d5f";
+
+  // ---------- a furnished room seen from the side, with you in it
+  const room = (x, y, w, h, win) => {
+    const cxx = x+w*.82, cyy = y+h*.5, warm = shel === "geo", lamp = warm ? [x+w*.5, y+h*.1] : [cxx, cyy], r = warm ? w*.95 : w*(.62+.02*Math.sin(wob*11)+.012*Math.sin(wob*23));
+    box(mix(mix("#f0dcb6", "#cfe3ee", ship ? .5 : 0), "#1b2233", dk*.94), x, y, w, h);
+    if (dk > 0){ const v = cx.createRadialGradient(lamp[0], lamp[1], 2, lamp[0], lamp[1], r); v.addColorStop(0, `rgba(255,205,120,${.98*dk})`); v.addColorStop(.45, `rgba(232,160,82,${.62*dk})`); v.addColorStop(1, `rgba(150,95,60,${(warm ? .4 : .12)*dk})`); cx.fillStyle = v; cx.fillRect(x, y, w, h); }
+    box(mix("#b98a5a", "#3b2a22", dk*.55), x, y+h-5*u, w, 5*u);
+    if (win){ const wx = x+w*.055, wy = y+h*.2, ww = w*.25, wh = h*.38; box(mix("#8a5a3a", "#4a3226", dk*.5), wx-3*u, wy-3*u, ww+6*u, wh+6*u); pane(wx, wy, ww, wh, Math.max(fm*.95, fw*(warm ? .2 : .55)), mix("#a9dcf6", "#04060c", dk)); line(mix("#8a5a3a", "#4a3226", dk*.5), 2*u, [wx+ww/2, wy], [wx+ww/2, wy+wh]); line(mix("#8a5a3a", "#4a3226", dk*.5), 2*u, [wx, wy+wh/2], [wx+ww, wy+wh/2]); cap(wx-3*u, wy+wh+3*u, ww+6*u, 4*u*fm, 77); }
+    else { line(mix("#a97b4e", "#6b4a30", dk*.5), 2.4*u, [x+w*.08, y], [x+w*.08, y+h-5*u]); line(mix("#a97b4e", "#6b4a30", dk*.5), 2.4*u, [x+w*.2, y], [x+w*.2, y+h-5*u]); for (let i = 1; i < 8; i++) line(mix("#a97b4e", "#6b4a30", dk*.5), 2*u, [x+w*.08, y+h*i/8.6], [x+w*.2, y+h*i/8.6]); }
+    if (warm){ const bx = x+w*.72, by = y+h*.58; for (let i = 0; i < 6; i++){ cx.fillStyle = mix("#f2f2ee", "#ff9a5c", .35+.15*Math.sin(wob*2+i*.5)); cx.beginPath(); cx.roundRect(bx+i*7.4*u, by, 6*u, h*.42-9*u, 3*u); cx.fill(); } line("#c23b2a", 3*u, [bx+44*u, y+h-10*u], [bx+50*u, y+h-10*u], [bx+50*u, y+h]); line(n("#444"), 1.5*u, [lamp[0], y], [lamp[0], lamp[1]-3*u]); disc(dk > .5 ? "#fff0c2" : "#fff", lamp[0], lamp[1], 5*u); }
+    else { const ty = y+h*.68; line(mix("#8a5a3a", "#3a261b", dk*.4), 3.4*u, [cxx-15*u, ty], [cxx+15*u, ty]); line(mix("#8a5a3a", "#3a261b", dk*.4), 2.6*u, [cxx-11*u, ty], [cxx-11*u, y+h-5*u]); line(mix("#8a5a3a", "#3a261b", dk*.4), 2.6*u, [cxx+11*u, ty], [cxx+11*u, y+h-5*u]); box("#f3ead2", cxx-3.4*u, ty-14*u, 6.8*u, 13*u);
+      if (dk > .2){ const q = Math.sin(wob*9)*1.1*u, e = 1+.12*Math.sin(wob*17); poly("#ffb43c", [cxx+q, ty-(31*e)*u], [cxx+4*u, ty-19*u], [cxx, ty-14.5*u], [cxx-4*u, ty-19*u]); poly("#fff3c4", [cxx+q*.5, ty-24*u], [cxx+2*u, ty-18*u], [cxx, ty-15.5*u], [cxx-2*u, ty-18*u]); } }
+    if (fm > .05){ wash(x, y+h, w, h*.3, fm*.7); icicles(x+4*u, y, w-8*u, fm*.95, 9, 130); }
+    person(x+w*.5, y+h-3*u, h*.8, T, live, wob, true);
+    text("Theo", x+w*.69, y+h*.2, label, "left");
+  };
+  // a house seen from outside
+  const house = (x, k) => { const q = u*k, w = 84*q, h = 48*q, y = g+2*u; 
+    box(iced("#8d4a38", fw*.3), x+w*.7, y-h-30*q, 10*q, 22*q); cap(x+w*.7-1*q, y-h-30*q, 12*q, 5*q*fw, 31);
+    box(iced(pole ? "#d4472f" : "#f2dcb8", fw*.16), x, y-h, w, h); for (let i = 1; i < 6; i++) line("rgba(60,40,30,.16)", q, [x, y-h*i/6], [x+w, y-h*i/6]);
+    const rf = [[x-8*q, y-h], [x+w/2, y-h-30*q], [x+w+8*q, y-h]]; poly(iced("#9c4a33", fw*.25), ...rf); for (let i = 1; i < 4; i++) line("rgba(50,20,15,.3)", q, [x-8*q+i*11*q, y-h-i*7.2*q], [x+w+8*q-i*11*q, y-h-i*7.2*q]);
+    if (fw > .02){ cx.globalAlpha = clamp(fw*1.5); line(rime, 1+9*q*fw, [x-6*q, y-h-2*q], [x+w/2, y-h-29*q], [x+w+6*q, y-h-2*q]); cx.globalAlpha = 1; }
+    for (const a of [.1, .62]){ box(mix("#8a5a3a", "#4a3226", dk*.5), x+w*a-2*q, y-h*.78, 27*q, 23*q); pane(x+w*a, y-h*.78+2*q, 23*q, 19*q, fw, dk > .5 ? "#0b111c" : "#bfe4f7"); line(mix("#8a5a3a", "#4a3226", dk*.5), 1.6*q, [x+w*a+11.5*q, y-h*.78], [x+w*a+11.5*q, y-h*.78+21*q]); }
+    box(iced("#6d4630", fw*.25), x+w*.42, y-31*q, 14*q, 31*q); disc(n("#e9b63c"), x+w*.42+11*q, y-15*q, 1.4*q);
+    wash(x, y, w, h*.6, fw); icicles(x-6*q, y-h+1*q, w+12*q, fw, 13*k, 60); };
+
+  if (ship){
+    const hull = (x0, x1, dy, by) => { poly(n("#c23b2a"), [x0, dy], [x1, dy-8*u], [x1-30*u, by], [x0+14*u, by]); line(n("#ffffff"), 3*u, [x0, dy+7*u], [x1-4*u, dy-1*u]); };
+    const rail = (x0, x1, y) => { for (let x = x0; x <= x1; x += 15*u) line(n("#e8eef2"), 1.6*u, [x, y], [x, y-15*u]); line(n("#e8eef2"), 2*u, [x0, y-15*u], [x1, y-15*u]); };
+    if (deep){ const by = ry+rhh+12*u, dy = g-22*u; hull(-20*u, 300*u, dy, by); rail(6*u, 180*u, dy-2*u); box(n("#fff"), 188*u, dy-32*u, 62*u, 28*u); windows(191*u, dy-28*u, 56*u, 17*u, 3, 1, 640); box(n("#e9b63c"), 206*u, dy-40*u, 16*u, 8*u); box(mix("#3b1a16", "#120a0a", dk*.5), rx-3*u, ry-3*u, rw+6*u, rhh+6*u); room(rx, ry, rw, rhh, false); }
+    else if (inside){ const dy = g-10*u, x = 12*u, w = 208*u, h = 118*u; hull(-20*u, 296*u, dy, H+20*u); rail(224*u, 272*u, dy-6*u); box(n("#ffffff"), x-6*u, dy-h-10*u, w+12*u, h+10*u); box(n("#e9b63c"), x+w*.6, dy-h-26*u, 26*u, 17*u); room(x, dy-h, w, h, true); }
+    else { const dy = g-14*u; hull(-20*u, 300*u, dy, H+20*u); box(n("#ffffff"), -10*u, dy-74*u, 96*u, 72*u); box(n("#d7e2e8"), -10*u, dy-80*u, 104*u, 7*u); windows(-4*u, dy-66*u, 84*u, 34*u, 3, 1, 640); box(n("#e9b63c"), 26*u, dy-102*u, 22*u, 22*u); rail(92*u, 280*u, dy-5*u); person(150*u, dy+1*u, 116*u, T, live, wob); text("Theo", 180*u, dy-98*u, label, "left"); }
+  } else if (deep){
+    const hx = W*.52; box(mix("#6b4a34", "#2a1c14", dk*.6), rx+rw*.06, g, rw*.16, ry-g+2);
+    house(hx, .66);
+    box(mix("#5a3d29", "#20150f", dk*.5), rx-4*u, ry-4*u, rw+8*u, rhh+8*u); room(rx, ry, rw, rhh, false);
+    box(iced("#6d4630", fw*.5), rx+rw*.03, g-4*u, rw*.22, 6*u);     // hatch
+  } else if (inside){
+    const x = 14*u, w = 200*u, h = rhh, y = g+2*u-h, wall = iced(pole ? "#d4472f" : "#e9cfa6", fw*.2);
+    if (shel === "geo"){ line("#ff6a3c", 6*u, [x+w*.93, H], [x+w*.93, y+h]); box("#ff6a3c", 0, H-6*u, W, 6*u); [0,1,2].forEach(i => { const k = (wob*.2+i/3)%1; cx.globalAlpha = .4*(1-k); disc(dk > .5 ? "#aab6c8" : "#ffffff", x+w*.8+k*14*u, y-34*u-k*26*u, (5+k*9)*u); }); cx.globalAlpha = 1; }
+    box(iced("#8d4a38", fw*.3), x+w*.74, y-30*u, 16*u, 26*u); cap(x+w*.74-u, y-30*u, 18*u, 6*u*fw, 31);
+    box(wall, x-7*u, y-5*u, w+14*u, h+5*u); wash(x-7*u, y+h, w+14*u, h*.5, fw);
+    if (pole){ box(iced("#a83320", fw*.2), x-13*u, y-14*u, w+26*u, 11*u); cap(x-12*u, y-14*u, w+24*u, 9*u*fw, 45); }
+    else { poly(iced("#9c4a33", fw*.25), [x-16*u, y-4*u], [x+w*.18, y-31*u], [x+w*.82, y-31*u], [x+w+16*u, y-4*u]); for (let i = 1; i < 4; i++) line("rgba(50,20,15,.3)", u, [x-14*u+i*12*u, y-4*u-i*7*u], [x+w+14*u-i*12*u, y-4*u-i*7*u]); for (let i = 0; i < 13; i++) line("rgba(50,20,15,.25)", u, [x+i*16*u, y-6*u-(i%2)*7*u], [x+i*16*u, y-12*u-(i%2)*7*u]);
+      if (fw > .02){ cx.globalAlpha = clamp(fw*1.6); line(rime, 1+11*u*fw, [x-13*u, y-6*u], [x+w*.18, y-31*u], [x+w*.82, y-31*u], [x+w+13*u, y-6*u]); cx.globalAlpha = 1; } }
+    room(x, y, w, h, true); icicles(x-14*u, y-(pole ? 3 : 4)*u, w+28*u, fw, 15, 60);
+  } else {
+    house(W*.6, 1.05); const px = Math.max(74*u, W*.24); person(px, g+5*u, Math.min(150*u, g*.62), T, live, wob); text("Theo", px+Math.min(150*u, g*.62)*.28, g-Math.min(150*u, g*.62)*.93, label, "left");
+  }
+  if (fw > .2 && !still.matches && !ship) for (let i = 0; i < 9; i++){ const k = Math.sin(wob*1.1+i*2.4); if (k < .55) continue; const a = W*rnd(i+44), b = g-3*u, q = (k-.55)*9*u; cx.globalAlpha = (k-.55)*2; poly("#fff", [a-q,b],[a,b-q*.22],[a+q,b],[a,b+q*.22]); poly("#fff", [a,b-q],[a+q*.22,b],[a,b+q],[a-q*.22,b]); cx.globalAlpha = 1; }   // glints on the ice
+  if (dk < 1){ cx.globalAlpha = 1-dk; text("The Sun", sx, sy+sr*1.75+14*u, "#0e2440"); }
+  if (dk > 0){ cx.globalAlpha = dk; text("No Sun", sx, sy+sr+17*u, "#c9cfda"); }
+  cx.globalAlpha = 1;
+  // ice on the screen edges once you are below freezing
+  growIce(fm*dk); if (fm > .01) cx.drawImage(ice, 0, 0, W, H);
+  if (cold.wave >= 0 && !still.matches){ const k = cold.wave, x = -W*.3+k*W*1.6, v = cx.createLinearGradient(x-W*.3, 0, x, 0); v.addColorStop(0, "rgba(220,243,255,0)"); v.addColorStop(.85, `rgba(220,243,255,${.5*(1-k*.6)})`); v.addColorStop(1, "rgba(220,243,255,0)"); cx.fillStyle = v; cx.fillRect(0, 0, W, H); }
+}
+const skyRO = new ResizeObserver(() => { const r = $("scene").getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W*k; cv.height = H*k; base = [k, 0, 0, k, 0, 0]; cx.setTransform(...base); back.width = W*k; back.height = H*k; backCx.setTransform(...base); backKey = ""; ice.width = W*k; ice.height = H*k; ix.setTransform(k, 0, 0, k, 0, 0); seedIce(); paint(); });
+skyRO.observe($("scene"));
+const chartRO = new ResizeObserver(() => { chart($("chart"), 100); chart($("side"), day); }); chartRO.observe($("chart")); chartRO.observe($("side"));
+function frame(now){
+  const dt = Math.min(.1, last ? (now-last)/1000 : 0); last = now;
+  if ((view === "light" || view === "run") && !paused) step(dt);
+  if (!paused) anim += dt;
+  chill(dt); paint(); requestAnimationFrame(frame);
+}
+
+// ---------- input ----------
+$("places").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; loc = b.id.slice(2); if (!shelters(loc).some(s => s.id === shel)) shel = "house"; show("shelter"); });
+const pick = id => { shel = id; drawShelters(); $("s-" + id).focus(); };
+$("shelters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.id.slice(2)); });
+$("shelters").addEventListener("keydown", e => { const m = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[e.key]; if (!m) return; e.preventDefault(); const l = shelters(loc), i = l.findIndex(s => s.id === shel); pick(l[(i+m+l.length)%l.length].id); });
+$("back").addEventListener("click", () => show("place"));
+$("other").addEventListener("click", () => show("place"));
+$("over").addEventListener("click", () => show("place"));
+$("go").addEventListener("click", start);
+$("tries").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ shel = b.dataset.s; start(); } });
+$("pause").addEventListener("click", () => { paused = !paused; $("pause").textContent = paused ? "Resume" : "Pause"; });
+$("fast").addEventListener("click", () => { fast = !fast; $("fast").setAttribute("aria-pressed", fast); });
+$("skip").addEventListener("click", finish);
+$("copy").addEventListener("click", async () => {
+  const s = `I removed the Sun. ${$("sum").textContent} ${$("verdict").textContent}. Try it: ${location.origin}${location.pathname}`;
+  $("copied").hidden = false;
+  try { await navigator.clipboard.writeText(s); $("copied").textContent = "Copied."; } catch { $("copied").textContent = s; }
+});
+
+show("place", false);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6383 @@
+{
+"ocean": [
+{
+"day": 0,
+"surface_C": 16.1,
+"air_C": 14.5,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 1,
+"surface_C": 16.05,
+"air_C": 12.44,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 2,
+"surface_C": 15.98,
+"air_C": 10.9,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 3,
+"surface_C": 15.9,
+"air_C": 9.75,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 4,
+"surface_C": 15.81,
+"air_C": 8.87,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 5,
+"surface_C": 15.71,
+"air_C": 8.2,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 6,
+"surface_C": 15.6,
+"air_C": 7.67,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 7,
+"surface_C": 15.49,
+"air_C": 7.26,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 8,
+"surface_C": 15.38,
+"air_C": 6.93,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 9,
+"surface_C": 15.27,
+"air_C": 6.66,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 10,
+"surface_C": 15.15,
+"air_C": 6.43,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 11,
+"surface_C": 15.03,
+"air_C": 6.23,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 12,
+"surface_C": 14.92,
+"air_C": 6.06,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 13,
+"surface_C": 14.8,
+"air_C": 5.91,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 14,
+"surface_C": 14.68,
+"air_C": 5.77,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 15,
+"surface_C": 14.56,
+"air_C": 5.64,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 16,
+"surface_C": 14.44,
+"air_C": 5.52,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 17,
+"surface_C": 14.32,
+"air_C": 5.4,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 18,
+"surface_C": 14.2,
+"air_C": 5.29,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 19,
+"surface_C": 14.09,
+"air_C": 5.18,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 20,
+"surface_C": 13.97,
+"air_C": 5.07,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 21,
+"surface_C": 13.85,
+"air_C": 4.96,
+"ice_m": 0.0,
+"mixed_m": 61.0
+},
+{
+"day": 22,
+"surface_C": 13.74,
+"air_C": 4.86,
+"ice_m": 0.0,
+"mixed_m": 64.5
+},
+{
+"day": 23,
+"surface_C": 13.63,
+"air_C": 4.76,
+"ice_m": 0.0,
+"mixed_m": 67.5
+},
+{
+"day": 24,
+"surface_C": 13.52,
+"air_C": 4.66,
+"ice_m": 0.0,
+"mixed_m": 71.0
+},
+{
+"day": 25,
+"surface_C": 13.43,
+"air_C": 4.56,
+"ice_m": 0.0,
+"mixed_m": 74.0
+},
+{
+"day": 26,
+"surface_C": 13.33,
+"air_C": 4.47,
+"ice_m": 0.0,
+"mixed_m": 77.0
+},
+{
+"day": 27,
+"surface_C": 13.24,
+"air_C": 4.38,
+"ice_m": 0.0,
+"mixed_m": 79.5
+},
+{
+"day": 28,
+"surface_C": 13.15,
+"air_C": 4.29,
+"ice_m": 0.0,
+"mixed_m": 82.5
+},
+{
+"day": 29,
+"surface_C": 13.07,
+"air_C": 4.21,
+"ice_m": 0.0,
+"mixed_m": 85.0
+},
+{
+"day": 30,
+"surface_C": 12.98,
+"air_C": 4.13,
+"ice_m": 0.0,
+"mixed_m": 87.5
+},
+{
+"day": 31,
+"surface_C": 12.9,
+"air_C": 4.05,
+"ice_m": 0.0,
+"mixed_m": 90.0
+},
+{
+"day": 32,
+"surface_C": 12.83,
+"air_C": 3.98,
+"ice_m": 0.0,
+"mixed_m": 92.5
+},
+{
+"day": 33,
+"surface_C": 12.75,
+"air_C": 3.91,
+"ice_m": 0.0,
+"mixed_m": 95.0
+},
+{
+"day": 34,
+"surface_C": 12.68,
+"air_C": 3.84,
+"ice_m": 0.0,
+"mixed_m": 97.5
+},
+{
+"day": 35,
+"surface_C": 12.61,
+"air_C": 3.77,
+"ice_m": 0.0,
+"mixed_m": 100.0
+},
+{
+"day": 36,
+"surface_C": 12.53,
+"air_C": 3.7,
+"ice_m": 0.0,
+"mixed_m": 102.5
+},
+{
+"day": 37,
+"surface_C": 12.47,
+"air_C": 3.64,
+"ice_m": 0.0,
+"mixed_m": 104.5
+},
+{
+"day": 38,
+"surface_C": 12.4,
+"air_C": 3.57,
+"ice_m": 0.0,
+"mixed_m": 107.0
+},
+{
+"day": 39,
+"surface_C": 12.33,
+"air_C": 3.51,
+"ice_m": 0.0,
+"mixed_m": 109.0
+},
+{
+"day": 40,
+"surface_C": 12.27,
+"air_C": 3.45,
+"ice_m": 0.0,
+"mixed_m": 111.0
+},
+{
+"day": 41,
+"surface_C": 12.21,
+"air_C": 3.39,
+"ice_m": 0.0,
+"mixed_m": 113.5
+},
+{
+"day": 42,
+"surface_C": 12.14,
+"air_C": 3.34,
+"ice_m": 0.0,
+"mixed_m": 115.5
+},
+{
+"day": 43,
+"surface_C": 12.08,
+"air_C": 3.28,
+"ice_m": 0.0,
+"mixed_m": 117.5
+},
+{
+"day": 44,
+"surface_C": 12.02,
+"air_C": 3.22,
+"ice_m": 0.0,
+"mixed_m": 119.5
+},
+{
+"day": 45,
+"surface_C": 11.96,
+"air_C": 3.17,
+"ice_m": 0.0,
+"mixed_m": 121.5
+},
+{
+"day": 46,
+"surface_C": 11.91,
+"air_C": 3.12,
+"ice_m": 0.0,
+"mixed_m": 124.0
+},
+{
+"day": 47,
+"surface_C": 11.85,
+"air_C": 3.07,
+"ice_m": 0.0,
+"mixed_m": 126.0
+},
+{
+"day": 48,
+"surface_C": 11.79,
+"air_C": 3.02,
+"ice_m": 0.0,
+"mixed_m": 128.0
+},
+{
+"day": 49,
+"surface_C": 11.74,
+"air_C": 2.97,
+"ice_m": 0.0,
+"mixed_m": 129.5
+},
+{
+"day": 50,
+"surface_C": 11.69,
+"air_C": 2.92,
+"ice_m": 0.0,
+"mixed_m": 131.5
+},
+{
+"day": 51,
+"surface_C": 11.63,
+"air_C": 2.87,
+"ice_m": 0.0,
+"mixed_m": 133.5
+},
+{
+"day": 52,
+"surface_C": 11.58,
+"air_C": 2.82,
+"ice_m": 0.0,
+"mixed_m": 135.5
+},
+{
+"day": 53,
+"surface_C": 11.53,
+"air_C": 2.77,
+"ice_m": 0.0,
+"mixed_m": 137.5
+},
+{
+"day": 54,
+"surface_C": 11.48,
+"air_C": 2.73,
+"ice_m": 0.0,
+"mixed_m": 139.5
+},
+{
+"day": 55,
+"surface_C": 11.43,
+"air_C": 2.68,
+"ice_m": 0.0,
+"mixed_m": 141.0
+},
+{
+"day": 56,
+"surface_C": 11.38,
+"air_C": 2.64,
+"ice_m": 0.0,
+"mixed_m": 143.0
+},
+{
+"day": 57,
+"surface_C": 11.33,
+"air_C": 2.59,
+"ice_m": 0.0,
+"mixed_m": 145.0
+},
+{
+"day": 58,
+"surface_C": 11.28,
+"air_C": 2.55,
+"ice_m": 0.0,
+"mixed_m": 146.5
+},
+{
+"day": 59,
+"surface_C": 11.23,
+"air_C": 2.51,
+"ice_m": 0.0,
+"mixed_m": 148.5
+},
+{
+"day": 60,
+"surface_C": 11.19,
+"air_C": 2.46,
+"ice_m": 0.0,
+"mixed_m": 150.0
+},
+{
+"day": 61,
+"surface_C": 11.14,
+"air_C": 2.42,
+"ice_m": 0.0,
+"mixed_m": 152.0
+},
+{
+"day": 62,
+"surface_C": 11.09,
+"air_C": 2.38,
+"ice_m": 0.0,
+"mixed_m": 154.0
+},
+{
+"day": 63,
+"surface_C": 11.05,
+"air_C": 2.34,
+"ice_m": 0.0,
+"mixed_m": 155.5
+},
+{
+"day": 64,
+"surface_C": 11.0,
+"air_C": 2.3,
+"ice_m": 0.0,
+"mixed_m": 157.5
+},
+{
+"day": 65,
+"surface_C": 10.96,
+"air_C": 2.26,
+"ice_m": 0.0,
+"mixed_m": 159.0
+},
+{
+"day": 66,
+"surface_C": 10.91,
+"air_C": 2.22,
+"ice_m": 0.0,
+"mixed_m": 160.5
+},
+{
+"day": 67,
+"surface_C": 10.87,
+"air_C": 2.18,
+"ice_m": 0.0,
+"mixed_m": 162.5
+},
+{
+"day": 68,
+"surface_C": 10.83,
+"air_C": 2.14,
+"ice_m": 0.0,
+"mixed_m": 164.0
+},
+{
+"day": 69,
+"surface_C": 10.79,
+"air_C": 2.11,
+"ice_m": 0.0,
+"mixed_m": 166.0
+},
+{
+"day": 70,
+"surface_C": 10.74,
+"air_C": 2.07,
+"ice_m": 0.0,
+"mixed_m": 167.5
+},
+{
+"day": 71,
+"surface_C": 10.7,
+"air_C": 2.03,
+"ice_m": 0.0,
+"mixed_m": 169.0
+},
+{
+"day": 72,
+"surface_C": 10.66,
+"air_C": 1.99,
+"ice_m": 0.0,
+"mixed_m": 171.0
+},
+{
+"day": 73,
+"surface_C": 10.62,
+"air_C": 1.96,
+"ice_m": 0.0,
+"mixed_m": 172.5
+},
+{
+"day": 74,
+"surface_C": 10.58,
+"air_C": 1.92,
+"ice_m": 0.0,
+"mixed_m": 174.0
+},
+{
+"day": 75,
+"surface_C": 10.54,
+"air_C": 1.89,
+"ice_m": 0.0,
+"mixed_m": 175.5
+},
+{
+"day": 76,
+"surface_C": 10.5,
+"air_C": 1.85,
+"ice_m": 0.0,
+"mixed_m": 177.5
+},
+{
+"day": 77,
+"surface_C": 10.46,
+"air_C": 1.82,
+"ice_m": 0.0,
+"mixed_m": 179.0
+},
+{
+"day": 78,
+"surface_C": 10.42,
+"air_C": 1.78,
+"ice_m": 0.0,
+"mixed_m": 180.5
+},
+{
+"day": 79,
+"surface_C": 10.38,
+"air_C": 1.75,
+"ice_m": 0.0,
+"mixed_m": 182.0
+},
+{
+"day": 80,
+"surface_C": 10.35,
+"air_C": 1.71,
+"ice_m": 0.0,
+"mixed_m": 184.0
+},
+{
+"day": 81,
+"surface_C": 10.31,
+"air_C": 1.68,
+"ice_m": 0.0,
+"mixed_m": 185.5
+},
+{
+"day": 82,
+"surface_C": 10.27,
+"air_C": 1.65,
+"ice_m": 0.0,
+"mixed_m": 187.0
+},
+{
+"day": 83,
+"surface_C": 10.23,
+"air_C": 1.61,
+"ice_m": 0.0,
+"mixed_m": 188.5
+},
+{
+"day": 84,
+"surface_C": 10.2,
+"air_C": 1.58,
+"ice_m": 0.0,
+"mixed_m": 190.0
+},
+{
+"day": 85,
+"surface_C": 10.16,
+"air_C": 1.55,
+"ice_m": 0.0,
+"mixed_m": 191.5
+},
+{
+"day": 86,
+"surface_C": 10.12,
+"air_C": 1.52,
+"ice_m": 0.0,
+"mixed_m": 193.0
+},
+{
+"day": 87,
+"surface_C": 10.09,
+"air_C": 1.49,
+"ice_m": 0.0,
+"mixed_m": 194.5
+},
+{
+"day": 88,
+"surface_C": 10.05,
+"air_C": 1.45,
+"ice_m": 0.0,
+"mixed_m": 196.5
+},
+{
+"day": 89,
+"surface_C": 10.02,
+"air_C": 1.42,
+"ice_m": 0.0,
+"mixed_m": 198.0
+},
+{
+"day": 90,
+"surface_C": 9.98,
+"air_C": 1.39,
+"ice_m": 0.0,
+"mixed_m": 199.5
+},
+{
+"day": 91,
+"surface_C": 9.95,
+"air_C": 1.36,
+"ice_m": 0.0,
+"mixed_m": 201.0
+},
+{
+"day": 92,
+"surface_C": 9.91,
+"air_C": 1.33,
+"ice_m": 0.0,
+"mixed_m": 202.5
+},
+{
+"day": 93,
+"surface_C": 9.88,
+"air_C": 1.3,
+"ice_m": 0.0,
+"mixed_m": 204.0
+},
+{
+"day": 94,
+"surface_C": 9.85,
+"air_C": 1.27,
+"ice_m": 0.0,
+"mixed_m": 205.5
+},
+{
+"day": 95,
+"surface_C": 9.81,
+"air_C": 1.24,
+"ice_m": 0.0,
+"mixed_m": 207.0
+},
+{
+"day": 96,
+"surface_C": 9.78,
+"air_C": 1.21,
+"ice_m": 0.0,
+"mixed_m": 208.5
+},
+{
+"day": 97,
+"surface_C": 9.75,
+"air_C": 1.18,
+"ice_m": 0.0,
+"mixed_m": 210.0
+},
+{
+"day": 98,
+"surface_C": 9.71,
+"air_C": 1.15,
+"ice_m": 0.0,
+"mixed_m": 211.5
+},
+{
+"day": 99,
+"surface_C": 9.68,
+"air_C": 1.12,
+"ice_m": 0.0,
+"mixed_m": 213.0
+},
+{
+"day": 100,
+"surface_C": 9.65,
+"air_C": 1.1,
+"ice_m": 0.0,
+"mixed_m": 214.5
+}
+],
+"land": [
+{
+"day": 0,
+"surface_C": 8.5,
+"air_C": 8.5,
+"ground_1m_C": 8.5,
+"ground_4m_C": 8.5
+},
+{
+"day": 1,
+"surface_C": 1.28,
+"air_C": 6.13,
+"ground_1m_C": 8.46,
+"ground_4m_C": 8.5
+},
+{
+"day": 2,
+"surface_C": -1.32,
+"air_C": 3.85,
+"ground_1m_C": 8.17,
+"ground_4m_C": 8.5
+},
+{
+"day": 3,
+"surface_C": -3.59,
+"air_C": 1.71,
+"ground_1m_C": 7.64,
+"ground_4m_C": 8.5
+},
+{
+"day": 4,
+"surface_C": -5.69,
+"air_C": -0.3,
+"ground_1m_C": 6.97,
+"ground_4m_C": 8.5
+},
+{
+"day": 5,
+"surface_C": -7.64,
+"air_C": -2.17,
+"ground_1m_C": 6.22,
+"ground_4m_C": 8.5
+},
+{
+"day": 6,
+"surface_C": -9.46,
+"air_C": -3.91,
+"ground_1m_C": 5.41,
+"ground_4m_C": 8.5
+},
+{
+"day": 7,
+"surface_C": -11.17,
+"air_C": -5.53,
+"ground_1m_C": 4.57,
+"ground_4m_C": 8.49
+},
+{
+"day": 8,
+"surface_C": -12.77,
+"air_C": -7.04,
+"ground_1m_C": 3.71,
+"ground_4m_C": 8.49
+},
+{
+"day": 9,
+"surface_C": -14.27,
+"air_C": -8.45,
+"ground_1m_C": 2.83,
+"ground_4m_C": 8.48
+},
+{
+"day": 10,
+"surface_C": -15.67,
+"air_C": -9.76,
+"ground_1m_C": 1.95,
+"ground_4m_C": 8.47
+},
+{
+"day": 11,
+"surface_C": -16.99,
+"air_C": -10.97,
+"ground_1m_C": 1.08,
+"ground_4m_C": 8.45
+},
+{
+"day": 12,
+"surface_C": -18.22,
+"air_C": -12.11,
+"ground_1m_C": 0.2,
+"ground_4m_C": 8.43
+},
+{
+"day": 13,
+"surface_C": -19.38,
+"air_C": -13.16,
+"ground_1m_C": -0.66,
+"ground_4m_C": 8.41
+},
+{
+"day": 14,
+"surface_C": -20.47,
+"air_C": -14.15,
+"ground_1m_C": -1.51,
+"ground_4m_C": 8.38
+},
+{
+"day": 15,
+"surface_C": -21.49,
+"air_C": -15.07,
+"ground_1m_C": -2.34,
+"ground_4m_C": 8.35
+},
+{
+"day": 16,
+"surface_C": -22.45,
+"air_C": -15.93,
+"ground_1m_C": -3.16,
+"ground_4m_C": 8.31
+},
+{
+"day": 17,
+"surface_C": -23.36,
+"air_C": -16.74,
+"ground_1m_C": -3.96,
+"ground_4m_C": 8.26
+},
+{
+"day": 18,
+"surface_C": -24.21,
+"air_C": -17.49,
+"ground_1m_C": -4.74,
+"ground_4m_C": 8.21
+},
+{
+"day": 19,
+"surface_C": -25.01,
+"air_C": -18.2,
+"ground_1m_C": -5.49,
+"ground_4m_C": 8.15
+},
+{
+"day": 20,
+"surface_C": -25.77,
+"air_C": -18.86,
+"ground_1m_C": -6.23,
+"ground_4m_C": 8.09
+},
+{
+"day": 21,
+"surface_C": -26.49,
+"air_C": -19.49,
+"ground_1m_C": -6.95,
+"ground_4m_C": 8.02
+},
+{
+"day": 22,
+"surface_C": -27.16,
+"air_C": -20.07,
+"ground_1m_C": -7.65,
+"ground_4m_C": 7.95
+},
+{
+"day": 23,
+"surface_C": -27.81,
+"air_C": -20.62,
+"ground_1m_C": -8.32,
+"ground_4m_C": 7.87
+},
+{
+"day": 24,
+"surface_C": -28.41,
+"air_C": -21.14,
+"ground_1m_C": -8.98,
+"ground_4m_C": 7.78
+},
+{
+"day": 25,
+"surface_C": -28.99,
+"air_C": -21.63,
+"ground_1m_C": -9.62,
+"ground_4m_C": 7.69
+},
+{
+"day": 26,
+"surface_C": -29.53,
+"air_C": -22.09,
+"ground_1m_C": -10.24,
+"ground_4m_C": 7.59
+},
+{
+"day": 27,
+"surface_C": -30.05,
+"air_C": -22.52,
+"ground_1m_C": -10.83,
+"ground_4m_C": 7.49
+},
+{
+"day": 28,
+"surface_C": -30.54,
+"air_C": -22.93,
+"ground_1m_C": -11.42,
+"ground_4m_C": 7.38
+},
+{
+"day": 29,
+"surface_C": -31.01,
+"air_C": -23.32,
+"ground_1m_C": -11.98,
+"ground_4m_C": 7.27
+},
+{
+"day": 30,
+"surface_C": -31.45,
+"air_C": -23.68,
+"ground_1m_C": -12.53,
+"ground_4m_C": 7.15
+},
+{
+"day": 31,
+"surface_C": -31.87,
+"air_C": -24.03,
+"ground_1m_C": -13.06,
+"ground_4m_C": 7.03
+},
+{
+"day": 32,
+"surface_C": -32.27,
+"air_C": -24.35,
+"ground_1m_C": -13.57,
+"ground_4m_C": 6.9
+},
+{
+"day": 33,
+"surface_C": -32.65,
+"air_C": -24.66,
+"ground_1m_C": -14.07,
+"ground_4m_C": 6.77
+},
+{
+"day": 34,
+"surface_C": -33.02,
+"air_C": -24.96,
+"ground_1m_C": -14.55,
+"ground_4m_C": 6.64
+},
+{
+"day": 35,
+"surface_C": -33.37,
+"air_C": -25.23,
+"ground_1m_C": -15.02,
+"ground_4m_C": 6.5
+},
+{
+"day": 36,
+"surface_C": -33.7,
+"air_C": -25.5,
+"ground_1m_C": -15.47,
+"ground_4m_C": 6.35
+},
+{
+"day": 37,
+"surface_C": -34.02,
+"air_C": -25.75,
+"ground_1m_C": -15.91,
+"ground_4m_C": 6.21
+},
+{
+"day": 38,
+"surface_C": -34.32,
+"air_C": -25.99,
+"ground_1m_C": -16.34,
+"ground_4m_C": 6.06
+},
+{
+"day": 39,
+"surface_C": -34.61,
+"air_C": -26.21,
+"ground_1m_C": -16.76,
+"ground_4m_C": 5.91
+},
+{
+"day": 40,
+"surface_C": -34.88,
+"air_C": -26.43,
+"ground_1m_C": -17.16,
+"ground_4m_C": 5.75
+},
+{
+"day": 41,
+"surface_C": -35.15,
+"air_C": -26.63,
+"ground_1m_C": -17.55,
+"ground_4m_C": 5.59
+},
+{
+"day": 42,
+"surface_C": -35.4,
+"air_C": -26.83,
+"ground_1m_C": -17.93,
+"ground_4m_C": 5.43
+},
+{
+"day": 43,
+"surface_C": -35.65,
+"air_C": -27.01,
+"ground_1m_C": -18.3,
+"ground_4m_C": 5.27
+},
+{
+"day": 44,
+"surface_C": -35.88,
+"air_C": -27.19,
+"ground_1m_C": -18.66,
+"ground_4m_C": 5.1
+},
+{
+"day": 45,
+"surface_C": -36.1,
+"air_C": -27.36,
+"ground_1m_C": -19.01,
+"ground_4m_C": 4.94
+},
+{
+"day": 46,
+"surface_C": -36.32,
+"air_C": -27.52,
+"ground_1m_C": -19.34,
+"ground_4m_C": 4.77
+},
+{
+"day": 47,
+"surface_C": -36.52,
+"air_C": -27.67,
+"ground_1m_C": -19.67,
+"ground_4m_C": 4.6
+},
+{
+"day": 48,
+"surface_C": -36.72,
+"air_C": -27.82,
+"ground_1m_C": -19.99,
+"ground_4m_C": 4.42
+},
+{
+"day": 49,
+"surface_C": -36.91,
+"air_C": -27.96,
+"ground_1m_C": -20.31,
+"ground_4m_C": 4.25
+},
+{
+"day": 50,
+"surface_C": -37.1,
+"air_C": -28.1,
+"ground_1m_C": -20.61,
+"ground_4m_C": 4.08
+},
+{
+"day": 51,
+"surface_C": -37.28,
+"air_C": -28.23,
+"ground_1m_C": -20.9,
+"ground_4m_C": 3.9
+},
+{
+"day": 52,
+"surface_C": -37.45,
+"air_C": -28.35,
+"ground_1m_C": -21.19,
+"ground_4m_C": 3.72
+},
+{
+"day": 53,
+"surface_C": -37.61,
+"air_C": -28.47,
+"ground_1m_C": -21.47,
+"ground_4m_C": 3.55
+},
+{
+"day": 54,
+"surface_C": -37.77,
+"air_C": -28.59,
+"ground_1m_C": -21.74,
+"ground_4m_C": 3.37
+},
+{
+"day": 55,
+"surface_C": -37.92,
+"air_C": -28.7,
+"ground_1m_C": -22.01,
+"ground_4m_C": 3.19
+},
+{
+"day": 56,
+"surface_C": -38.07,
+"air_C": -28.8,
+"ground_1m_C": -22.27,
+"ground_4m_C": 3.01
+},
+{
+"day": 57,
+"surface_C": -38.21,
+"air_C": -28.9,
+"ground_1m_C": -22.52,
+"ground_4m_C": 2.83
+},
+{
+"day": 58,
+"surface_C": -38.35,
+"air_C": -29.0,
+"ground_1m_C": -22.77,
+"ground_4m_C": 2.65
+},
+{
+"day": 59,
+"surface_C": -38.49,
+"air_C": -29.09,
+"ground_1m_C": -23.01,
+"ground_4m_C": 2.47
+},
+{
+"day": 60,
+"surface_C": -38.62,
+"air_C": -29.19,
+"ground_1m_C": -23.24,
+"ground_4m_C": 2.29
+},
+{
+"day": 61,
+"surface_C": -38.74,
+"air_C": -29.27,
+"ground_1m_C": -23.47,
+"ground_4m_C": 2.11
+},
+{
+"day": 62,
+"surface_C": -38.86,
+"air_C": -29.36,
+"ground_1m_C": -23.69,
+"ground_4m_C": 1.93
+},
+{
+"day": 63,
+"surface_C": -38.98,
+"air_C": -29.44,
+"ground_1m_C": -23.91,
+"ground_4m_C": 1.75
+},
+{
+"day": 64,
+"surface_C": -39.1,
+"air_C": -29.52,
+"ground_1m_C": -24.13,
+"ground_4m_C": 1.57
+},
+{
+"day": 65,
+"surface_C": -39.21,
+"air_C": -29.6,
+"ground_1m_C": -24.33,
+"ground_4m_C": 1.39
+},
+{
+"day": 66,
+"surface_C": -39.31,
+"air_C": -29.67,
+"ground_1m_C": -24.54,
+"ground_4m_C": 1.21
+},
+{
+"day": 67,
+"surface_C": -39.42,
+"air_C": -29.74,
+"ground_1m_C": -24.74,
+"ground_4m_C": 1.03
+},
+{
+"day": 68,
+"surface_C": -39.52,
+"air_C": -29.81,
+"ground_1m_C": -24.93,
+"ground_4m_C": 0.85
+},
+{
+"day": 69,
+"surface_C": -39.62,
+"air_C": -29.88,
+"ground_1m_C": -25.12,
+"ground_4m_C": 0.68
+},
+{
+"day": 70,
+"surface_C": -39.72,
+"air_C": -29.94,
+"ground_1m_C": -25.31,
+"ground_4m_C": 0.5
+},
+{
+"day": 71,
+"surface_C": -39.81,
+"air_C": -30.01,
+"ground_1m_C": -25.49,
+"ground_4m_C": 0.32
+},
+{
+"day": 72,
+"surface_C": -39.9,
+"air_C": -30.07,
+"ground_1m_C": -25.67,
+"ground_4m_C": 0.14
+},
+{
+"day": 73,
+"surface_C": -39.99,
+"air_C": -30.13,
+"ground_1m_C": -25.84,
+"ground_4m_C": -0.03
+},
+{
+"day": 74,
+"surface_C": -40.08,
+"air_C": -30.19,
+"ground_1m_C": -26.02,
+"ground_4m_C": -0.21
+},
+{
+"day": 75,
+"surface_C": -40.16,
+"air_C": -30.25,
+"ground_1m_C": -26.18,
+"ground_4m_C": -0.38
+},
+{
+"day": 76,
+"surface_C": -40.25,
+"air_C": -30.3,
+"ground_1m_C": -26.35,
+"ground_4m_C": -0.56
+},
+{
+"day": 77,
+"surface_C": -40.33,
+"air_C": -30.36,
+"ground_1m_C": -26.51,
+"ground_4m_C": -0.73
+},
+{
+"day": 78,
+"surface_C": -40.41,
+"air_C": -30.41,
+"ground_1m_C": -26.67,
+"ground_4m_C": -0.91
+},
+{
+"day": 79,
+"surface_C": -40.49,
+"air_C": -30.46,
+"ground_1m_C": -26.82,
+"ground_4m_C": -1.08
+},
+{
+"day": 80,
+"surface_C": -40.56,
+"air_C": -30.51,
+"ground_1m_C": -26.98,
+"ground_4m_C": -1.25
+},
+{
+"day": 81,
+"surface_C": -40.63,
+"air_C": -30.56,
+"ground_1m_C": -27.13,
+"ground_4m_C": -1.42
+},
+{
+"day": 82,
+"surface_C": -40.71,
+"air_C": -30.61,
+"ground_1m_C": -27.27,
+"ground_4m_C": -1.59
+},
+{
+"day": 83,
+"surface_C": -40.78,
+"air_C": -30.65,
+"ground_1m_C": -27.42,
+"ground_4m_C": -1.76
+},
+{
+"day": 84,
+"surface_C": -40.85,
+"air_C": -30.7,
+"ground_1m_C": -27.56,
+"ground_4m_C": -1.93
+},
+{
+"day": 85,
+"surface_C": -40.91,
+"air_C": -30.74,
+"ground_1m_C": -27.7,
+"ground_4m_C": -2.1
+},
+{
+"day": 86,
+"surface_C": -40.98,
+"air_C": -30.79,
+"ground_1m_C": -27.83,
+"ground_4m_C": -2.26
+},
+{
+"day": 87,
+"surface_C": -41.05,
+"air_C": -30.83,
+"ground_1m_C": -27.97,
+"ground_4m_C": -2.43
+},
+{
+"day": 88,
+"surface_C": -41.11,
+"air_C": -30.87,
+"ground_1m_C": -28.1,
+"ground_4m_C": -2.59
+},
+{
+"day": 89,
+"surface_C": -41.17,
+"air_C": -30.91,
+"ground_1m_C": -28.23,
+"ground_4m_C": -2.76
+},
+{
+"day": 90,
+"surface_C": -41.24,
+"air_C": -30.95,
+"ground_1m_C": -28.36,
+"ground_4m_C": -2.92
+},
+{
+"day": 91,
+"surface_C": -41.3,
+"air_C": -30.99,
+"ground_1m_C": -28.48,
+"ground_4m_C": -3.08
+},
+{
+"day": 92,
+"surface_C": -41.36,
+"air_C": -31.03,
+"ground_1m_C": -28.61,
+"ground_4m_C": -3.25
+},
+{
+"day": 93,
+"surface_C": -41.41,
+"air_C": -31.07,
+"ground_1m_C": -28.73,
+"ground_4m_C": -3.41
+},
+{
+"day": 94,
+"surface_C": -41.47,
+"air_C": -31.11,
+"ground_1m_C": -28.85,
+"ground_4m_C": -3.57
+},
+{
+"day": 95,
+"surface_C": -41.53,
+"air_C": -31.14,
+"ground_1m_C": -28.97,
+"ground_4m_C": -3.73
+},
+{
+"day": 96,
+"surface_C": -41.58,
+"air_C": -31.18,
+"ground_1m_C": -29.08,
+"ground_4m_C": -3.88
+},
+{
+"day": 97,
+"surface_C": -41.64,
+"air_C": -31.22,
+"ground_1m_C": -29.2,
+"ground_4m_C": -4.04
+},
+{
+"day": 98,
+"surface_C": -41.69,
+"air_C": -31.25,
+"ground_1m_C": -29.31,
+"ground_4m_C": -4.2
+},
+{
+"day": 99,
+"surface_C": -41.74,
+"air_C": -31.29,
+"ground_1m_C": -29.42,
+"ground_4m_C": -4.35
+},
+{
+"day": 100,
+"surface_C": -41.8,
+"air_C": -31.32,
+"ground_1m_C": -29.53,
+"ground_4m_C": -4.51
+}
+],
+"polar_sea": [
+{
+"day": 0,
+"surface_C": -1.5,
+"air_C": -8.0,
+"ice_m": 0.0,
+"mixed_m": 50.0
+},
+{
+"day": 1,
+"surface_C": -1.61,
+"air_C": -7.03,
+"ice_m": 0.0,
+"mixed_m": 50.0
+},
+{
+"day": 2,
+"surface_C": -1.7,
+"air_C": -6.46,
+"ice_m": 0.0,
+"mixed_m": 50.0
+},
+{
+"day": 3,
+"surface_C": -1.79,
+"air_C": -6.14,
+"ice_m": 0.0,
+"mixed_m": 50.0
+},
+{
+"day": 4,
+"surface_C": -4.16,
+"air_C": -6.23,
+"ice_m": 0.039,
+"mixed_m": 50.0
+},
+{
+"day": 5,
+"surface_C": -5.47,
+"air_C": -6.71,
+"ice_m": 0.073,
+"mixed_m": 50.0
+},
+{
+"day": 6,
+"surface_C": -6.44,
+"air_C": -7.3,
+"ice_m": 0.103,
+"mixed_m": 50.0
+},
+{
+"day": 7,
+"surface_C": -7.3,
+"air_C": -7.93,
+"ice_m": 0.13,
+"mixed_m": 50.0
+},
+{
+"day": 8,
+"surface_C": -8.09,
+"air_C": -8.57,
+"ice_m": 0.155,
+"mixed_m": 50.0
+},
+{
+"day": 9,
+"surface_C": -8.83,
+"air_C": -9.19,
+"ice_m": 0.18,
+"mixed_m": 50.0
+},
+{
+"day": 10,
+"surface_C": -9.52,
+"air_C": -9.79,
+"ice_m": 0.204,
+"mixed_m": 50.0
+},
+{
+"day": 11,
+"surface_C": -10.18,
+"air_C": -10.36,
+"ice_m": 0.227,
+"mixed_m": 50.0
+},
+{
+"day": 12,
+"surface_C": -10.79,
+"air_C": -10.91,
+"ice_m": 0.25,
+"mixed_m": 50.0
+},
+{
+"day": 13,
+"surface_C": -11.38,
+"air_C": -11.43,
+"ice_m": 0.272,
+"mixed_m": 50.0
+},
+{
+"day": 14,
+"surface_C": -11.94,
+"air_C": -11.93,
+"ice_m": 0.294,
+"mixed_m": 50.0
+},
+{
+"day": 15,
+"surface_C": -12.54,
+"air_C": -12.39,
+"ice_m": 0.315,
+"mixed_m": 50.0
+},
+{
+"day": 16,
+"surface_C": -13.11,
+"air_C": -12.83,
+"ice_m": 0.336,
+"mixed_m": 50.0
+},
+{
+"day": 17,
+"surface_C": -13.65,
+"air_C": -13.24,
+"ice_m": 0.357,
+"mixed_m": 50.0
+},
+{
+"day": 18,
+"surface_C": -14.17,
+"air_C": -13.63,
+"ice_m": 0.377,
+"mixed_m": 50.0
+},
+{
+"day": 19,
+"surface_C": -14.66,
+"air_C": -13.99,
+"ice_m": 0.397,
+"mixed_m": 50.0
+},
+{
+"day": 20,
+"surface_C": -15.13,
+"air_C": -14.34,
+"ice_m": 0.417,
+"mixed_m": 50.0
+},
+{
+"day": 21,
+"surface_C": -15.58,
+"air_C": -14.66,
+"ice_m": 0.437,
+"mixed_m": 50.0
+},
+{
+"day": 22,
+"surface_C": -16.0,
+"air_C": -14.97,
+"ice_m": 0.457,
+"mixed_m": 50.0
+},
+{
+"day": 23,
+"surface_C": -16.41,
+"air_C": -15.26,
+"ice_m": 0.476,
+"mixed_m": 50.0
+},
+{
+"day": 24,
+"surface_C": -16.8,
+"air_C": -15.54,
+"ice_m": 0.495,
+"mixed_m": 50.0
+},
+{
+"day": 25,
+"surface_C": -17.18,
+"air_C": -15.8,
+"ice_m": 0.513,
+"mixed_m": 50.0
+},
+{
+"day": 26,
+"surface_C": -17.54,
+"air_C": -16.05,
+"ice_m": 0.532,
+"mixed_m": 50.0
+},
+{
+"day": 27,
+"surface_C": -17.88,
+"air_C": -16.29,
+"ice_m": 0.55,
+"mixed_m": 50.0
+},
+{
+"day": 28,
+"surface_C": -18.21,
+"air_C": -16.52,
+"ice_m": 0.568,
+"mixed_m": 50.0
+},
+{
+"day": 29,
+"surface_C": -18.53,
+"air_C": -16.73,
+"ice_m": 0.586,
+"mixed_m": 50.0
+},
+{
+"day": 30,
+"surface_C": -18.83,
+"air_C": -16.94,
+"ice_m": 0.604,
+"mixed_m": 50.0
+},
+{
+"day": 31,
+"surface_C": -19.13,
+"air_C": -17.14,
+"ice_m": 0.621,
+"mixed_m": 50.0
+},
+{
+"day": 32,
+"surface_C": -19.41,
+"air_C": -17.33,
+"ice_m": 0.638,
+"mixed_m": 50.0
+},
+{
+"day": 33,
+"surface_C": -19.68,
+"air_C": -17.51,
+"ice_m": 0.655,
+"mixed_m": 50.0
+},
+{
+"day": 34,
+"surface_C": -19.94,
+"air_C": -17.68,
+"ice_m": 0.672,
+"mixed_m": 50.0
+},
+{
+"day": 35,
+"surface_C": -20.19,
+"air_C": -17.85,
+"ice_m": 0.689,
+"mixed_m": 50.0
+},
+{
+"day": 36,
+"surface_C": -20.44,
+"air_C": -18.01,
+"ice_m": 0.705,
+"mixed_m": 50.0
+},
+{
+"day": 37,
+"surface_C": -20.67,
+"air_C": -18.16,
+"ice_m": 0.722,
+"mixed_m": 50.0
+},
+{
+"day": 38,
+"surface_C": -20.9,
+"air_C": -18.31,
+"ice_m": 0.738,
+"mixed_m": 50.0
+},
+{
+"day": 39,
+"surface_C": -21.12,
+"air_C": -18.45,
+"ice_m": 0.754,
+"mixed_m": 50.0
+},
+{
+"day": 40,
+"surface_C": -21.33,
+"air_C": -18.59,
+"ice_m": 0.77,
+"mixed_m": 50.0
+},
+{
+"day": 41,
+"surface_C": -21.53,
+"air_C": -18.72,
+"ice_m": 0.785,
+"mixed_m": 50.0
+},
+{
+"day": 42,
+"surface_C": -21.73,
+"air_C": -18.85,
+"ice_m": 0.801,
+"mixed_m": 50.0
+},
+{
+"day": 43,
+"surface_C": -21.92,
+"air_C": -18.97,
+"ice_m": 0.816,
+"mixed_m": 50.0
+},
+{
+"day": 44,
+"surface_C": -22.11,
+"air_C": -19.09,
+"ice_m": 0.831,
+"mixed_m": 50.0
+},
+{
+"day": 45,
+"surface_C": -22.29,
+"air_C": -19.2,
+"ice_m": 0.846,
+"mixed_m": 50.0
+},
+{
+"day": 46,
+"surface_C": -22.47,
+"air_C": -19.31,
+"ice_m": 0.861,
+"mixed_m": 50.0
+},
+{
+"day": 47,
+"surface_C": -22.64,
+"air_C": -19.42,
+"ice_m": 0.876,
+"mixed_m": 50.0
+},
+{
+"day": 48,
+"surface_C": -22.8,
+"air_C": -19.52,
+"ice_m": 0.891,
+"mixed_m": 50.0
+},
+{
+"day": 49,
+"surface_C": -22.96,
+"air_C": -19.62,
+"ice_m": 0.906,
+"mixed_m": 50.0
+},
+{
+"day": 50,
+"surface_C": -23.12,
+"air_C": -19.72,
+"ice_m": 0.92,
+"mixed_m": 50.0
+},
+{
+"day": 51,
+"surface_C": -23.27,
+"air_C": -19.81,
+"ice_m": 0.934,
+"mixed_m": 50.0
+},
+{
+"day": 52,
+"surface_C": -23.42,
+"air_C": -19.9,
+"ice_m": 0.948,
+"mixed_m": 50.0
+},
+{
+"day": 53,
+"surface_C": -23.56,
+"air_C": -19.99,
+"ice_m": 0.963,
+"mixed_m": 50.0
+},
+{
+"day": 54,
+"surface_C": -23.7,
+"air_C": -20.08,
+"ice_m": 0.977,
+"mixed_m": 50.0
+},
+{
+"day": 55,
+"surface_C": -23.84,
+"air_C": -20.16,
+"ice_m": 0.99,
+"mixed_m": 50.0
+},
+{
+"day": 56,
+"surface_C": -23.97,
+"air_C": -20.24,
+"ice_m": 1.004,
+"mixed_m": 50.0
+},
+{
+"day": 57,
+"surface_C": -24.11,
+"air_C": -20.32,
+"ice_m": 1.018,
+"mixed_m": 50.0
+},
+{
+"day": 58,
+"surface_C": -24.23,
+"air_C": -20.4,
+"ice_m": 1.031,
+"mixed_m": 50.0
+},
+{
+"day": 59,
+"surface_C": -24.36,
+"air_C": -20.48,
+"ice_m": 1.045,
+"mixed_m": 50.0
+},
+{
+"day": 60,
+"surface_C": -24.48,
+"air_C": -20.55,
+"ice_m": 1.058,
+"mixed_m": 50.0
+},
+{
+"day": 61,
+"surface_C": -24.6,
+"air_C": -20.62,
+"ice_m": 1.071,
+"mixed_m": 50.0
+},
+{
+"day": 62,
+"surface_C": -24.71,
+"air_C": -20.69,
+"ice_m": 1.085,
+"mixed_m": 50.0
+},
+{
+"day": 63,
+"surface_C": -24.83,
+"air_C": -20.76,
+"ice_m": 1.098,
+"mixed_m": 50.0
+},
+{
+"day": 64,
+"surface_C": -24.94,
+"air_C": -20.83,
+"ice_m": 1.111,
+"mixed_m": 50.0
+},
+{
+"day": 65,
+"surface_C": -25.05,
+"air_C": -20.9,
+"ice_m": 1.124,
+"mixed_m": 50.0
+},
+{
+"day": 66,
+"surface_C": -25.15,
+"air_C": -20.96,
+"ice_m": 1.136,
+"mixed_m": 50.0
+},
+{
+"day": 67,
+"surface_C": -25.26,
+"air_C": -21.02,
+"ice_m": 1.149,
+"mixed_m": 50.0
+},
+{
+"day": 68,
+"surface_C": -25.36,
+"air_C": -21.08,
+"ice_m": 1.162,
+"mixed_m": 50.0
+},
+{
+"day": 69,
+"surface_C": -25.46,
+"air_C": -21.14,
+"ice_m": 1.174,
+"mixed_m": 50.0
+},
+{
+"day": 70,
+"surface_C": -25.56,
+"air_C": -21.2,
+"ice_m": 1.187,
+"mixed_m": 50.0
+},
+{
+"day": 71,
+"surface_C": -25.66,
+"air_C": -21.26,
+"ice_m": 1.199,
+"mixed_m": 50.0
+},
+{
+"day": 72,
+"surface_C": -25.75,
+"air_C": -21.32,
+"ice_m": 1.211,
+"mixed_m": 50.0
+},
+{
+"day": 73,
+"surface_C": -25.84,
+"air_C": -21.38,
+"ice_m": 1.224,
+"mixed_m": 50.0
+},
+{
+"day": 74,
+"surface_C": -25.94,
+"air_C": -21.43,
+"ice_m": 1.236,
+"mixed_m": 50.0
+},
+{
+"day": 75,
+"surface_C": -26.03,
+"air_C": -21.48,
+"ice_m": 1.248,
+"mixed_m": 50.0
+},
+{
+"day": 76,
+"surface_C": -26.11,
+"air_C": -21.54,
+"ice_m": 1.26,
+"mixed_m": 50.0
+},
+{
+"day": 77,
+"surface_C": -26.2,
+"air_C": -21.59,
+"ice_m": 1.272,
+"mixed_m": 50.0
+},
+{
+"day": 78,
+"surface_C": -26.29,
+"air_C": -21.64,
+"ice_m": 1.284,
+"mixed_m": 50.0
+},
+{
+"day": 79,
+"surface_C": -26.37,
+"air_C": -21.69,
+"ice_m": 1.295,
+"mixed_m": 50.0
+},
+{
+"day": 80,
+"surface_C": -26.45,
+"air_C": -21.74,
+"ice_m": 1.307,
+"mixed_m": 50.0
+},
+{
+"day": 81,
+"surface_C": -26.53,
+"air_C": -21.79,
+"ice_m": 1.319,
+"mixed_m": 50.0
+},
+{
+"day": 82,
+"surface_C": -26.61,
+"air_C": -21.84,
+"ice_m": 1.331,
+"mixed_m": 50.0
+},
+{
+"day": 83,
+"surface_C": -26.69,
+"air_C": -21.88,
+"ice_m": 1.342,
+"mixed_m": 50.0
+},
+{
+"day": 84,
+"surface_C": -26.77,
+"air_C": -21.93,
+"ice_m": 1.354,
+"mixed_m": 50.0
+},
+{
+"day": 85,
+"surface_C": -26.84,
+"air_C": -21.98,
+"ice_m": 1.365,
+"mixed_m": 50.0
+},
+{
+"day": 86,
+"surface_C": -26.92,
+"air_C": -22.02,
+"ice_m": 1.376,
+"mixed_m": 50.0
+},
+{
+"day": 87,
+"surface_C": -26.99,
+"air_C": -22.06,
+"ice_m": 1.388,
+"mixed_m": 50.0
+},
+{
+"day": 88,
+"surface_C": -27.07,
+"air_C": -22.11,
+"ice_m": 1.399,
+"mixed_m": 50.0
+},
+{
+"day": 89,
+"surface_C": -27.14,
+"air_C": -22.15,
+"ice_m": 1.41,
+"mixed_m": 50.0
+},
+{
+"day": 90,
+"surface_C": -27.21,
+"air_C": -22.19,
+"ice_m": 1.421,
+"mixed_m": 50.0
+},
+{
+"day": 91,
+"surface_C": -27.28,
+"air_C": -22.24,
+"ice_m": 1.432,
+"mixed_m": 50.0
+},
+{
+"day": 92,
+"surface_C": -27.35,
+"air_C": -22.28,
+"ice_m": 1.443,
+"mixed_m": 50.0
+},
+{
+"day": 93,
+"surface_C": -27.41,
+"air_C": -22.32,
+"ice_m": 1.454,
+"mixed_m": 50.0
+},
+{
+"day": 94,
+"surface_C": -27.48,
+"air_C": -22.36,
+"ice_m": 1.465,
+"mixed_m": 50.0
+},
+{
+"day": 95,
+"surface_C": -27.55,
+"air_C": -22.4,
+"ice_m": 1.476,
+"mixed_m": 50.0
+},
+{
+"day": 96,
+"surface_C": -27.61,
+"air_C": -22.44,
+"ice_m": 1.487,
+"mixed_m": 50.0
+},
+{
+"day": 97,
+"surface_C": -27.67,
+"air_C": -22.48,
+"ice_m": 1.497,
+"mixed_m": 50.0
+},
+{
+"day": 98,
+"surface_C": -27.74,
+"air_C": -22.51,
+"ice_m": 1.508,
+"mixed_m": 50.0
+},
+{
+"day": 99,
+"surface_C": -27.8,
+"air_C": -22.55,
+"ice_m": 1.519,
+"mixed_m": 50.0
+},
+{
+"day": 100,
+"surface_C": -27.86,
+"air_C": -22.59,
+"ice_m": 1.529,
+"mixed_m": 50.0
+}
+],
+"n_atlantic": [
+{
+"day": 0,
+"surface_C": 6.5,
+"air_C": 3.0,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 1,
+"surface_C": 6.44,
+"air_C": 2.95,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 2,
+"surface_C": 6.38,
+"air_C": 2.73,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 3,
+"surface_C": 6.31,
+"air_C": 2.43,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 4,
+"surface_C": 6.25,
+"air_C": 2.12,
+"ice_m": 0.0,
+"mixed_m": 67.0
+},
+{
+"day": 5,
+"surface_C": 6.19,
+"air_C": 1.82,
+"ice_m": 0.0,
+"mixed_m": 82.5
+},
+{
+"day": 6,
+"surface_C": 6.14,
+"air_C": 1.56,
+"ice_m": 0.0,
+"mixed_m": 96.5
+},
+{
+"day": 7,
+"surface_C": 6.1,
+"air_C": 1.32,
+"ice_m": 0.0,
+"mixed_m": 109.0
+},
+{
+"day": 8,
+"surface_C": 6.06,
+"air_C": 1.12,
+"ice_m": 0.0,
+"mixed_m": 120.5
+},
+{
+"day": 9,
+"surface_C": 6.02,
+"air_C": 0.95,
+"ice_m": 0.0,
+"mixed_m": 131.5
+},
+{
+"day": 10,
+"surface_C": 5.99,
+"air_C": 0.8,
+"ice_m": 0.0,
+"mixed_m": 142.0
+},
+{
+"day": 11,
+"surface_C": 5.96,
+"air_C": 0.68,
+"ice_m": 0.0,
+"mixed_m": 152.0
+},
+{
+"day": 12,
+"surface_C": 5.92,
+"air_C": 0.57,
+"ice_m": 0.0,
+"mixed_m": 161.5
+},
+{
+"day": 13,
+"surface_C": 5.89,
+"air_C": 0.48,
+"ice_m": 0.0,
+"mixed_m": 171.0
+},
+{
+"day": 14,
+"surface_C": 5.87,
+"air_C": 0.39,
+"ice_m": 0.0,
+"mixed_m": 180.0
+},
+{
+"day": 15,
+"surface_C": 5.84,
+"air_C": 0.32,
+"ice_m": 0.0,
+"mixed_m": 188.5
+},
+{
+"day": 16,
+"surface_C": 5.81,
+"air_C": 0.25,
+"ice_m": 0.0,
+"mixed_m": 197.0
+},
+{
+"day": 17,
+"surface_C": 5.79,
+"air_C": 0.19,
+"ice_m": 0.0,
+"mixed_m": 205.0
+},
+{
+"day": 18,
+"surface_C": 5.76,
+"air_C": 0.13,
+"ice_m": 0.0,
+"mixed_m": 213.0
+},
+{
+"day": 19,
+"surface_C": 5.74,
+"air_C": 0.07,
+"ice_m": 0.0,
+"mixed_m": 221.0
+},
+{
+"day": 20,
+"surface_C": 5.72,
+"air_C": 0.02,
+"ice_m": 0.0,
+"mixed_m": 228.5
+},
+{
+"day": 21,
+"surface_C": 5.7,
+"air_C": -0.03,
+"ice_m": 0.0,
+"mixed_m": 236.0
+},
+{
+"day": 22,
+"surface_C": 5.67,
+"air_C": -0.08,
+"ice_m": 0.0,
+"mixed_m": 243.5
+},
+{
+"day": 23,
+"surface_C": 5.65,
+"air_C": -0.12,
+"ice_m": 0.0,
+"mixed_m": 250.5
+},
+{
+"day": 24,
+"surface_C": 5.63,
+"air_C": -0.17,
+"ice_m": 0.0,
+"mixed_m": 257.5
+},
+{
+"day": 25,
+"surface_C": 5.61,
+"air_C": -0.21,
+"ice_m": 0.0,
+"mixed_m": 264.5
+},
+{
+"day": 26,
+"surface_C": 5.59,
+"air_C": -0.26,
+"ice_m": 0.0,
+"mixed_m": 271.5
+},
+{
+"day": 27,
+"surface_C": 5.58,
+"air_C": -0.3,
+"ice_m": 0.0,
+"mixed_m": 278.0
+},
+{
+"day": 28,
+"surface_C": 5.56,
+"air_C": -0.34,
+"ice_m": 0.0,
+"mixed_m": 285.0
+},
+{
+"day": 29,
+"surface_C": 5.54,
+"air_C": -0.38,
+"ice_m": 0.0,
+"mixed_m": 291.5
+},
+{
+"day": 30,
+"surface_C": 5.52,
+"air_C": -0.42,
+"ice_m": 0.0,
+"mixed_m": 298.0
+},
+{
+"day": 31,
+"surface_C": 5.5,
+"air_C": -0.45,
+"ice_m": 0.0,
+"mixed_m": 304.5
+},
+{
+"day": 32,
+"surface_C": 5.49,
+"air_C": -0.49,
+"ice_m": 0.0,
+"mixed_m": 311.0
+},
+{
+"day": 33,
+"surface_C": 5.47,
+"air_C": -0.52,
+"ice_m": 0.0,
+"mixed_m": 317.0
+},
+{
+"day": 34,
+"surface_C": 5.45,
+"air_C": -0.56,
+"ice_m": 0.0,
+"mixed_m": 323.5
+},
+{
+"day": 35,
+"surface_C": 5.44,
+"air_C": -0.59,
+"ice_m": 0.0,
+"mixed_m": 329.5
+},
+{
+"day": 36,
+"surface_C": 5.42,
+"air_C": -0.62,
+"ice_m": 0.0,
+"mixed_m": 336.0
+},
+{
+"day": 37,
+"surface_C": 5.4,
+"air_C": -0.65,
+"ice_m": 0.0,
+"mixed_m": 342.0
+},
+{
+"day": 38,
+"surface_C": 5.39,
+"air_C": -0.68,
+"ice_m": 0.0,
+"mixed_m": 348.0
+},
+{
+"day": 39,
+"surface_C": 5.37,
+"air_C": -0.71,
+"ice_m": 0.0,
+"mixed_m": 354.0
+},
+{
+"day": 40,
+"surface_C": 5.36,
+"air_C": -0.74,
+"ice_m": 0.0,
+"mixed_m": 360.0
+},
+{
+"day": 41,
+"surface_C": 5.34,
+"air_C": -0.77,
+"ice_m": 0.0,
+"mixed_m": 366.0
+},
+{
+"day": 42,
+"surface_C": 5.33,
+"air_C": -0.8,
+"ice_m": 0.0,
+"mixed_m": 371.5
+},
+{
+"day": 43,
+"surface_C": 5.32,
+"air_C": -0.82,
+"ice_m": 0.0,
+"mixed_m": 377.5
+},
+{
+"day": 44,
+"surface_C": 5.3,
+"air_C": -0.85,
+"ice_m": 0.0,
+"mixed_m": 383.5
+},
+{
+"day": 45,
+"surface_C": 5.29,
+"air_C": -0.88,
+"ice_m": 0.0,
+"mixed_m": 389.0
+},
+{
+"day": 46,
+"surface_C": 5.27,
+"air_C": -0.9,
+"ice_m": 0.0,
+"mixed_m": 395.0
+},
+{
+"day": 47,
+"surface_C": 5.26,
+"air_C": -0.93,
+"ice_m": 0.0,
+"mixed_m": 400.5
+},
+{
+"day": 48,
+"surface_C": 5.25,
+"air_C": -0.95,
+"ice_m": 0.0,
+"mixed_m": 406.0
+},
+{
+"day": 49,
+"surface_C": 5.23,
+"air_C": -0.98,
+"ice_m": 0.0,
+"mixed_m": 412.0
+},
+{
+"day": 50,
+"surface_C": 5.22,
+"air_C": -1.0,
+"ice_m": 0.0,
+"mixed_m": 417.5
+},
+{
+"day": 51,
+"surface_C": 5.21,
+"air_C": -1.02,
+"ice_m": 0.0,
+"mixed_m": 423.0
+},
+{
+"day": 52,
+"surface_C": 5.19,
+"air_C": -1.05,
+"ice_m": 0.0,
+"mixed_m": 428.5
+},
+{
+"day": 53,
+"surface_C": 5.18,
+"air_C": -1.07,
+"ice_m": 0.0,
+"mixed_m": 434.0
+},
+{
+"day": 54,
+"surface_C": 5.17,
+"air_C": -1.09,
+"ice_m": 0.0,
+"mixed_m": 439.5
+},
+{
+"day": 55,
+"surface_C": 5.16,
+"air_C": -1.11,
+"ice_m": 0.0,
+"mixed_m": 445.0
+},
+{
+"day": 56,
+"surface_C": 5.14,
+"air_C": -1.14,
+"ice_m": 0.0,
+"mixed_m": 450.5
+},
+{
+"day": 57,
+"surface_C": 5.13,
+"air_C": -1.16,
+"ice_m": 0.0,
+"mixed_m": 455.5
+},
+{
+"day": 58,
+"surface_C": 5.12,
+"air_C": -1.18,
+"ice_m": 0.0,
+"mixed_m": 461.0
+},
+{
+"day": 59,
+"surface_C": 5.11,
+"air_C": -1.2,
+"ice_m": 0.0,
+"mixed_m": 466.5
+},
+{
+"day": 60,
+"surface_C": 5.1,
+"air_C": -1.22,
+"ice_m": 0.0,
+"mixed_m": 472.0
+},
+{
+"day": 61,
+"surface_C": 5.09,
+"air_C": -1.24,
+"ice_m": 0.0,
+"mixed_m": 477.0
+},
+{
+"day": 62,
+"surface_C": 5.07,
+"air_C": -1.26,
+"ice_m": 0.0,
+"mixed_m": 482.5
+},
+{
+"day": 63,
+"surface_C": 5.06,
+"air_C": -1.28,
+"ice_m": 0.0,
+"mixed_m": 487.5
+},
+{
+"day": 64,
+"surface_C": 5.05,
+"air_C": -1.3,
+"ice_m": 0.0,
+"mixed_m": 493.0
+},
+{
+"day": 65,
+"surface_C": 5.04,
+"air_C": -1.32,
+"ice_m": 0.0,
+"mixed_m": 498.5
+},
+{
+"day": 66,
+"surface_C": 5.03,
+"air_C": -1.34,
+"ice_m": 0.0,
+"mixed_m": 503.5
+},
+{
+"day": 67,
+"surface_C": 5.02,
+"air_C": -1.36,
+"ice_m": 0.0,
+"mixed_m": 508.5
+},
+{
+"day": 68,
+"surface_C": 5.01,
+"air_C": -1.38,
+"ice_m": 0.0,
+"mixed_m": 514.0
+},
+{
+"day": 69,
+"surface_C": 5.0,
+"air_C": -1.39,
+"ice_m": 0.0,
+"mixed_m": 519.0
+},
+{
+"day": 70,
+"surface_C": 4.99,
+"air_C": -1.41,
+"ice_m": 0.0,
+"mixed_m": 524.5
+},
+{
+"day": 71,
+"surface_C": 4.98,
+"air_C": -1.43,
+"ice_m": 0.0,
+"mixed_m": 529.5
+},
+{
+"day": 72,
+"surface_C": 4.96,
+"air_C": -1.45,
+"ice_m": 0.0,
+"mixed_m": 534.5
+},
+{
+"day": 73,
+"surface_C": 4.95,
+"air_C": -1.47,
+"ice_m": 0.0,
+"mixed_m": 540.0
+},
+{
+"day": 74,
+"surface_C": 4.94,
+"air_C": -1.48,
+"ice_m": 0.0,
+"mixed_m": 545.0
+},
+{
+"day": 75,
+"surface_C": 4.93,
+"air_C": -1.5,
+"ice_m": 0.0,
+"mixed_m": 550.0
+},
+{
+"day": 76,
+"surface_C": 4.92,
+"air_C": -1.52,
+"ice_m": 0.0,
+"mixed_m": 555.0
+},
+{
+"day": 77,
+"surface_C": 4.91,
+"air_C": -1.54,
+"ice_m": 0.0,
+"mixed_m": 560.5
+},
+{
+"day": 78,
+"surface_C": 4.9,
+"air_C": -1.55,
+"ice_m": 0.0,
+"mixed_m": 565.5
+},
+{
+"day": 79,
+"surface_C": 4.89,
+"air_C": -1.57,
+"ice_m": 0.0,
+"mixed_m": 570.5
+},
+{
+"day": 80,
+"surface_C": 4.88,
+"air_C": -1.59,
+"ice_m": 0.0,
+"mixed_m": 575.5
+},
+{
+"day": 81,
+"surface_C": 4.87,
+"air_C": -1.6,
+"ice_m": 0.0,
+"mixed_m": 580.5
+},
+{
+"day": 82,
+"surface_C": 4.87,
+"air_C": -1.62,
+"ice_m": 0.0,
+"mixed_m": 585.5
+},
+{
+"day": 83,
+"surface_C": 4.86,
+"air_C": -1.64,
+"ice_m": 0.0,
+"mixed_m": 590.5
+},
+{
+"day": 84,
+"surface_C": 4.85,
+"air_C": -1.65,
+"ice_m": 0.0,
+"mixed_m": 595.5
+},
+{
+"day": 85,
+"surface_C": 4.84,
+"air_C": -1.67,
+"ice_m": 0.0,
+"mixed_m": 601.0
+},
+{
+"day": 86,
+"surface_C": 4.83,
+"air_C": -1.68,
+"ice_m": 0.0,
+"mixed_m": 606.0
+},
+{
+"day": 87,
+"surface_C": 4.82,
+"air_C": -1.7,
+"ice_m": 0.0,
+"mixed_m": 611.0
+},
+{
+"day": 88,
+"surface_C": 4.81,
+"air_C": -1.71,
+"ice_m": 0.0,
+"mixed_m": 616.0
+},
+{
+"day": 89,
+"surface_C": 4.8,
+"air_C": -1.73,
+"ice_m": 0.0,
+"mixed_m": 621.0
+},
+{
+"day": 90,
+"surface_C": 4.79,
+"air_C": -1.74,
+"ice_m": 0.0,
+"mixed_m": 626.0
+},
+{
+"day": 91,
+"surface_C": 4.78,
+"air_C": -1.76,
+"ice_m": 0.0,
+"mixed_m": 631.0
+},
+{
+"day": 92,
+"surface_C": 4.77,
+"air_C": -1.77,
+"ice_m": 0.0,
+"mixed_m": 636.0
+},
+{
+"day": 93,
+"surface_C": 4.76,
+"air_C": -1.79,
+"ice_m": 0.0,
+"mixed_m": 641.0
+},
+{
+"day": 94,
+"surface_C": 4.76,
+"air_C": -1.8,
+"ice_m": 0.0,
+"mixed_m": 646.0
+},
+{
+"day": 95,
+"surface_C": 4.75,
+"air_C": -1.82,
+"ice_m": 0.0,
+"mixed_m": 651.0
+},
+{
+"day": 96,
+"surface_C": 4.74,
+"air_C": -1.83,
+"ice_m": 0.0,
+"mixed_m": 656.0
+},
+{
+"day": 97,
+"surface_C": 4.73,
+"air_C": -1.85,
+"ice_m": 0.0,
+"mixed_m": 660.5
+},
+{
+"day": 98,
+"surface_C": 4.72,
+"air_C": -1.86,
+"ice_m": 0.0,
+"mixed_m": 665.5
+},
+{
+"day": 99,
+"surface_C": 4.71,
+"air_C": -1.88,
+"ice_m": 0.0,
+"mixed_m": 670.5
+},
+{
+"day": 100,
+"surface_C": 4.7,
+"air_C": -1.89,
+"ice_m": 0.0,
+"mixed_m": 675.5
+}
+],
+"tropic_sea": [
+{
+"day": 0,
+"surface_C": 29.0,
+"air_C": 27.5,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 1,
+"surface_C": 28.94,
+"air_C": 23.65,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 2,
+"surface_C": 28.84,
+"air_C": 20.92,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 3,
+"surface_C": 28.72,
+"air_C": 18.98,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 4,
+"surface_C": 28.59,
+"air_C": 17.57,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 5,
+"surface_C": 28.44,
+"air_C": 16.53,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 6,
+"surface_C": 28.29,
+"air_C": 15.75,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 7,
+"surface_C": 28.13,
+"air_C": 15.16,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 8,
+"surface_C": 27.97,
+"air_C": 14.7,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 9,
+"surface_C": 27.8,
+"air_C": 14.33,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 10,
+"surface_C": 27.63,
+"air_C": 14.03,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 11,
+"surface_C": 27.46,
+"air_C": 13.78,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 12,
+"surface_C": 27.29,
+"air_C": 13.56,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 13,
+"surface_C": 27.12,
+"air_C": 13.37,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 14,
+"surface_C": 26.95,
+"air_C": 13.19,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 15,
+"surface_C": 26.78,
+"air_C": 13.02,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 16,
+"surface_C": 26.61,
+"air_C": 12.87,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 17,
+"surface_C": 26.44,
+"air_C": 12.72,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 18,
+"surface_C": 26.27,
+"air_C": 12.57,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 19,
+"surface_C": 26.1,
+"air_C": 12.43,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 20,
+"surface_C": 25.94,
+"air_C": 12.29,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 21,
+"surface_C": 25.77,
+"air_C": 12.16,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 22,
+"surface_C": 25.6,
+"air_C": 12.02,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 23,
+"surface_C": 25.43,
+"air_C": 11.89,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 24,
+"surface_C": 25.26,
+"air_C": 11.76,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 25,
+"surface_C": 25.1,
+"air_C": 11.63,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 26,
+"surface_C": 24.93,
+"air_C": 11.49,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 27,
+"surface_C": 24.76,
+"air_C": 11.37,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 28,
+"surface_C": 24.6,
+"air_C": 11.24,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 29,
+"surface_C": 24.43,
+"air_C": 11.11,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 30,
+"surface_C": 24.26,
+"air_C": 10.99,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 31,
+"surface_C": 24.1,
+"air_C": 10.86,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 32,
+"surface_C": 23.94,
+"air_C": 10.74,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 33,
+"surface_C": 23.77,
+"air_C": 10.62,
+"ice_m": 0.0,
+"mixed_m": 60.0
+},
+{
+"day": 34,
+"surface_C": 23.61,
+"air_C": 10.49,
+"ice_m": 0.0,
+"mixed_m": 60.5
+},
+{
+"day": 35,
+"surface_C": 23.45,
+"air_C": 10.37,
+"ice_m": 0.0,
+"mixed_m": 62.5
+},
+{
+"day": 36,
+"surface_C": 23.29,
+"air_C": 10.26,
+"ice_m": 0.0,
+"mixed_m": 64.5
+},
+{
+"day": 37,
+"surface_C": 23.14,
+"air_C": 10.14,
+"ice_m": 0.0,
+"mixed_m": 66.5
+},
+{
+"day": 38,
+"surface_C": 23.0,
+"air_C": 10.03,
+"ice_m": 0.0,
+"mixed_m": 68.5
+},
+{
+"day": 39,
+"surface_C": 22.86,
+"air_C": 9.92,
+"ice_m": 0.0,
+"mixed_m": 70.5
+},
+{
+"day": 40,
+"surface_C": 22.72,
+"air_C": 9.81,
+"ice_m": 0.0,
+"mixed_m": 72.0
+},
+{
+"day": 41,
+"surface_C": 22.59,
+"air_C": 9.71,
+"ice_m": 0.0,
+"mixed_m": 74.0
+},
+{
+"day": 42,
+"surface_C": 22.46,
+"air_C": 9.61,
+"ice_m": 0.0,
+"mixed_m": 75.5
+},
+{
+"day": 43,
+"surface_C": 22.33,
+"air_C": 9.51,
+"ice_m": 0.0,
+"mixed_m": 77.5
+},
+{
+"day": 44,
+"surface_C": 22.21,
+"air_C": 9.41,
+"ice_m": 0.0,
+"mixed_m": 79.0
+},
+{
+"day": 45,
+"surface_C": 22.09,
+"air_C": 9.32,
+"ice_m": 0.0,
+"mixed_m": 80.5
+},
+{
+"day": 46,
+"surface_C": 21.97,
+"air_C": 9.23,
+"ice_m": 0.0,
+"mixed_m": 82.0
+},
+{
+"day": 47,
+"surface_C": 21.85,
+"air_C": 9.14,
+"ice_m": 0.0,
+"mixed_m": 84.0
+},
+{
+"day": 48,
+"surface_C": 21.74,
+"air_C": 9.05,
+"ice_m": 0.0,
+"mixed_m": 85.5
+},
+{
+"day": 49,
+"surface_C": 21.63,
+"air_C": 8.96,
+"ice_m": 0.0,
+"mixed_m": 87.0
+},
+{
+"day": 50,
+"surface_C": 21.52,
+"air_C": 8.88,
+"ice_m": 0.0,
+"mixed_m": 88.5
+},
+{
+"day": 51,
+"surface_C": 21.41,
+"air_C": 8.8,
+"ice_m": 0.0,
+"mixed_m": 90.0
+},
+{
+"day": 52,
+"surface_C": 21.31,
+"air_C": 8.72,
+"ice_m": 0.0,
+"mixed_m": 91.5
+},
+{
+"day": 53,
+"surface_C": 21.2,
+"air_C": 8.64,
+"ice_m": 0.0,
+"mixed_m": 93.0
+},
+{
+"day": 54,
+"surface_C": 21.1,
+"air_C": 8.56,
+"ice_m": 0.0,
+"mixed_m": 94.5
+},
+{
+"day": 55,
+"surface_C": 21.0,
+"air_C": 8.48,
+"ice_m": 0.0,
+"mixed_m": 96.0
+},
+{
+"day": 56,
+"surface_C": 20.9,
+"air_C": 8.41,
+"ice_m": 0.0,
+"mixed_m": 97.5
+},
+{
+"day": 57,
+"surface_C": 20.81,
+"air_C": 8.33,
+"ice_m": 0.0,
+"mixed_m": 99.0
+},
+{
+"day": 58,
+"surface_C": 20.71,
+"air_C": 8.26,
+"ice_m": 0.0,
+"mixed_m": 100.0
+},
+{
+"day": 59,
+"surface_C": 20.62,
+"air_C": 8.19,
+"ice_m": 0.0,
+"mixed_m": 101.5
+},
+{
+"day": 60,
+"surface_C": 20.53,
+"air_C": 8.12,
+"ice_m": 0.0,
+"mixed_m": 103.0
+},
+{
+"day": 61,
+"surface_C": 20.44,
+"air_C": 8.05,
+"ice_m": 0.0,
+"mixed_m": 104.5
+},
+{
+"day": 62,
+"surface_C": 20.35,
+"air_C": 7.98,
+"ice_m": 0.0,
+"mixed_m": 105.5
+},
+{
+"day": 63,
+"surface_C": 20.26,
+"air_C": 7.91,
+"ice_m": 0.0,
+"mixed_m": 107.0
+},
+{
+"day": 64,
+"surface_C": 20.17,
+"air_C": 7.85,
+"ice_m": 0.0,
+"mixed_m": 108.5
+},
+{
+"day": 65,
+"surface_C": 20.09,
+"air_C": 7.78,
+"ice_m": 0.0,
+"mixed_m": 109.5
+},
+{
+"day": 66,
+"surface_C": 20.0,
+"air_C": 7.72,
+"ice_m": 0.0,
+"mixed_m": 111.0
+},
+{
+"day": 67,
+"surface_C": 19.92,
+"air_C": 7.65,
+"ice_m": 0.0,
+"mixed_m": 112.0
+},
+{
+"day": 68,
+"surface_C": 19.84,
+"air_C": 7.59,
+"ice_m": 0.0,
+"mixed_m": 113.5
+},
+{
+"day": 69,
+"surface_C": 19.76,
+"air_C": 7.53,
+"ice_m": 0.0,
+"mixed_m": 115.0
+},
+{
+"day": 70,
+"surface_C": 19.68,
+"air_C": 7.47,
+"ice_m": 0.0,
+"mixed_m": 116.0
+},
+{
+"day": 71,
+"surface_C": 19.6,
+"air_C": 7.41,
+"ice_m": 0.0,
+"mixed_m": 117.5
+},
+{
+"day": 72,
+"surface_C": 19.52,
+"air_C": 7.35,
+"ice_m": 0.0,
+"mixed_m": 118.5
+},
+{
+"day": 73,
+"surface_C": 19.44,
+"air_C": 7.29,
+"ice_m": 0.0,
+"mixed_m": 120.0
+},
+{
+"day": 74,
+"surface_C": 19.36,
+"air_C": 7.23,
+"ice_m": 0.0,
+"mixed_m": 121.0
+},
+{
+"day": 75,
+"surface_C": 19.29,
+"air_C": 7.17,
+"ice_m": 0.0,
+"mixed_m": 122.5
+},
+{
+"day": 76,
+"surface_C": 19.21,
+"air_C": 7.12,
+"ice_m": 0.0,
+"mixed_m": 123.5
+},
+{
+"day": 77,
+"surface_C": 19.14,
+"air_C": 7.06,
+"ice_m": 0.0,
+"mixed_m": 124.5
+},
+{
+"day": 78,
+"surface_C": 19.07,
+"air_C": 7.0,
+"ice_m": 0.0,
+"mixed_m": 126.0
+},
+{
+"day": 79,
+"surface_C": 18.99,
+"air_C": 6.95,
+"ice_m": 0.0,
+"mixed_m": 127.0
+},
+{
+"day": 80,
+"surface_C": 18.92,
+"air_C": 6.89,
+"ice_m": 0.0,
+"mixed_m": 128.5
+},
+{
+"day": 81,
+"surface_C": 18.85,
+"air_C": 6.84,
+"ice_m": 0.0,
+"mixed_m": 129.5
+},
+{
+"day": 82,
+"surface_C": 18.78,
+"air_C": 6.79,
+"ice_m": 0.0,
+"mixed_m": 130.5
+},
+{
+"day": 83,
+"surface_C": 18.71,
+"air_C": 6.73,
+"ice_m": 0.0,
+"mixed_m": 132.0
+},
+{
+"day": 84,
+"surface_C": 18.64,
+"air_C": 6.68,
+"ice_m": 0.0,
+"mixed_m": 133.0
+},
+{
+"day": 85,
+"surface_C": 18.57,
+"air_C": 6.63,
+"ice_m": 0.0,
+"mixed_m": 134.0
+},
+{
+"day": 86,
+"surface_C": 18.51,
+"air_C": 6.58,
+"ice_m": 0.0,
+"mixed_m": 135.0
+},
+{
+"day": 87,
+"surface_C": 18.44,
+"air_C": 6.53,
+"ice_m": 0.0,
+"mixed_m": 136.5
+},
+{
+"day": 88,
+"surface_C": 18.37,
+"air_C": 6.48,
+"ice_m": 0.0,
+"mixed_m": 137.5
+},
+{
+"day": 89,
+"surface_C": 18.31,
+"air_C": 6.43,
+"ice_m": 0.0,
+"mixed_m": 138.5
+},
+{
+"day": 90,
+"surface_C": 18.24,
+"air_C": 6.38,
+"ice_m": 0.0,
+"mixed_m": 140.0
+},
+{
+"day": 91,
+"surface_C": 18.18,
+"air_C": 6.33,
+"ice_m": 0.0,
+"mixed_m": 141.0
+},
+{
+"day": 92,
+"surface_C": 18.11,
+"air_C": 6.28,
+"ice_m": 0.0,
+"mixed_m": 142.0
+},
+{
+"day": 93,
+"surface_C": 18.05,
+"air_C": 6.23,
+"ice_m": 0.0,
+"mixed_m": 143.0
+},
+{
+"day": 94,
+"surface_C": 17.99,
+"air_C": 6.19,
+"ice_m": 0.0,
+"mixed_m": 144.0
+},
+{
+"day": 95,
+"surface_C": 17.93,
+"air_C": 6.14,
+"ice_m": 0.0,
+"mixed_m": 145.5
+},
+{
+"day": 96,
+"surface_C": 17.87,
+"air_C": 6.09,
+"ice_m": 0.0,
+"mixed_m": 146.5
+},
+{
+"day": 97,
+"surface_C": 17.8,
+"air_C": 6.05,
+"ice_m": 0.0,
+"mixed_m": 147.5
+},
+{
+"day": 98,
+"surface_C": 17.74,
+"air_C": 6.0,
+"ice_m": 0.0,
+"mixed_m": 148.5
+},
+{
+"day": 99,
+"surface_C": 17.68,
+"air_C": 5.95,
+"ice_m": 0.0,
+"mixed_m": 149.5
+},
+{
+"day": 100,
+"surface_C": 17.62,
+"air_C": 5.91,
+"ice_m": 0.0,
+"mixed_m": 151.0
+}
+],
+"reykjavik": [
+{
+"day": 0,
+"surface_C": 1.0,
+"air_C": 0.5,
+"ground_1m_C": 1.0,
+"ground_4m_C": 1.0
+},
+{
+"day": 1,
+"surface_C": -6.61,
+"air_C": -0.74,
+"ground_1m_C": 0.96,
+"ground_4m_C": 1.0
+},
+{
+"day": 2,
+"surface_C": -8.33,
+"air_C": -1.7,
+"ground_1m_C": 0.64,
+"ground_4m_C": 1.0
+},
+{
+"day": 3,
+"surface_C": -9.52,
+"air_C": -2.45,
+"ground_1m_C": 0.11,
+"ground_4m_C": 1.0
+},
+{
+"day": 4,
+"surface_C": -10.44,
+"air_C": -3.06,
+"ground_1m_C": -0.5,
+"ground_4m_C": 1.0
+},
+{
+"day": 5,
+"surface_C": -11.19,
+"air_C": -3.58,
+"ground_1m_C": -1.11,
+"ground_4m_C": 1.0
+},
+{
+"day": 6,
+"surface_C": -11.83,
+"air_C": -4.02,
+"ground_1m_C": -1.7,
+"ground_4m_C": 1.0
+},
+{
+"day": 7,
+"surface_C": -12.39,
+"air_C": -4.4,
+"ground_1m_C": -2.27,
+"ground_4m_C": 0.99
+},
+{
+"day": 8,
+"surface_C": -12.87,
+"air_C": -4.72,
+"ground_1m_C": -2.81,
+"ground_4m_C": 0.99
+},
+{
+"day": 9,
+"surface_C": -13.29,
+"air_C": -5.0,
+"ground_1m_C": -3.32,
+"ground_4m_C": 0.98
+},
+{
+"day": 10,
+"surface_C": -13.66,
+"air_C": -5.24,
+"ground_1m_C": -3.8,
+"ground_4m_C": 0.97
+},
+{
+"day": 11,
+"surface_C": -13.99,
+"air_C": -5.45,
+"ground_1m_C": -4.25,
+"ground_4m_C": 0.96
+},
+{
+"day": 12,
+"surface_C": -14.28,
+"air_C": -5.63,
+"ground_1m_C": -4.68,
+"ground_4m_C": 0.95
+},
+{
+"day": 13,
+"surface_C": -14.53,
+"air_C": -5.78,
+"ground_1m_C": -5.08,
+"ground_4m_C": 0.93
+},
+{
+"day": 14,
+"surface_C": -14.76,
+"air_C": -5.92,
+"ground_1m_C": -5.45,
+"ground_4m_C": 0.91
+},
+{
+"day": 15,
+"surface_C": -14.97,
+"air_C": -6.03,
+"ground_1m_C": -5.81,
+"ground_4m_C": 0.88
+},
+{
+"day": 16,
+"surface_C": -15.15,
+"air_C": -6.14,
+"ground_1m_C": -6.14,
+"ground_4m_C": 0.85
+},
+{
+"day": 17,
+"surface_C": -15.32,
+"air_C": -6.23,
+"ground_1m_C": -6.45,
+"ground_4m_C": 0.82
+},
+{
+"day": 18,
+"surface_C": -15.47,
+"air_C": -6.31,
+"ground_1m_C": -6.75,
+"ground_4m_C": 0.79
+},
+{
+"day": 19,
+"surface_C": -15.61,
+"air_C": -6.39,
+"ground_1m_C": -7.03,
+"ground_4m_C": 0.75
+},
+{
+"day": 20,
+"surface_C": -15.73,
+"air_C": -6.45,
+"ground_1m_C": -7.29,
+"ground_4m_C": 0.71
+},
+{
+"day": 21,
+"surface_C": -15.85,
+"air_C": -6.52,
+"ground_1m_C": -7.54,
+"ground_4m_C": 0.67
+},
+{
+"day": 22,
+"surface_C": -15.96,
+"air_C": -6.58,
+"ground_1m_C": -7.77,
+"ground_4m_C": 0.62
+},
+{
+"day": 23,
+"surface_C": -16.07,
+"air_C": -6.63,
+"ground_1m_C": -8.0,
+"ground_4m_C": 0.57
+},
+{
+"day": 24,
+"surface_C": -16.17,
+"air_C": -6.68,
+"ground_1m_C": -8.21,
+"ground_4m_C": 0.52
+},
+{
+"day": 25,
+"surface_C": -16.26,
+"air_C": -6.73,
+"ground_1m_C": -8.41,
+"ground_4m_C": 0.47
+},
+{
+"day": 26,
+"surface_C": -16.35,
+"air_C": -6.78,
+"ground_1m_C": -8.6,
+"ground_4m_C": 0.41
+},
+{
+"day": 27,
+"surface_C": -16.43,
+"air_C": -6.83,
+"ground_1m_C": -8.79,
+"ground_4m_C": 0.36
+},
+{
+"day": 28,
+"surface_C": -16.51,
+"air_C": -6.87,
+"ground_1m_C": -8.96,
+"ground_4m_C": 0.3
+},
+{
+"day": 29,
+"surface_C": -16.59,
+"air_C": -6.92,
+"ground_1m_C": -9.13,
+"ground_4m_C": 0.24
+},
+{
+"day": 30,
+"surface_C": -16.66,
+"air_C": -6.96,
+"ground_1m_C": -9.29,
+"ground_4m_C": 0.18
+},
+{
+"day": 31,
+"surface_C": -16.73,
+"air_C": -7.0,
+"ground_1m_C": -9.45,
+"ground_4m_C": 0.11
+},
+{
+"day": 32,
+"surface_C": -16.8,
+"air_C": -7.04,
+"ground_1m_C": -9.6,
+"ground_4m_C": 0.05
+},
+{
+"day": 33,
+"surface_C": -16.86,
+"air_C": -7.07,
+"ground_1m_C": -9.74,
+"ground_4m_C": -0.02
+},
+{
+"day": 34,
+"surface_C": -16.92,
+"air_C": -7.11,
+"ground_1m_C": -9.88,
+"ground_4m_C": -0.09
+},
+{
+"day": 35,
+"surface_C": -16.99,
+"air_C": -7.14,
+"ground_1m_C": -10.02,
+"ground_4m_C": -0.16
+},
+{
+"day": 36,
+"surface_C": -17.04,
+"air_C": -7.18,
+"ground_1m_C": -10.15,
+"ground_4m_C": -0.23
+},
+{
+"day": 37,
+"surface_C": -17.1,
+"air_C": -7.21,
+"ground_1m_C": -10.27,
+"ground_4m_C": -0.3
+},
+{
+"day": 38,
+"surface_C": -17.16,
+"air_C": -7.24,
+"ground_1m_C": -10.39,
+"ground_4m_C": -0.37
+},
+{
+"day": 39,
+"surface_C": -17.21,
+"air_C": -7.27,
+"ground_1m_C": -10.51,
+"ground_4m_C": -0.44
+},
+{
+"day": 40,
+"surface_C": -17.26,
+"air_C": -7.3,
+"ground_1m_C": -10.62,
+"ground_4m_C": -0.51
+},
+{
+"day": 41,
+"surface_C": -17.31,
+"air_C": -7.33,
+"ground_1m_C": -10.73,
+"ground_4m_C": -0.58
+},
+{
+"day": 42,
+"surface_C": -17.36,
+"air_C": -7.36,
+"ground_1m_C": -10.84,
+"ground_4m_C": -0.66
+},
+{
+"day": 43,
+"surface_C": -17.41,
+"air_C": -7.39,
+"ground_1m_C": -10.94,
+"ground_4m_C": -0.73
+},
+{
+"day": 44,
+"surface_C": -17.45,
+"air_C": -7.42,
+"ground_1m_C": -11.05,
+"ground_4m_C": -0.8
+},
+{
+"day": 45,
+"surface_C": -17.5,
+"air_C": -7.44,
+"ground_1m_C": -11.14,
+"ground_4m_C": -0.88
+},
+{
+"day": 46,
+"surface_C": -17.54,
+"air_C": -7.47,
+"ground_1m_C": -11.24,
+"ground_4m_C": -0.95
+},
+{
+"day": 47,
+"surface_C": -17.58,
+"air_C": -7.5,
+"ground_1m_C": -11.33,
+"ground_4m_C": -1.02
+},
+{
+"day": 48,
+"surface_C": -17.62,
+"air_C": -7.52,
+"ground_1m_C": -11.42,
+"ground_4m_C": -1.1
+},
+{
+"day": 49,
+"surface_C": -17.67,
+"air_C": -7.55,
+"ground_1m_C": -11.51,
+"ground_4m_C": -1.17
+},
+{
+"day": 50,
+"surface_C": -17.71,
+"air_C": -7.57,
+"ground_1m_C": -11.6,
+"ground_4m_C": -1.24
+},
+{
+"day": 51,
+"surface_C": -17.74,
+"air_C": -7.59,
+"ground_1m_C": -11.68,
+"ground_4m_C": -1.32
+},
+{
+"day": 52,
+"surface_C": -17.78,
+"air_C": -7.62,
+"ground_1m_C": -11.77,
+"ground_4m_C": -1.39
+},
+{
+"day": 53,
+"surface_C": -17.82,
+"air_C": -7.64,
+"ground_1m_C": -11.85,
+"ground_4m_C": -1.47
+},
+{
+"day": 54,
+"surface_C": -17.86,
+"air_C": -7.66,
+"ground_1m_C": -11.93,
+"ground_4m_C": -1.54
+},
+{
+"day": 55,
+"surface_C": -17.89,
+"air_C": -7.68,
+"ground_1m_C": -12.0,
+"ground_4m_C": -1.61
+},
+{
+"day": 56,
+"surface_C": -17.93,
+"air_C": -7.71,
+"ground_1m_C": -12.08,
+"ground_4m_C": -1.68
+},
+{
+"day": 57,
+"surface_C": -17.96,
+"air_C": -7.73,
+"ground_1m_C": -12.15,
+"ground_4m_C": -1.76
+},
+{
+"day": 58,
+"surface_C": -17.99,
+"air_C": -7.75,
+"ground_1m_C": -12.22,
+"ground_4m_C": -1.83
+},
+{
+"day": 59,
+"surface_C": -18.03,
+"air_C": -7.77,
+"ground_1m_C": -12.29,
+"ground_4m_C": -1.9
+},
+{
+"day": 60,
+"surface_C": -18.06,
+"air_C": -7.79,
+"ground_1m_C": -12.36,
+"ground_4m_C": -1.97
+},
+{
+"day": 61,
+"surface_C": -18.09,
+"air_C": -7.81,
+"ground_1m_C": -12.43,
+"ground_4m_C": -2.05
+},
+{
+"day": 62,
+"surface_C": -18.12,
+"air_C": -7.83,
+"ground_1m_C": -12.5,
+"ground_4m_C": -2.12
+},
+{
+"day": 63,
+"surface_C": -18.16,
+"air_C": -7.85,
+"ground_1m_C": -12.56,
+"ground_4m_C": -2.19
+},
+{
+"day": 64,
+"surface_C": -18.19,
+"air_C": -7.87,
+"ground_1m_C": -12.63,
+"ground_4m_C": -2.26
+},
+{
+"day": 65,
+"surface_C": -18.22,
+"air_C": -7.89,
+"ground_1m_C": -12.69,
+"ground_4m_C": -2.33
+},
+{
+"day": 66,
+"surface_C": -18.25,
+"air_C": -7.91,
+"ground_1m_C": -12.75,
+"ground_4m_C": -2.4
+},
+{
+"day": 67,
+"surface_C": -18.27,
+"air_C": -7.93,
+"ground_1m_C": -12.81,
+"ground_4m_C": -2.47
+},
+{
+"day": 68,
+"surface_C": -18.3,
+"air_C": -7.94,
+"ground_1m_C": -12.87,
+"ground_4m_C": -2.54
+},
+{
+"day": 69,
+"surface_C": -18.33,
+"air_C": -7.96,
+"ground_1m_C": -12.93,
+"ground_4m_C": -2.61
+},
+{
+"day": 70,
+"surface_C": -18.36,
+"air_C": -7.98,
+"ground_1m_C": -12.99,
+"ground_4m_C": -2.67
+},
+{
+"day": 71,
+"surface_C": -18.39,
+"air_C": -8.0,
+"ground_1m_C": -13.04,
+"ground_4m_C": -2.74
+},
+{
+"day": 72,
+"surface_C": -18.41,
+"air_C": -8.02,
+"ground_1m_C": -13.1,
+"ground_4m_C": -2.81
+},
+{
+"day": 73,
+"surface_C": -18.44,
+"air_C": -8.03,
+"ground_1m_C": -13.15,
+"ground_4m_C": -2.88
+},
+{
+"day": 74,
+"surface_C": -18.47,
+"air_C": -8.05,
+"ground_1m_C": -13.21,
+"ground_4m_C": -2.94
+},
+{
+"day": 75,
+"surface_C": -18.49,
+"air_C": -8.07,
+"ground_1m_C": -13.26,
+"ground_4m_C": -3.01
+},
+{
+"day": 76,
+"surface_C": -18.52,
+"air_C": -8.08,
+"ground_1m_C": -13.31,
+"ground_4m_C": -3.08
+},
+{
+"day": 77,
+"surface_C": -18.54,
+"air_C": -8.1,
+"ground_1m_C": -13.36,
+"ground_4m_C": -3.14
+},
+{
+"day": 78,
+"surface_C": -18.57,
+"air_C": -8.12,
+"ground_1m_C": -13.41,
+"ground_4m_C": -3.21
+},
+{
+"day": 79,
+"surface_C": -18.59,
+"air_C": -8.13,
+"ground_1m_C": -13.46,
+"ground_4m_C": -3.27
+},
+{
+"day": 80,
+"surface_C": -18.62,
+"air_C": -8.15,
+"ground_1m_C": -13.51,
+"ground_4m_C": -3.34
+},
+{
+"day": 81,
+"surface_C": -18.64,
+"air_C": -8.17,
+"ground_1m_C": -13.56,
+"ground_4m_C": -3.4
+},
+{
+"day": 82,
+"surface_C": -18.66,
+"air_C": -8.18,
+"ground_1m_C": -13.61,
+"ground_4m_C": -3.46
+},
+{
+"day": 83,
+"surface_C": -18.69,
+"air_C": -8.2,
+"ground_1m_C": -13.66,
+"ground_4m_C": -3.53
+},
+{
+"day": 84,
+"surface_C": -18.71,
+"air_C": -8.21,
+"ground_1m_C": -13.7,
+"ground_4m_C": -3.59
+},
+{
+"day": 85,
+"surface_C": -18.73,
+"air_C": -8.23,
+"ground_1m_C": -13.75,
+"ground_4m_C": -3.65
+},
+{
+"day": 86,
+"surface_C": -18.76,
+"air_C": -8.24,
+"ground_1m_C": -13.79,
+"ground_4m_C": -3.71
+},
+{
+"day": 87,
+"surface_C": -18.78,
+"air_C": -8.26,
+"ground_1m_C": -13.84,
+"ground_4m_C": -3.78
+},
+{
+"day": 88,
+"surface_C": -18.8,
+"air_C": -8.27,
+"ground_1m_C": -13.88,
+"ground_4m_C": -3.84
+},
+{
+"day": 89,
+"surface_C": -18.82,
+"air_C": -8.29,
+"ground_1m_C": -13.93,
+"ground_4m_C": -3.9
+},
+{
+"day": 90,
+"surface_C": -18.85,
+"air_C": -8.3,
+"ground_1m_C": -13.97,
+"ground_4m_C": -3.96
+},
+{
+"day": 91,
+"surface_C": -18.87,
+"air_C": -8.32,
+"ground_1m_C": -14.01,
+"ground_4m_C": -4.02
+},
+{
+"day": 92,
+"surface_C": -18.89,
+"air_C": -8.33,
+"ground_1m_C": -14.05,
+"ground_4m_C": -4.08
+},
+{
+"day": 93,
+"surface_C": -18.91,
+"air_C": -8.35,
+"ground_1m_C": -14.09,
+"ground_4m_C": -4.14
+},
+{
+"day": 94,
+"surface_C": -18.93,
+"air_C": -8.36,
+"ground_1m_C": -14.13,
+"ground_4m_C": -4.2
+},
+{
+"day": 95,
+"surface_C": -18.95,
+"air_C": -8.37,
+"ground_1m_C": -14.17,
+"ground_4m_C": -4.26
+},
+{
+"day": 96,
+"surface_C": -18.97,
+"air_C": -8.39,
+"ground_1m_C": -14.21,
+"ground_4m_C": -4.31
+},
+{
+"day": 97,
+"surface_C": -18.99,
+"air_C": -8.4,
+"ground_1m_C": -14.25,
+"ground_4m_C": -4.37
+},
+{
+"day": 98,
+"surface_C": -19.01,
+"air_C": -8.42,
+"ground_1m_C": -14.29,
+"ground_4m_C": -4.43
+},
+{
+"day": 99,
+"surface_C": -19.03,
+"air_C": -8.43,
+"ground_1m_C": -14.33,
+"ground_4m_C": -4.49
+},
+{
+"day": 100,
+"surface_C": -19.05,
+"air_C": -8.44,
+"ground_1m_C": -14.37,
+"ground_4m_C": -4.55
+}
+],
+"singapore": [
+{
+"day": 0,
+"surface_C": 27.0,
+"air_C": 27.0,
+"ground_1m_C": 27.0,
+"ground_4m_C": 27.0
+},
+{
+"day": 1,
+"surface_C": 19.62,
+"air_C": 23.59,
+"ground_1m_C": 26.96,
+"ground_4m_C": 27.0
+},
+{
+"day": 2,
+"surface_C": 16.76,
+"air_C": 20.36,
+"ground_1m_C": 26.66,
+"ground_4m_C": 27.0
+},
+{
+"day": 3,
+"surface_C": 14.3,
+"air_C": 17.52,
+"ground_1m_C": 26.11,
+"ground_4m_C": 27.0
+},
+{
+"day": 4,
+"surface_C": 12.16,
+"air_C": 15.12,
+"ground_1m_C": 25.41,
+"ground_4m_C": 27.0
+},
+{
+"day": 5,
+"surface_C": 10.11,
+"air_C": 13.16,
+"ground_1m_C": 24.62,
+"ground_4m_C": 27.0
+},
+{
+"day": 6,
+"surface_C": 8.28,
+"air_C": 11.57,
+"ground_1m_C": 23.78,
+"ground_4m_C": 27.0
+},
+{
+"day": 7,
+"surface_C": 6.72,
+"air_C": 10.3,
+"ground_1m_C": 22.9,
+"ground_4m_C": 26.99
+},
+{
+"day": 8,
+"surface_C": 5.41,
+"air_C": 9.28,
+"ground_1m_C": 22.01,
+"ground_4m_C": 26.99
+},
+{
+"day": 9,
+"surface_C": 4.31,
+"air_C": 8.46,
+"ground_1m_C": 21.12,
+"ground_4m_C": 26.98
+},
+{
+"day": 10,
+"surface_C": 3.39,
+"air_C": 7.8,
+"ground_1m_C": 20.26,
+"ground_4m_C": 26.97
+},
+{
+"day": 11,
+"surface_C": 2.61,
+"air_C": 7.26,
+"ground_1m_C": 19.42,
+"ground_4m_C": 26.95
+},
+{
+"day": 12,
+"surface_C": 1.94,
+"air_C": 6.83,
+"ground_1m_C": 18.62,
+"ground_4m_C": 26.93
+},
+{
+"day": 13,
+"surface_C": 1.37,
+"air_C": 6.46,
+"ground_1m_C": 17.86,
+"ground_4m_C": 26.91
+},
+{
+"day": 14,
+"surface_C": 0.88,
+"air_C": 6.15,
+"ground_1m_C": 17.15,
+"ground_4m_C": 26.88
+},
+{
+"day": 15,
+"surface_C": 0.44,
+"air_C": 5.89,
+"ground_1m_C": 16.47,
+"ground_4m_C": 26.84
+},
+{
+"day": 16,
+"surface_C": 0.06,
+"air_C": 5.66,
+"ground_1m_C": 15.84,
+"ground_4m_C": 26.8
+},
+{
+"day": 17,
+"surface_C": -0.29,
+"air_C": 5.45,
+"ground_1m_C": 15.24,
+"ground_4m_C": 26.76
+},
+{
+"day": 18,
+"surface_C": -0.61,
+"air_C": 5.27,
+"ground_1m_C": 14.68,
+"ground_4m_C": 26.71
+},
+{
+"day": 19,
+"surface_C": -0.9,
+"air_C": 5.09,
+"ground_1m_C": 14.15,
+"ground_4m_C": 26.65
+},
+{
+"day": 20,
+"surface_C": -1.17,
+"air_C": 4.93,
+"ground_1m_C": 13.65,
+"ground_4m_C": 26.59
+},
+{
+"day": 21,
+"surface_C": -1.42,
+"air_C": 4.78,
+"ground_1m_C": 13.18,
+"ground_4m_C": 26.52
+},
+{
+"day": 22,
+"surface_C": -1.65,
+"air_C": 4.64,
+"ground_1m_C": 12.74,
+"ground_4m_C": 26.45
+},
+{
+"day": 23,
+"surface_C": -1.88,
+"air_C": 4.5,
+"ground_1m_C": 12.31,
+"ground_4m_C": 26.37
+},
+{
+"day": 24,
+"surface_C": -2.09,
+"air_C": 4.36,
+"ground_1m_C": 11.91,
+"ground_4m_C": 26.29
+},
+{
+"day": 25,
+"surface_C": -2.3,
+"air_C": 4.23,
+"ground_1m_C": 11.53,
+"ground_4m_C": 26.21
+},
+{
+"day": 26,
+"surface_C": -2.5,
+"air_C": 4.1,
+"ground_1m_C": 11.16,
+"ground_4m_C": 26.12
+},
+{
+"day": 27,
+"surface_C": -2.69,
+"air_C": 3.97,
+"ground_1m_C": 10.81,
+"ground_4m_C": 26.03
+},
+{
+"day": 28,
+"surface_C": -2.88,
+"air_C": 3.85,
+"ground_1m_C": 10.48,
+"ground_4m_C": 25.93
+},
+{
+"day": 29,
+"surface_C": -3.06,
+"air_C": 3.73,
+"ground_1m_C": 10.16,
+"ground_4m_C": 25.83
+},
+{
+"day": 30,
+"surface_C": -3.24,
+"air_C": 3.61,
+"ground_1m_C": 9.85,
+"ground_4m_C": 25.73
+},
+{
+"day": 31,
+"surface_C": -3.41,
+"air_C": 3.49,
+"ground_1m_C": 9.55,
+"ground_4m_C": 25.62
+},
+{
+"day": 32,
+"surface_C": -3.58,
+"air_C": 3.37,
+"ground_1m_C": 9.26,
+"ground_4m_C": 25.51
+},
+{
+"day": 33,
+"surface_C": -3.75,
+"air_C": 3.25,
+"ground_1m_C": 8.98,
+"ground_4m_C": 25.4
+},
+{
+"day": 34,
+"surface_C": -3.91,
+"air_C": 3.14,
+"ground_1m_C": 8.71,
+"ground_4m_C": 25.29
+},
+{
+"day": 35,
+"surface_C": -4.07,
+"air_C": 3.02,
+"ground_1m_C": 8.45,
+"ground_4m_C": 25.17
+},
+{
+"day": 36,
+"surface_C": -4.22,
+"air_C": 2.91,
+"ground_1m_C": 8.19,
+"ground_4m_C": 25.06
+},
+{
+"day": 37,
+"surface_C": -4.38,
+"air_C": 2.8,
+"ground_1m_C": 7.94,
+"ground_4m_C": 24.94
+},
+{
+"day": 38,
+"surface_C": -4.53,
+"air_C": 2.69,
+"ground_1m_C": 7.7,
+"ground_4m_C": 24.82
+},
+{
+"day": 39,
+"surface_C": -4.67,
+"air_C": 2.59,
+"ground_1m_C": 7.46,
+"ground_4m_C": 24.69
+},
+{
+"day": 40,
+"surface_C": -4.82,
+"air_C": 2.48,
+"ground_1m_C": 7.24,
+"ground_4m_C": 24.57
+},
+{
+"day": 41,
+"surface_C": -4.96,
+"air_C": 2.38,
+"ground_1m_C": 7.01,
+"ground_4m_C": 24.45
+},
+{
+"day": 42,
+"surface_C": -5.09,
+"air_C": 2.28,
+"ground_1m_C": 6.79,
+"ground_4m_C": 24.32
+},
+{
+"day": 43,
+"surface_C": -5.23,
+"air_C": 2.18,
+"ground_1m_C": 6.58,
+"ground_4m_C": 24.19
+},
+{
+"day": 44,
+"surface_C": -5.36,
+"air_C": 2.09,
+"ground_1m_C": 6.37,
+"ground_4m_C": 24.07
+},
+{
+"day": 45,
+"surface_C": -5.49,
+"air_C": 2.0,
+"ground_1m_C": 6.17,
+"ground_4m_C": 23.94
+},
+{
+"day": 46,
+"surface_C": -5.61,
+"air_C": 1.91,
+"ground_1m_C": 5.97,
+"ground_4m_C": 23.81
+},
+{
+"day": 47,
+"surface_C": -5.73,
+"air_C": 1.82,
+"ground_1m_C": 5.77,
+"ground_4m_C": 23.68
+},
+{
+"day": 48,
+"surface_C": -5.85,
+"air_C": 1.73,
+"ground_1m_C": 5.58,
+"ground_4m_C": 23.55
+},
+{
+"day": 49,
+"surface_C": -5.97,
+"air_C": 1.65,
+"ground_1m_C": 5.39,
+"ground_4m_C": 23.42
+},
+{
+"day": 50,
+"surface_C": -6.08,
+"air_C": 1.57,
+"ground_1m_C": 5.21,
+"ground_4m_C": 23.29
+},
+{
+"day": 51,
+"surface_C": -6.19,
+"air_C": 1.49,
+"ground_1m_C": 5.03,
+"ground_4m_C": 23.16
+},
+{
+"day": 52,
+"surface_C": -6.3,
+"air_C": 1.41,
+"ground_1m_C": 4.86,
+"ground_4m_C": 23.03
+},
+{
+"day": 53,
+"surface_C": -6.4,
+"air_C": 1.33,
+"ground_1m_C": 4.68,
+"ground_4m_C": 22.9
+},
+{
+"day": 54,
+"surface_C": -6.51,
+"air_C": 1.25,
+"ground_1m_C": 4.51,
+"ground_4m_C": 22.77
+},
+{
+"day": 55,
+"surface_C": -6.61,
+"air_C": 1.18,
+"ground_1m_C": 4.35,
+"ground_4m_C": 22.64
+},
+{
+"day": 56,
+"surface_C": -6.71,
+"air_C": 1.11,
+"ground_1m_C": 4.19,
+"ground_4m_C": 22.51
+},
+{
+"day": 57,
+"surface_C": -6.81,
+"air_C": 1.04,
+"ground_1m_C": 4.03,
+"ground_4m_C": 22.38
+},
+{
+"day": 58,
+"surface_C": -6.9,
+"air_C": 0.97,
+"ground_1m_C": 3.87,
+"ground_4m_C": 22.25
+},
+{
+"day": 59,
+"surface_C": -7.0,
+"air_C": 0.9,
+"ground_1m_C": 3.72,
+"ground_4m_C": 22.12
+},
+{
+"day": 60,
+"surface_C": -7.09,
+"air_C": 0.83,
+"ground_1m_C": 3.57,
+"ground_4m_C": 21.99
+},
+{
+"day": 61,
+"surface_C": -7.18,
+"air_C": 0.76,
+"ground_1m_C": 3.42,
+"ground_4m_C": 21.86
+},
+{
+"day": 62,
+"surface_C": -7.27,
+"air_C": 0.7,
+"ground_1m_C": 3.28,
+"ground_4m_C": 21.73
+},
+{
+"day": 63,
+"surface_C": -7.36,
+"air_C": 0.63,
+"ground_1m_C": 3.14,
+"ground_4m_C": 21.6
+},
+{
+"day": 64,
+"surface_C": -7.44,
+"air_C": 0.57,
+"ground_1m_C": 3.0,
+"ground_4m_C": 21.48
+},
+{
+"day": 65,
+"surface_C": -7.53,
+"air_C": 0.51,
+"ground_1m_C": 2.86,
+"ground_4m_C": 21.35
+},
+{
+"day": 66,
+"surface_C": -7.61,
+"air_C": 0.45,
+"ground_1m_C": 2.72,
+"ground_4m_C": 21.22
+},
+{
+"day": 67,
+"surface_C": -7.7,
+"air_C": 0.39,
+"ground_1m_C": 2.59,
+"ground_4m_C": 21.09
+},
+{
+"day": 68,
+"surface_C": -7.78,
+"air_C": 0.33,
+"ground_1m_C": 2.46,
+"ground_4m_C": 20.97
+},
+{
+"day": 69,
+"surface_C": -7.86,
+"air_C": 0.27,
+"ground_1m_C": 2.33,
+"ground_4m_C": 20.84
+},
+{
+"day": 70,
+"surface_C": -7.94,
+"air_C": 0.21,
+"ground_1m_C": 2.2,
+"ground_4m_C": 20.72
+},
+{
+"day": 71,
+"surface_C": -8.01,
+"air_C": 0.15,
+"ground_1m_C": 2.08,
+"ground_4m_C": 20.59
+},
+{
+"day": 72,
+"surface_C": -8.09,
+"air_C": 0.09,
+"ground_1m_C": 1.95,
+"ground_4m_C": 20.47
+},
+{
+"day": 73,
+"surface_C": -8.17,
+"air_C": 0.04,
+"ground_1m_C": 1.83,
+"ground_4m_C": 20.34
+},
+{
+"day": 74,
+"surface_C": -8.24,
+"air_C": -0.02,
+"ground_1m_C": 1.71,
+"ground_4m_C": 20.22
+},
+{
+"day": 75,
+"surface_C": -8.31,
+"air_C": -0.07,
+"ground_1m_C": 1.6,
+"ground_4m_C": 20.1
+},
+{
+"day": 76,
+"surface_C": -8.39,
+"air_C": -0.12,
+"ground_1m_C": 1.48,
+"ground_4m_C": 19.97
+},
+{
+"day": 77,
+"surface_C": -8.46,
+"air_C": -0.18,
+"ground_1m_C": 1.37,
+"ground_4m_C": 19.85
+},
+{
+"day": 78,
+"surface_C": -8.53,
+"air_C": -0.23,
+"ground_1m_C": 1.25,
+"ground_4m_C": 19.73
+},
+{
+"day": 79,
+"surface_C": -8.6,
+"air_C": -0.28,
+"ground_1m_C": 1.14,
+"ground_4m_C": 19.61
+},
+{
+"day": 80,
+"surface_C": -8.67,
+"air_C": -0.33,
+"ground_1m_C": 1.03,
+"ground_4m_C": 19.49
+},
+{
+"day": 81,
+"surface_C": -8.74,
+"air_C": -0.38,
+"ground_1m_C": 0.92,
+"ground_4m_C": 19.37
+},
+{
+"day": 82,
+"surface_C": -8.8,
+"air_C": -0.44,
+"ground_1m_C": 0.82,
+"ground_4m_C": 19.25
+},
+{
+"day": 83,
+"surface_C": -8.87,
+"air_C": -0.48,
+"ground_1m_C": 0.71,
+"ground_4m_C": 19.13
+},
+{
+"day": 84,
+"surface_C": -8.94,
+"air_C": -0.53,
+"ground_1m_C": 0.61,
+"ground_4m_C": 19.01
+},
+{
+"day": 85,
+"surface_C": -9.0,
+"air_C": -0.58,
+"ground_1m_C": 0.5,
+"ground_4m_C": 18.9
+},
+{
+"day": 86,
+"surface_C": -9.07,
+"air_C": -0.63,
+"ground_1m_C": 0.4,
+"ground_4m_C": 18.78
+},
+{
+"day": 87,
+"surface_C": -9.13,
+"air_C": -0.68,
+"ground_1m_C": 0.3,
+"ground_4m_C": 18.66
+},
+{
+"day": 88,
+"surface_C": -9.19,
+"air_C": -0.73,
+"ground_1m_C": 0.2,
+"ground_4m_C": 18.55
+},
+{
+"day": 89,
+"surface_C": -9.25,
+"air_C": -0.77,
+"ground_1m_C": 0.1,
+"ground_4m_C": 18.43
+},
+{
+"day": 90,
+"surface_C": -9.32,
+"air_C": -0.82,
+"ground_1m_C": 0.01,
+"ground_4m_C": 18.32
+},
+{
+"day": 91,
+"surface_C": -9.38,
+"air_C": -0.86,
+"ground_1m_C": -0.09,
+"ground_4m_C": 18.2
+},
+{
+"day": 92,
+"surface_C": -9.44,
+"air_C": -0.91,
+"ground_1m_C": -0.18,
+"ground_4m_C": 18.09
+},
+{
+"day": 93,
+"surface_C": -9.5,
+"air_C": -0.96,
+"ground_1m_C": -0.28,
+"ground_4m_C": 17.97
+},
+{
+"day": 94,
+"surface_C": -9.56,
+"air_C": -1.0,
+"ground_1m_C": -0.37,
+"ground_4m_C": 17.86
+},
+{
+"day": 95,
+"surface_C": -9.62,
+"air_C": -1.04,
+"ground_1m_C": -0.46,
+"ground_4m_C": 17.75
+},
+{
+"day": 96,
+"surface_C": -9.67,
+"air_C": -1.09,
+"ground_1m_C": -0.55,
+"ground_4m_C": 17.64
+},
+{
+"day": 97,
+"surface_C": -9.73,
+"air_C": -1.13,
+"ground_1m_C": -0.64,
+"ground_4m_C": 17.53
+},
+{
+"day": 98,
+"surface_C": -9.79,
+"air_C": -1.17,
+"ground_1m_C": -0.73,
+"ground_4m_C": 17.42
+},
+{
+"day": 99,
+"surface_C": -9.84,
+"air_C": -1.22,
+"ground_1m_C": -0.82,
+"ground_4m_C": 17.31
+},
+{
+"day": 100,
+"surface_C": -9.9,
+"air_C": -1.26,
+"ground_1m_C": -0.91,
+"ground_4m_C": 17.2
+}
+],
+"chicago": [
+{
+"day": 0,
+"surface_C": -2.0,
+"air_C": -2.5,
+"ground_1m_C": -2.0,
+"ground_4m_C": -2.0
+},
+{
+"day": 1,
+"surface_C": -9.84,
+"air_C": -3.79,
+"ground_1m_C": -2.04,
+"ground_4m_C": -2.0
+},
+{
+"day": 2,
+"surface_C": -11.85,
+"air_C": -5.18,
+"ground_1m_C": -2.37,
+"ground_4m_C": -2.0
+},
+{
+"day": 3,
+"surface_C": -13.5,
+"air_C": -6.6,
+"ground_1m_C": -2.92,
+"ground_4m_C": -2.0
+},
+{
+"day": 4,
+"surface_C": -15.03,
+"air_C": -8.01,
+"ground_1m_C": -3.57,
+"ground_4m_C": -2.0
+},
+{
+"day": 5,
+"surface_C": -16.5,
+"air_C": -9.42,
+"ground_1m_C": -4.27,
+"ground_4m_C": -2.0
+},
+{
+"day": 6,
+"surface_C": -17.92,
+"air_C": -10.8,
+"ground_1m_C": -4.98,
+"ground_4m_C": -2.0
+},
+{
+"day": 7,
+"surface_C": -19.29,
+"air_C": -12.16,
+"ground_1m_C": -5.7,
+"ground_4m_C": -2.01
+},
+{
+"day": 8,
+"surface_C": -20.63,
+"air_C": -13.49,
+"ground_1m_C": -6.43,
+"ground_4m_C": -2.01
+},
+{
+"day": 9,
+"surface_C": -21.93,
+"air_C": -14.77,
+"ground_1m_C": -7.17,
+"ground_4m_C": -2.02
+},
+{
+"day": 10,
+"surface_C": -23.19,
+"air_C": -16.02,
+"ground_1m_C": -7.91,
+"ground_4m_C": -2.03
+},
+{
+"day": 11,
+"surface_C": -24.41,
+"air_C": -17.23,
+"ground_1m_C": -8.66,
+"ground_4m_C": -2.05
+},
+{
+"day": 12,
+"surface_C": -25.59,
+"air_C": -18.39,
+"ground_1m_C": -9.41,
+"ground_4m_C": -2.06
+},
+{
+"day": 13,
+"surface_C": -26.73,
+"air_C": -19.52,
+"ground_1m_C": -10.16,
+"ground_4m_C": -2.09
+},
+{
+"day": 14,
+"surface_C": -27.83,
+"air_C": -20.6,
+"ground_1m_C": -10.9,
+"ground_4m_C": -2.11
+},
+{
+"day": 15,
+"surface_C": -28.88,
+"air_C": -21.63,
+"ground_1m_C": -11.65,
+"ground_4m_C": -2.14
+},
+{
+"day": 16,
+"surface_C": -29.9,
+"air_C": -22.62,
+"ground_1m_C": -12.38,
+"ground_4m_C": -2.18
+},
+{
+"day": 17,
+"surface_C": -30.88,
+"air_C": -23.57,
+"ground_1m_C": -13.11,
+"ground_4m_C": -2.22
+},
+{
+"day": 18,
+"surface_C": -31.81,
+"air_C": -24.48,
+"ground_1m_C": -13.84,
+"ground_4m_C": -2.27
+},
+{
+"day": 19,
+"surface_C": -32.72,
+"air_C": -25.35,
+"ground_1m_C": -14.55,
+"ground_4m_C": -2.32
+},
+{
+"day": 20,
+"surface_C": -33.58,
+"air_C": -26.18,
+"ground_1m_C": -15.25,
+"ground_4m_C": -2.37
+},
+{
+"day": 21,
+"surface_C": -34.41,
+"air_C": -26.98,
+"ground_1m_C": -15.95,
+"ground_4m_C": -2.43
+},
+{
+"day": 22,
+"surface_C": -35.21,
+"air_C": -27.74,
+"ground_1m_C": -16.63,
+"ground_4m_C": -2.5
+},
+{
+"day": 23,
+"surface_C": -35.97,
+"air_C": -28.46,
+"ground_1m_C": -17.3,
+"ground_4m_C": -2.57
+},
+{
+"day": 24,
+"surface_C": -36.7,
+"air_C": -29.15,
+"ground_1m_C": -17.95,
+"ground_4m_C": -2.65
+},
+{
+"day": 25,
+"surface_C": -37.4,
+"air_C": -29.81,
+"ground_1m_C": -18.6,
+"ground_4m_C": -2.73
+},
+{
+"day": 26,
+"surface_C": -38.07,
+"air_C": -30.43,
+"ground_1m_C": -19.23,
+"ground_4m_C": -2.82
+},
+{
+"day": 27,
+"surface_C": -38.71,
+"air_C": -31.03,
+"ground_1m_C": -19.85,
+"ground_4m_C": -2.91
+},
+{
+"day": 28,
+"surface_C": -39.33,
+"air_C": -31.6,
+"ground_1m_C": -20.45,
+"ground_4m_C": -3.01
+},
+{
+"day": 29,
+"surface_C": -39.91,
+"air_C": -32.14,
+"ground_1m_C": -21.05,
+"ground_4m_C": -3.11
+},
+{
+"day": 30,
+"surface_C": -40.48,
+"air_C": -32.66,
+"ground_1m_C": -21.62,
+"ground_4m_C": -3.22
+},
+{
+"day": 31,
+"surface_C": -41.02,
+"air_C": -33.15,
+"ground_1m_C": -22.19,
+"ground_4m_C": -3.33
+},
+{
+"day": 32,
+"surface_C": -41.54,
+"air_C": -33.62,
+"ground_1m_C": -22.74,
+"ground_4m_C": -3.45
+},
+{
+"day": 33,
+"surface_C": -42.03,
+"air_C": -34.07,
+"ground_1m_C": -23.28,
+"ground_4m_C": -3.57
+},
+{
+"day": 34,
+"surface_C": -42.51,
+"air_C": -34.49,
+"ground_1m_C": -23.81,
+"ground_4m_C": -3.69
+},
+{
+"day": 35,
+"surface_C": -42.96,
+"air_C": -34.9,
+"ground_1m_C": -24.32,
+"ground_4m_C": -3.82
+},
+{
+"day": 36,
+"surface_C": -43.4,
+"air_C": -35.29,
+"ground_1m_C": -24.82,
+"ground_4m_C": -3.96
+},
+{
+"day": 37,
+"surface_C": -43.82,
+"air_C": -35.66,
+"ground_1m_C": -25.31,
+"ground_4m_C": -4.09
+},
+{
+"day": 38,
+"surface_C": -44.22,
+"air_C": -36.01,
+"ground_1m_C": -25.79,
+"ground_4m_C": -4.23
+},
+{
+"day": 39,
+"surface_C": -44.61,
+"air_C": -36.34,
+"ground_1m_C": -26.25,
+"ground_4m_C": -4.38
+},
+{
+"day": 40,
+"surface_C": -44.98,
+"air_C": -36.66,
+"ground_1m_C": -26.71,
+"ground_4m_C": -4.52
+},
+{
+"day": 41,
+"surface_C": -45.33,
+"air_C": -36.97,
+"ground_1m_C": -27.15,
+"ground_4m_C": -4.67
+},
+{
+"day": 42,
+"surface_C": -45.67,
+"air_C": -37.26,
+"ground_1m_C": -27.58,
+"ground_4m_C": -4.83
+},
+{
+"day": 43,
+"surface_C": -46.0,
+"air_C": -37.54,
+"ground_1m_C": -28.0,
+"ground_4m_C": -4.98
+},
+{
+"day": 44,
+"surface_C": -46.31,
+"air_C": -37.8,
+"ground_1m_C": -28.41,
+"ground_4m_C": -5.14
+},
+{
+"day": 45,
+"surface_C": -46.61,
+"air_C": -38.06,
+"ground_1m_C": -28.81,
+"ground_4m_C": -5.3
+},
+{
+"day": 46,
+"surface_C": -46.9,
+"air_C": -38.3,
+"ground_1m_C": -29.2,
+"ground_4m_C": -5.46
+},
+{
+"day": 47,
+"surface_C": -47.18,
+"air_C": -38.53,
+"ground_1m_C": -29.57,
+"ground_4m_C": -5.63
+},
+{
+"day": 48,
+"surface_C": -47.45,
+"air_C": -38.75,
+"ground_1m_C": -29.94,
+"ground_4m_C": -5.79
+},
+{
+"day": 49,
+"surface_C": -47.71,
+"air_C": -38.97,
+"ground_1m_C": -30.3,
+"ground_4m_C": -5.96
+},
+{
+"day": 50,
+"surface_C": -47.95,
+"air_C": -39.17,
+"ground_1m_C": -30.65,
+"ground_4m_C": -6.13
+},
+{
+"day": 51,
+"surface_C": -48.19,
+"air_C": -39.36,
+"ground_1m_C": -31.0,
+"ground_4m_C": -6.3
+},
+{
+"day": 52,
+"surface_C": -48.42,
+"air_C": -39.55,
+"ground_1m_C": -31.33,
+"ground_4m_C": -6.48
+},
+{
+"day": 53,
+"surface_C": -48.64,
+"air_C": -39.72,
+"ground_1m_C": -31.66,
+"ground_4m_C": -6.65
+},
+{
+"day": 54,
+"surface_C": -48.86,
+"air_C": -39.89,
+"ground_1m_C": -31.97,
+"ground_4m_C": -6.83
+},
+{
+"day": 55,
+"surface_C": -49.06,
+"air_C": -40.06,
+"ground_1m_C": -32.28,
+"ground_4m_C": -7.0
+},
+{
+"day": 56,
+"surface_C": -49.26,
+"air_C": -40.21,
+"ground_1m_C": -32.58,
+"ground_4m_C": -7.18
+},
+{
+"day": 57,
+"surface_C": -49.45,
+"air_C": -40.36,
+"ground_1m_C": -32.88,
+"ground_4m_C": -7.36
+},
+{
+"day": 58,
+"surface_C": -49.64,
+"air_C": -40.51,
+"ground_1m_C": -33.17,
+"ground_4m_C": -7.54
+},
+{
+"day": 59,
+"surface_C": -49.81,
+"air_C": -40.65,
+"ground_1m_C": -33.45,
+"ground_4m_C": -7.72
+},
+{
+"day": 60,
+"surface_C": -49.99,
+"air_C": -40.78,
+"ground_1m_C": -33.72,
+"ground_4m_C": -7.9
+},
+{
+"day": 61,
+"surface_C": -50.15,
+"air_C": -40.91,
+"ground_1m_C": -33.99,
+"ground_4m_C": -8.08
+},
+{
+"day": 62,
+"surface_C": -50.31,
+"air_C": -41.03,
+"ground_1m_C": -34.25,
+"ground_4m_C": -8.26
+},
+{
+"day": 63,
+"surface_C": -50.47,
+"air_C": -41.15,
+"ground_1m_C": -34.51,
+"ground_4m_C": -8.44
+},
+{
+"day": 64,
+"surface_C": -50.62,
+"air_C": -41.26,
+"ground_1m_C": -34.75,
+"ground_4m_C": -8.63
+},
+{
+"day": 65,
+"surface_C": -50.76,
+"air_C": -41.37,
+"ground_1m_C": -35.0,
+"ground_4m_C": -8.81
+},
+{
+"day": 66,
+"surface_C": -50.91,
+"air_C": -41.48,
+"ground_1m_C": -35.24,
+"ground_4m_C": -8.99
+},
+{
+"day": 67,
+"surface_C": -51.04,
+"air_C": -41.58,
+"ground_1m_C": -35.47,
+"ground_4m_C": -9.17
+},
+{
+"day": 68,
+"surface_C": -51.17,
+"air_C": -41.68,
+"ground_1m_C": -35.7,
+"ground_4m_C": -9.36
+},
+{
+"day": 69,
+"surface_C": -51.3,
+"air_C": -41.77,
+"ground_1m_C": -35.92,
+"ground_4m_C": -9.54
+},
+{
+"day": 70,
+"surface_C": -51.43,
+"air_C": -41.86,
+"ground_1m_C": -36.14,
+"ground_4m_C": -9.72
+},
+{
+"day": 71,
+"surface_C": -51.55,
+"air_C": -41.95,
+"ground_1m_C": -36.35,
+"ground_4m_C": -9.9
+},
+{
+"day": 72,
+"surface_C": -51.67,
+"air_C": -42.04,
+"ground_1m_C": -36.56,
+"ground_4m_C": -10.08
+},
+{
+"day": 73,
+"surface_C": -51.78,
+"air_C": -42.12,
+"ground_1m_C": -36.76,
+"ground_4m_C": -10.27
+},
+{
+"day": 74,
+"surface_C": -51.89,
+"air_C": -42.2,
+"ground_1m_C": -36.96,
+"ground_4m_C": -10.45
+},
+{
+"day": 75,
+"surface_C": -52.0,
+"air_C": -42.28,
+"ground_1m_C": -37.16,
+"ground_4m_C": -10.63
+},
+{
+"day": 76,
+"surface_C": -52.1,
+"air_C": -42.35,
+"ground_1m_C": -37.35,
+"ground_4m_C": -10.81
+},
+{
+"day": 77,
+"surface_C": -52.21,
+"air_C": -42.42,
+"ground_1m_C": -37.53,
+"ground_4m_C": -10.99
+},
+{
+"day": 78,
+"surface_C": -52.31,
+"air_C": -42.49,
+"ground_1m_C": -37.72,
+"ground_4m_C": -11.17
+},
+{
+"day": 79,
+"surface_C": -52.4,
+"air_C": -42.56,
+"ground_1m_C": -37.9,
+"ground_4m_C": -11.34
+},
+{
+"day": 80,
+"surface_C": -52.5,
+"air_C": -42.63,
+"ground_1m_C": -38.07,
+"ground_4m_C": -11.52
+},
+{
+"day": 81,
+"surface_C": -52.59,
+"air_C": -42.69,
+"ground_1m_C": -38.25,
+"ground_4m_C": -11.7
+},
+{
+"day": 82,
+"surface_C": -52.68,
+"air_C": -42.76,
+"ground_1m_C": -38.42,
+"ground_4m_C": -11.88
+},
+{
+"day": 83,
+"surface_C": -52.77,
+"air_C": -42.82,
+"ground_1m_C": -38.58,
+"ground_4m_C": -12.05
+},
+{
+"day": 84,
+"surface_C": -52.85,
+"air_C": -42.88,
+"ground_1m_C": -38.74,
+"ground_4m_C": -12.23
+},
+{
+"day": 85,
+"surface_C": -52.94,
+"air_C": -42.93,
+"ground_1m_C": -38.9,
+"ground_4m_C": -12.4
+},
+{
+"day": 86,
+"surface_C": -53.02,
+"air_C": -42.99,
+"ground_1m_C": -39.06,
+"ground_4m_C": -12.58
+},
+{
+"day": 87,
+"surface_C": -53.1,
+"air_C": -43.04,
+"ground_1m_C": -39.22,
+"ground_4m_C": -12.75
+},
+{
+"day": 88,
+"surface_C": -53.17,
+"air_C": -43.1,
+"ground_1m_C": -39.37,
+"ground_4m_C": -12.92
+},
+{
+"day": 89,
+"surface_C": -53.25,
+"air_C": -43.15,
+"ground_1m_C": -39.52,
+"ground_4m_C": -13.1
+},
+{
+"day": 90,
+"surface_C": -53.32,
+"air_C": -43.2,
+"ground_1m_C": -39.66,
+"ground_4m_C": -13.27
+},
+{
+"day": 91,
+"surface_C": -53.39,
+"air_C": -43.25,
+"ground_1m_C": -39.81,
+"ground_4m_C": -13.44
+},
+{
+"day": 92,
+"surface_C": -53.45,
+"air_C": -43.3,
+"ground_1m_C": -39.95,
+"ground_4m_C": -13.61
+},
+{
+"day": 93,
+"surface_C": -53.52,
+"air_C": -43.35,
+"ground_1m_C": -40.08,
+"ground_4m_C": -13.78
+},
+{
+"day": 94,
+"surface_C": -53.58,
+"air_C": -43.39,
+"ground_1m_C": -40.22,
+"ground_4m_C": -13.94
+},
+{
+"day": 95,
+"surface_C": -53.64,
+"air_C": -43.44,
+"ground_1m_C": -40.35,
+"ground_4m_C": -14.11
+},
+{
+"day": 96,
+"surface_C": -53.7,
+"air_C": -43.49,
+"ground_1m_C": -40.48,
+"ground_4m_C": -14.28
+},
+{
+"day": 97,
+"surface_C": -53.76,
+"air_C": -43.53,
+"ground_1m_C": -40.61,
+"ground_4m_C": -14.44
+},
+{
+"day": 98,
+"surface_C": -53.82,
+"air_C": -43.57,
+"ground_1m_C": -40.74,
+"ground_4m_C": -14.61
+},
+{
+"day": 99,
+"surface_C": -53.88,
+"air_C": -43.62,
+"ground_1m_C": -40.86,
+"ground_4m_C": -14.77
+},
+{
+"day": 100,
+"surface_C": -53.93,
+"air_C": -43.66,
+"ground_1m_C": -40.98,
+"ground_4m_C": -14.94
+}
+],
+"antarctica": [
+{
+"day": 0,
+"surface_C": -30.0,
+"air_C": -31.0,
+"ground_1m_C": -30.0,
+"ground_4m_C": -30.0
+},
+{
+"day": 1,
+"surface_C": -43.32,
+"air_C": -31.88,
+"ground_1m_C": -30.02,
+"ground_4m_C": -30.0
+},
+{
+"day": 2,
+"surface_C": -44.77,
+"air_C": -32.81,
+"ground_1m_C": -30.19,
+"ground_4m_C": -30.0
+},
+{
+"day": 3,
+"surface_C": -45.93,
+"air_C": -33.75,
+"ground_1m_C": -30.58,
+"ground_4m_C": -30.0
+},
+{
+"day": 4,
+"surface_C": -46.99,
+"air_C": -34.68,
+"ground_1m_C": -31.11,
+"ground_4m_C": -30.0
+},
+{
+"day": 5,
+"surface_C": -47.99,
+"air_C": -35.6,
+"ground_1m_C": -31.71,
+"ground_4m_C": -30.0
+},
+{
+"day": 6,
+"surface_C": -48.95,
+"air_C": -36.51,
+"ground_1m_C": -32.32,
+"ground_4m_C": -30.0
+},
+{
+"day": 7,
+"surface_C": -49.88,
+"air_C": -37.4,
+"ground_1m_C": -32.94,
+"ground_4m_C": -30.0
+},
+{
+"day": 8,
+"surface_C": -50.8,
+"air_C": -38.29,
+"ground_1m_C": -33.55,
+"ground_4m_C": -30.0
+},
+{
+"day": 9,
+"surface_C": -51.68,
+"air_C": -39.16,
+"ground_1m_C": -34.16,
+"ground_4m_C": -30.0
+},
+{
+"day": 10,
+"surface_C": -52.55,
+"air_C": -40.01,
+"ground_1m_C": -34.75,
+"ground_4m_C": -30.0
+},
+{
+"day": 11,
+"surface_C": -53.4,
+"air_C": -40.85,
+"ground_1m_C": -35.34,
+"ground_4m_C": -30.01
+},
+{
+"day": 12,
+"surface_C": -54.23,
+"air_C": -41.67,
+"ground_1m_C": -35.92,
+"ground_4m_C": -30.01
+},
+{
+"day": 13,
+"surface_C": -55.04,
+"air_C": -42.48,
+"ground_1m_C": -36.49,
+"ground_4m_C": -30.02
+},
+{
+"day": 14,
+"surface_C": -55.83,
+"air_C": -43.27,
+"ground_1m_C": -37.05,
+"ground_4m_C": -30.02
+},
+{
+"day": 15,
+"surface_C": -56.5,
+"air_C": -44.05,
+"ground_1m_C": -37.61,
+"ground_4m_C": -30.03
+},
+{
+"day": 16,
+"surface_C": -57.15,
+"air_C": -44.81,
+"ground_1m_C": -38.16,
+"ground_4m_C": -30.04
+},
+{
+"day": 17,
+"surface_C": -57.78,
+"air_C": -45.56,
+"ground_1m_C": -38.7,
+"ground_4m_C": -30.05
+},
+{
+"day": 18,
+"surface_C": -58.41,
+"air_C": -46.3,
+"ground_1m_C": -39.24,
+"ground_4m_C": -30.07
+},
+{
+"day": 19,
+"surface_C": -59.02,
+"air_C": -47.02,
+"ground_1m_C": -39.76,
+"ground_4m_C": -30.08
+},
+{
+"day": 20,
+"surface_C": -59.61,
+"air_C": -47.73,
+"ground_1m_C": -40.28,
+"ground_4m_C": -30.1
+},
+{
+"day": 21,
+"surface_C": -60.2,
+"air_C": -48.43,
+"ground_1m_C": -40.78,
+"ground_4m_C": -30.12
+},
+{
+"day": 22,
+"surface_C": -60.77,
+"air_C": -49.11,
+"ground_1m_C": -41.28,
+"ground_4m_C": -30.14
+},
+{
+"day": 23,
+"surface_C": -61.33,
+"air_C": -49.78,
+"ground_1m_C": -41.77,
+"ground_4m_C": -30.16
+},
+{
+"day": 24,
+"surface_C": -61.88,
+"air_C": -50.43,
+"ground_1m_C": -42.25,
+"ground_4m_C": -30.18
+},
+{
+"day": 25,
+"surface_C": -62.42,
+"air_C": -51.07,
+"ground_1m_C": -42.72,
+"ground_4m_C": -30.21
+},
+{
+"day": 26,
+"surface_C": -62.95,
+"air_C": -51.7,
+"ground_1m_C": -43.19,
+"ground_4m_C": -30.24
+},
+{
+"day": 27,
+"surface_C": -63.47,
+"air_C": -52.31,
+"ground_1m_C": -43.65,
+"ground_4m_C": -30.27
+},
+{
+"day": 28,
+"surface_C": -63.97,
+"air_C": -52.91,
+"ground_1m_C": -44.11,
+"ground_4m_C": -30.31
+},
+{
+"day": 29,
+"surface_C": -64.47,
+"air_C": -53.5,
+"ground_1m_C": -44.55,
+"ground_4m_C": -30.34
+},
+{
+"day": 30,
+"surface_C": -64.96,
+"air_C": -54.07,
+"ground_1m_C": -45.0,
+"ground_4m_C": -30.38
+},
+{
+"day": 31,
+"surface_C": -65.43,
+"air_C": -54.64,
+"ground_1m_C": -45.43,
+"ground_4m_C": -30.42
+},
+{
+"day": 32,
+"surface_C": -65.9,
+"air_C": -55.18,
+"ground_1m_C": -45.86,
+"ground_4m_C": -30.46
+},
+{
+"day": 33,
+"surface_C": -66.35,
+"air_C": -55.72,
+"ground_1m_C": -46.29,
+"ground_4m_C": -30.51
+},
+{
+"day": 34,
+"surface_C": -66.8,
+"air_C": -56.25,
+"ground_1m_C": -46.71,
+"ground_4m_C": -30.55
+},
+{
+"day": 35,
+"surface_C": -67.24,
+"air_C": -56.76,
+"ground_1m_C": -47.12,
+"ground_4m_C": -30.6
+},
+{
+"day": 36,
+"surface_C": -67.67,
+"air_C": -57.26,
+"ground_1m_C": -47.53,
+"ground_4m_C": -30.65
+},
+{
+"day": 37,
+"surface_C": -68.08,
+"air_C": -57.76,
+"ground_1m_C": -47.93,
+"ground_4m_C": -30.7
+},
+{
+"day": 38,
+"surface_C": -68.49,
+"air_C": -58.24,
+"ground_1m_C": -48.33,
+"ground_4m_C": -30.76
+},
+{
+"day": 39,
+"surface_C": -68.89,
+"air_C": -58.71,
+"ground_1m_C": -48.72,
+"ground_4m_C": -30.82
+},
+{
+"day": 40,
+"surface_C": -69.29,
+"air_C": -59.17,
+"ground_1m_C": -49.11,
+"ground_4m_C": -30.88
+},
+{
+"day": 41,
+"surface_C": -69.67,
+"air_C": -59.61,
+"ground_1m_C": -49.49,
+"ground_4m_C": -30.94
+},
+{
+"day": 42,
+"surface_C": -70.05,
+"air_C": -60.05,
+"ground_1m_C": -49.86,
+"ground_4m_C": -31.0
+},
+{
+"day": 43,
+"surface_C": -70.41,
+"air_C": -60.48,
+"ground_1m_C": -50.24,
+"ground_4m_C": -31.06
+},
+{
+"day": 44,
+"surface_C": -70.77,
+"air_C": -60.9,
+"ground_1m_C": -50.6,
+"ground_4m_C": -31.13
+},
+{
+"day": 45,
+"surface_C": -71.12,
+"air_C": -61.31,
+"ground_1m_C": -50.97,
+"ground_4m_C": -31.2
+},
+{
+"day": 46,
+"surface_C": -71.47,
+"air_C": -61.71,
+"ground_1m_C": -51.32,
+"ground_4m_C": -31.27
+},
+{
+"day": 47,
+"surface_C": -71.8,
+"air_C": -62.1,
+"ground_1m_C": -51.68,
+"ground_4m_C": -31.34
+},
+{
+"day": 48,
+"surface_C": -72.13,
+"air_C": -62.48,
+"ground_1m_C": -52.03,
+"ground_4m_C": -31.41
+},
+{
+"day": 49,
+"surface_C": -72.46,
+"air_C": -62.86,
+"ground_1m_C": -52.37,
+"ground_4m_C": -31.49
+},
+{
+"day": 50,
+"surface_C": -72.77,
+"air_C": -63.22,
+"ground_1m_C": -52.71,
+"ground_4m_C": -31.57
+},
+{
+"day": 51,
+"surface_C": -73.08,
+"air_C": -63.58,
+"ground_1m_C": -53.04,
+"ground_4m_C": -31.65
+},
+{
+"day": 52,
+"surface_C": -73.38,
+"air_C": -63.93,
+"ground_1m_C": -53.37,
+"ground_4m_C": -31.73
+},
+{
+"day": 53,
+"surface_C": -73.68,
+"air_C": -64.27,
+"ground_1m_C": -53.7,
+"ground_4m_C": -31.81
+},
+{
+"day": 54,
+"surface_C": -73.96,
+"air_C": -64.6,
+"ground_1m_C": -54.02,
+"ground_4m_C": -31.89
+},
+{
+"day": 55,
+"surface_C": -74.25,
+"air_C": -64.93,
+"ground_1m_C": -54.33,
+"ground_4m_C": -31.97
+},
+{
+"day": 56,
+"surface_C": -74.52,
+"air_C": -65.24,
+"ground_1m_C": -54.65,
+"ground_4m_C": -32.06
+},
+{
+"day": 57,
+"surface_C": -74.79,
+"air_C": -65.55,
+"ground_1m_C": -54.96,
+"ground_4m_C": -32.15
+},
+{
+"day": 58,
+"surface_C": -75.06,
+"air_C": -65.86,
+"ground_1m_C": -55.26,
+"ground_4m_C": -32.24
+},
+{
+"day": 59,
+"surface_C": -75.32,
+"air_C": -66.16,
+"ground_1m_C": -55.56,
+"ground_4m_C": -32.33
+},
+{
+"day": 60,
+"surface_C": -75.57,
+"air_C": -66.45,
+"ground_1m_C": -55.85,
+"ground_4m_C": -32.42
+},
+{
+"day": 61,
+"surface_C": -75.82,
+"air_C": -66.73,
+"ground_1m_C": -56.15,
+"ground_4m_C": -32.51
+},
+{
+"day": 62,
+"surface_C": -76.06,
+"air_C": -67.01,
+"ground_1m_C": -56.43,
+"ground_4m_C": -32.6
+},
+{
+"day": 63,
+"surface_C": -76.3,
+"air_C": -67.28,
+"ground_1m_C": -56.72,
+"ground_4m_C": -32.7
+},
+{
+"day": 64,
+"surface_C": -76.53,
+"air_C": -67.54,
+"ground_1m_C": -57.0,
+"ground_4m_C": -32.8
+},
+{
+"day": 65,
+"surface_C": -76.76,
+"air_C": -67.8,
+"ground_1m_C": -57.27,
+"ground_4m_C": -32.89
+},
+{
+"day": 66,
+"surface_C": -76.98,
+"air_C": -68.05,
+"ground_1m_C": -57.55,
+"ground_4m_C": -32.99
+},
+{
+"day": 67,
+"surface_C": -77.2,
+"air_C": -68.3,
+"ground_1m_C": -57.81,
+"ground_4m_C": -33.09
+},
+{
+"day": 68,
+"surface_C": -77.41,
+"air_C": -68.54,
+"ground_1m_C": -58.08,
+"ground_4m_C": -33.19
+},
+{
+"day": 69,
+"surface_C": -77.62,
+"air_C": -68.78,
+"ground_1m_C": -58.34,
+"ground_4m_C": -33.29
+},
+{
+"day": 70,
+"surface_C": -77.82,
+"air_C": -69.01,
+"ground_1m_C": -58.6,
+"ground_4m_C": -33.39
+},
+{
+"day": 71,
+"surface_C": -78.02,
+"air_C": -69.24,
+"ground_1m_C": -58.85,
+"ground_4m_C": -33.5
+},
+{
+"day": 72,
+"surface_C": -78.22,
+"air_C": -69.46,
+"ground_1m_C": -59.1,
+"ground_4m_C": -33.6
+},
+{
+"day": 73,
+"surface_C": -78.41,
+"air_C": -69.68,
+"ground_1m_C": -59.35,
+"ground_4m_C": -33.7
+},
+{
+"day": 74,
+"surface_C": -78.6,
+"air_C": -69.89,
+"ground_1m_C": -59.59,
+"ground_4m_C": -33.81
+},
+{
+"day": 75,
+"surface_C": -78.78,
+"air_C": -70.09,
+"ground_1m_C": -59.83,
+"ground_4m_C": -33.92
+},
+{
+"day": 76,
+"surface_C": -78.96,
+"air_C": -70.3,
+"ground_1m_C": -60.07,
+"ground_4m_C": -34.02
+},
+{
+"day": 77,
+"surface_C": -79.13,
+"air_C": -70.5,
+"ground_1m_C": -60.3,
+"ground_4m_C": -34.13
+},
+{
+"day": 78,
+"surface_C": -79.31,
+"air_C": -70.69,
+"ground_1m_C": -60.53,
+"ground_4m_C": -34.24
+},
+{
+"day": 79,
+"surface_C": -79.47,
+"air_C": -70.88,
+"ground_1m_C": -60.76,
+"ground_4m_C": -34.35
+},
+{
+"day": 80,
+"surface_C": -79.64,
+"air_C": -71.06,
+"ground_1m_C": -60.98,
+"ground_4m_C": -34.45
+},
+{
+"day": 81,
+"surface_C": -79.8,
+"air_C": -71.24,
+"ground_1m_C": -61.2,
+"ground_4m_C": -34.56
+},
+{
+"day": 82,
+"surface_C": -79.96,
+"air_C": -71.42,
+"ground_1m_C": -61.42,
+"ground_4m_C": -34.67
+},
+{
+"day": 83,
+"surface_C": -80.11,
+"air_C": -71.59,
+"ground_1m_C": -61.64,
+"ground_4m_C": -34.79
+},
+{
+"day": 84,
+"surface_C": -80.26,
+"air_C": -71.76,
+"ground_1m_C": -61.85,
+"ground_4m_C": -34.9
+},
+{
+"day": 85,
+"surface_C": -80.41,
+"air_C": -71.93,
+"ground_1m_C": -62.06,
+"ground_4m_C": -35.01
+},
+{
+"day": 86,
+"surface_C": -80.56,
+"air_C": -72.09,
+"ground_1m_C": -62.26,
+"ground_4m_C": -35.12
+},
+{
+"day": 87,
+"surface_C": -80.7,
+"air_C": -72.25,
+"ground_1m_C": -62.46,
+"ground_4m_C": -35.23
+},
+{
+"day": 88,
+"surface_C": -80.84,
+"air_C": -72.41,
+"ground_1m_C": -62.67,
+"ground_4m_C": -35.35
+},
+{
+"day": 89,
+"surface_C": -80.98,
+"air_C": -72.56,
+"ground_1m_C": -62.86,
+"ground_4m_C": -35.46
+},
+{
+"day": 90,
+"surface_C": -81.11,
+"air_C": -72.71,
+"ground_1m_C": -63.06,
+"ground_4m_C": -35.57
+},
+{
+"day": 91,
+"surface_C": -81.24,
+"air_C": -72.85,
+"ground_1m_C": -63.25,
+"ground_4m_C": -35.69
+},
+{
+"day": 92,
+"surface_C": -81.37,
+"air_C": -73.0,
+"ground_1m_C": -63.44,
+"ground_4m_C": -35.8
+},
+{
+"day": 93,
+"surface_C": -81.5,
+"air_C": -73.14,
+"ground_1m_C": -63.63,
+"ground_4m_C": -35.92
+},
+{
+"day": 94,
+"surface_C": -81.62,
+"air_C": -73.27,
+"ground_1m_C": -63.81,
+"ground_4m_C": -36.03
+},
+{
+"day": 95,
+"surface_C": -81.74,
+"air_C": -73.41,
+"ground_1m_C": -63.99,
+"ground_4m_C": -36.15
+},
+{
+"day": 96,
+"surface_C": -81.86,
+"air_C": -73.54,
+"ground_1m_C": -64.17,
+"ground_4m_C": -36.26
+},
+{
+"day": 97,
+"surface_C": -81.97,
+"air_C": -73.67,
+"ground_1m_C": -64.35,
+"ground_4m_C": -36.38
+},
+{
+"day": 98,
+"surface_C": -82.09,
+"air_C": -73.79,
+"ground_1m_C": -64.52,
+"ground_4m_C": -36.49
+},
+{
+"day": 99,
+"surface_C": -82.2,
+"air_C": -73.91,
+"ground_1m_C": -64.7,
+"ground_4m_C": -36.61
+},
+{
+"day": 100,
+"surface_C": -82.31,
+"air_C": -74.04,
+"ground_1m_C": -64.87,
+"ground_4m_C": -36.72
+}
+]
+}
